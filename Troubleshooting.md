@@ -12,21 +12,19 @@ The most common causes of FTP failures are:
   * YOU need to create the necessary directories on the FTP server.  For example, if `ftp-settings.sh` has `KEOGRAM_DIR=/allsky/keogram`, make sure your FTP server has a directory called `/allsky/keogram`.  Note that some FTP servers don't accept the leading "/" so you may need to set `KEOGRAM_DIR=allsky/keogram`.
 * **Incorrect settings**
   * Make sure the values you entered into `ftp-settings.sh` are the same as what's on your FTP server, and the username and password are correct.  Try this from the command line and see what messages it produces:  
-`echo hi > /tmp/test.txt`  
-`scripts/upload.sh /tmp/test.txt IMAGE_DIR test.txt`  
-Set `IMAGE_DIR` to what's in your `ftp-settings.sh` file.  
+   * `echo hi > /tmp/test.txt`  
+   * `scripts/upload.sh /tmp/test.txt IMAGE_DIR test.txt`  
+   * Set `IMAGE_DIR` to what's in your `ftp-settings.sh` file.  
   * Running this will output the file name that contains the commands used during `lftp`.  You can also look in that file to make sure the username, password, and other information is correct.  If it's not, double check `ftp-settings.sh`.
 
 
 ***
-
 ### Timelapse is not created or Timelapse file is only 48kb
 You may see a "malloc() failed" message or the timelapse creation simply dies with no message.
 This is usually caused by a lack of memory or swap space.  Try the following, in this order:
 1. Increase swap space, especially if you have a Pi Zero or Pi 3 or earlier which have limited memory.  Click [here](https://pimylifeup.com/raspberry-pi-swap-file/) for details.  2 GB of swap is a good amount.
 2. Increase GPU memory.
-   * `sudo apt-get install rpi-update`    # on Raspbian
-
+   * `sudo apt-get install rpi-update`    # on Raspbian  
    * `sudo rpi-update`
 3. Decrease the `TIMELAPSEWIDTH `and `TIMELAPSEHEIGHT `variables in `config/config.sh`.
 4. Bin your images 2x2.
@@ -40,28 +38,28 @@ If you are having these problems (an occasional message can be ignored) try the 
 2. If you have a powered USB hub and easy access to your Pi, plug the hub into your Pi and a power source, and plug the camera into the hub.  The ASI_ERROR_TIMEOUT messages are sometimes caused by insufficient power going to the camera.
 3. Revert to the pre-0.8 exposure method.  In the WebUI, click on the `Camera Settings` link.  At the bottom of the page click on the `Show advanced options` link and look for the `Version 0.8 Exposure` setting.  Set it to `No` and click on the `Save settings` button.  If you are not using the WebUI, edit the `newexposure` setting in the `settings_ZWO.json` file and restart the service.
 3. The above two changes work for almost everyone.  If they don't work for you, do the following:  
-`sudo systemctl stop allsky`  
-`sudo rm -f /var/log/allsky.log`  
-`sudo systemctl start allsky`  
-Let it run until you notice you are not getting pictures.  
-`sudo systemctl stop allsky`  
-Create an Issue and attach (do not copy/paste) /var/log/allsky.log.
+   * `sudo systemctl stop allsky`  
+   * `sudo rm -f /var/log/allsky.log`  
+   * `sudo systemctl start allsky`  
+   * Let it run until you notice you are not getting pictures.  
+   * `sudo systemctl stop allsky`  
+   * Create an Issue and attach (do not copy/paste) /var/log/allsky.log.
 
 
 ***
 ### Your RPiHD camera stops taking pictures after a while
-This issue is normally resolved by upgrading the firmware on your Pi by executing the following commands:  
-`sudo apt update`  
-`sudo apt full-upgrade`  
-`sudo shutdown - r now`
+This issue is normally resolved by upgrading the firmware on your Pi by doing the following:  
+   * `sudo apt update`  
+   * `sudo apt full-upgrade`  
+   * `sudo shutdown - r now`
 
 
 ***
 ### Your Pi 3B+ doesn't run the latest AllSky Software
 It either hangs while booting with a camera connected or it gives ASI_ERROR_TIMEOUT messages when connecting the camera after booting.
 If you are running the older "stretch" version of Linux, upgrade the GPU firmware:  
-`sudo apt-get install rpi-update`    # on Raspbian  
-`sudo rpi-update`
+   * `sudo apt-get install rpi-update`    # on Raspbian  
+   * `sudo rpi-update`
 
 
 ***
