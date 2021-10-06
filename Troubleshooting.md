@@ -31,13 +31,15 @@ This is usually caused by a lack of memory or swap space.  Try the following, in
 
 
 ***
-### ASI_ERROR_TIMEOUT messages in log
+### Images aren't saved due to ASI_ERROR_TIMEOUT
 In prior versions of AllSky Software the ZWO camera's video mode was turned on when the AllSky Software started and was turned off when the Software stopped.  This meant the cameras was working all the time, even in between pictures, which resulted in a hotter camera.  Version 0.8 of the AllSky Software changed this to start video mode, take a picture, then stop video mode.  Although this resulted in a large decrease in sensor temperature, on some cameras it resulted in ASI_ERROR_TIMEOUTs which kept images from being saved.
 If you are having these problems (an occasional message can be ignored) try the following, in this order:
 1. Change the USB settings.  In the WebUI, click on the `Camera Settings` link and look for the `USB Bandwidth` setting.  Try increasing and decreasing it, and try turning `Auto USB Bandwidth` on and off.  If you are not using the WebUI, edit the `usb` and `autousb` settings in the `settings_ZWO.json` file and restart the service.
-2. If you have a powered USB hub and easy access to your Pi, plug the hub into your Pi and a power source, and plug the camera into the hub.  The ASI_ERROR_TIMEOUT messages are sometimes caused by insufficient power going to the camera.
+2. If you have easy access to your Pi:
+   * Move the camera to a different port or from a USB 2 port to USB 3 or vice versa.
+   * If you have a powered USB hub plug the hub into your Pi and a power source, and plug the camera into the hub.  The ASI_ERROR_TIMEOUT messages are sometimes caused by insufficient power going to the camera.
 3. Revert to the pre-0.8 exposure method.  In the WebUI, click on the `Camera Settings` link.  At the bottom of the page click on the `Show advanced options` link and look for the `Version 0.8 Exposure` setting.  Set it to `No` and click on the `Save settings` button.  If you are not using the WebUI, edit the `newexposure` setting in the `settings_ZWO.json` file and restart the service.
-3. The above two changes work for almost everyone.  If they don't work for you, do the following:  
+3. The above changes work for almost everyone.  If they don't work for you, do the following:  
    * `sudo systemctl stop allsky`  
    * `sudo rm -f /var/log/allsky.log`  
    * `sudo systemctl start allsky`  
@@ -55,7 +57,7 @@ This issue is normally resolved by upgrading the firmware on your Pi by doing th
 
 
 ***
-### Your Pi 3B+ doesn't run the latest AllSky Software
+### Pi 3B+ doesn't run the latest AllSky Software
 It either hangs while booting with a camera connected or it gives ASI_ERROR_TIMEOUT messages when connecting the camera after booting.
 If you are running the older "stretch" version of Linux, upgrade the GPU firmware:  
    * `sudo apt-get install rpi-update`    # on Raspbian  
@@ -76,7 +78,7 @@ If you change the file name or extension (for example, from "image.jpg" to "myim
 This also happens if you change the extension, for example, from "image.jpg" to "image.png".
 
 ***
-### Can't save image because on is already being saved.
+### Can't save image because one is already being saved.
 This message appears in the log file when the time to save an image is more than the time to take an image plus the delay between images.
 For example, if it takes 10 seconds to save an image but your exposure time is 1 second and your delay between exposures is 2 seconds (for a total of 3 seconds), the software will try to save the second picture while the first one is still being saved.
 png files can take 10 or more seconds to save on a Pi 4 because there is no hardware support for them.
