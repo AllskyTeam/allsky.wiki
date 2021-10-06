@@ -5,8 +5,8 @@ The following tips assume you are using the latest version of AllSky.  If you ar
 The most common causes of FTP failures are:
 * **Certificate errors**
   * `Host key verification failed`: on the Pi, ssh to your web server:  `ssh -p 22 username@host` (replacing "username" and "host" with the appropriate values).  The host will display a message and prompt for "yes" or "no".  Enter "yes".  This only needs to be done once for a given host.
-  * `Certificate verification: certificate common name doesn't match requested host name "xyz.com"`: Add this to /etc/lftp.conf: `set ssl:check-hostname false`.  You will need to edit the file using `sudo`.
-  * `Certificate verification: Not trusted`: Add this to /etc/lftp.conf: `set ssl:verify-certificate no`.   You will need to edit the file using `sudo`.
+  * `Certificate verification: certificate common name doesn't match requested host name "xyz.com"`: Create a file called `~/.lftprc` and add this to it: `set ssl:check-hostname false`.
+  * `Certificate verification: Not trusted`: Create a file called `~/.lftprc` and add this to it: `set ssl:verify-certificate no`.
   * If your Pi's IP address changes you may need to remove the previous key from your `~/.ssh/known_hosts` file.
 * **Missing directories on the remote server**
   * YOU need to create the necessary directories on the FTP server.  For example, if `ftp-settings.sh` has `KEOGRAM_DIR=/allsky/keogram`, make sure your FTP server has a directory called `/allsky/keogram`.  Note that some FTP servers don't accept the leading "/" so you may need to set `KEOGRAM_DIR=allsky/keogram`.
