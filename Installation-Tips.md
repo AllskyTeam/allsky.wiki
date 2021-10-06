@@ -1,11 +1,11 @@
 * Install the AllSky Software somewhere other than `/home/pi/allsky`  
 If you want to install it in, for example, `/home/xyz`, do the following:  
- * `mkdir /home/xyz`    # if it's not already there.  
- * `cd /home/xyz`  
- * `sudo apt-get install git`  
- * `git clone --recursive https://github.com/thomasjacquin/allsky.git`  
- * `cd allsky`  
- * `./install.sh`
+  * `mkdir /home/xyz`    # if it's not already there.  
+  * `cd /home/xyz`  
+  * `sudo apt-get install git`  
+  * `git clone --recursive https://github.com/thomasjacquin/allsky.git`  
+  * `cd allsky`  
+  * `./install.sh`
 
 **THIS NEEDS TO BE TESTED**
 
