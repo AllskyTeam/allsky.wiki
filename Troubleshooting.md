@@ -1,6 +1,6 @@
 The following tips assume you are using the latest version of AllSky.  If you are not, please upgrade.
 
-
+***
 ### Uploads using FTP fail
 The most common causes of FTP failures are:
 * **Certificate errors**
