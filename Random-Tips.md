@@ -7,6 +7,5 @@ A few miscellaneous observations from running all-sky cameras
 * If you are getting moisture on the inside of your allsky dome, consider adding a heater.  Click [here](https://github.com/thomasjacquin/allsky/issues/113).
 
 
-* **How to add weather and other data to images**
-
-   With ZWO cameras you can do this if you have a way to get that information into a text file.  The AllSky Software can read that file and overlay the information on your images.  See the `Extra Text File` setting in the WebUI or the `extratext `setting if not using the WebUI.
+* **How to add weather and other data to images**  
+With ZWO cameras you can do this if you have a way to get that information into a text file.  The AllSky Software can read that file and overlay the information on your images.  See the `Extra Text File` setting in the WebUI or the `extratext `setting if not using the WebUI.
