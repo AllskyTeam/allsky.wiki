@@ -33,6 +33,27 @@ This is usually caused by a lack of memory or swap space.  Try the following, in
 4. Bin your images 2x2.
 
 
+### ZWO camera does not take pictures and ASI_ERROR_TIMEOUT messages in log
+In prior versions of AllSky Software the camera's video mode was turned on when the AllSky Software started and was turned off when the Software stopped.  This meant the cameras was working all the time, even in between pictures, which resulted in a hotter camera.  Version 0.8 of the AllSky Software changed this to start video mode, take a picture, then stop video mode.  Although this resulted in a large decrease in sensor temperature, on some cameras it resulted in ASI_ERROR_TIMEOUTs which kept images from being saved.
+If you are having these problems (an occasional message can be ignored) try the following, in this order:
+1. Change the USB settings.  In the WebUI, click on the `Camera Settings` link and look for the `USB Bandwidth` setting.  Try increasing and decreasing it, and try turning `Auto USB Bandwidth` on and off.  If you are not using the WebUI, edit the `usb` and `autousb` settings in the `settings_ZWO.json` file and restart the service.
+2. If you have a powered USB hub and easy access to your Pi, plug the hub into your Pi and a power source, and plug the camera into the hub.  The ASI_ERROR_TIMEOUT messages are sometimes caused by insufficient power going to the camera.
+3. Revert to the pre-0.8 exposure method.  In the WebUI, click on the `Camera Settings` link.  At the bottom of the page click on the `Show advanced options` link and look for the `Version 0.8 Exposure` setting.  Set it to `No` and click on the `Save settings` button.  If you are not using the WebUI, edit the `newexposure` setting in the `settings_ZWO.json` file and restart the service.
+3. The above two changes work for almost everyone.  If they don't work for you, do the following:
+
+   `sudo systemctl stop allsky`
+
+   `sudo rm -f /var/log/allsky.log`
+
+   `sudo systemctl start allsky`
+
+   Let it run until you notice you are not getting pictures.
+
+   `sudo systemctl stop allsky`
+
+   Create an Issue and attach (do not copy/paste) /var/log/allsky.log.
+
+
 ### Your RPiHD camera stops taking pictures after a while
 This issue is normally resolved by upgrading the firmware on your Pi by executing the following commands in a terminal window:
 
