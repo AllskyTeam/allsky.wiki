@@ -7,6 +7,7 @@ If you want to install it in, for example, `/home/xyz`, do the following:
 `cd allsky`  
 `./install.sh`
 
+**THIS NEEDS TO BE TESTED**
 
 ***
 * Install the web interface on a remote machine  
