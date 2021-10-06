@@ -19,8 +19,8 @@ The most common causes of FTP failures are:
 
 
 ***
-### Timelapse is not created or Timelapse file is only 48kb
-You may see a "malloc() failed" message or the timelapse creation simply dies with no message.
+### Timelapse is not created
+You may see a "malloc() failed" message or the timelapse creation simply dies with no message or the timelapse file may only be 48kb large.
 This is usually caused by a lack of memory or swap space.  Try the following, in this order:
 1. Increase swap space, especially if you have a Pi Zero or Pi 3 or earlier which have limited memory.  Click [here](https://pimylifeup.com/raspberry-pi-swap-file/) for details.  2 GB of swap is a good amount.
 2. Increase GPU memory.
@@ -31,8 +31,8 @@ This is usually caused by a lack of memory or swap space.  Try the following, in
 
 
 ***
-### ZWO camera does not take pictures and ASI_ERROR_TIMEOUT messages in log
-In prior versions of AllSky Software the camera's video mode was turned on when the AllSky Software started and was turned off when the Software stopped.  This meant the cameras was working all the time, even in between pictures, which resulted in a hotter camera.  Version 0.8 of the AllSky Software changed this to start video mode, take a picture, then stop video mode.  Although this resulted in a large decrease in sensor temperature, on some cameras it resulted in ASI_ERROR_TIMEOUTs which kept images from being saved.
+### ASI_ERROR_TIMEOUT messages in log
+In prior versions of AllSky Software the ZWO camera's video mode was turned on when the AllSky Software started and was turned off when the Software stopped.  This meant the cameras was working all the time, even in between pictures, which resulted in a hotter camera.  Version 0.8 of the AllSky Software changed this to start video mode, take a picture, then stop video mode.  Although this resulted in a large decrease in sensor temperature, on some cameras it resulted in ASI_ERROR_TIMEOUTs which kept images from being saved.
 If you are having these problems (an occasional message can be ignored) try the following, in this order:
 1. Change the USB settings.  In the WebUI, click on the `Camera Settings` link and look for the `USB Bandwidth` setting.  Try increasing and decreasing it, and try turning `Auto USB Bandwidth` on and off.  If you are not using the WebUI, edit the `usb` and `autousb` settings in the `settings_ZWO.json` file and restart the service.
 2. If you have a powered USB hub and easy access to your Pi, plug the hub into your Pi and a power source, and plug the camera into the hub.  The ASI_ERROR_TIMEOUT messages are sometimes caused by insufficient power going to the camera.
@@ -47,7 +47,7 @@ If you are having these problems (an occasional message can be ignored) try the 
 
 
 ***
-### Your RPiHD camera stops taking pictures after a while
+### RPiHD camera stops taking pictures
 This issue is normally resolved by upgrading the firmware on your Pi by doing the following:  
    * `sudo apt update`  
    * `sudo apt full-upgrade`  
@@ -63,23 +63,27 @@ If you are running the older "stretch" version of Linux, upgrade the GPU firmwar
 
 
 ***
-### You are seeing entries similar to the following in the system logs:  
+### USB reset messages in system logs
+You can ignore entries similar to the following in the system logs:  
 `Sep 15 17:44:28 Pi-Allsky kernel: [108641.695297] usb 1-1.5: reset high-speed USB device number 4 using dwc_otg`
 
-You can ignore these messages.  They are caused by the ZWO software whenever video mode is turned on, which is either once every time you start the AllSky Software, or once ever image is taken, depending on your settings.
+They are caused by the ZWO software whenever video mode is turned on, which is either once every time you start the AllSky Software, or every time and image is taken, depending on your settings.
 
 
 ***
-### After changing the file name or extension you no longer see images on the website
-If you change the file name or extension (for example, from "image.jpg" to "myimage.jpg") update the `filename` value in `/var/www/html/allsky/config.js`.
-
+### After changing the file name you no longer see images on the website
+If you change the file name or extension (for example, from "image.jpg" to "myimage.jpg") update the `filename` value in `/var/www/html/allsky/config.js`.  
+This also happens if you change the extension, for example, from "image.jpg" to "image.png".
 
 ***
-### Messages in the log file about not being able to save a file because one is already being saved
-png files can take 10 or more seconds to save because there is no hardware support for them, so your `exposure time + delay` should be at least 10 seconds or else you'll get lots of these messages.
-You may also see these messages if the delay between images is too short, e.g., less than a second.  This often means the software is trying to read a file after it's been deleted but before it's been re-created, or is trying to read the file while it's being written to.
-You can also look in /var/log/lighttpd/error.log to see if there's a "file shrunk" message which means that while the web server was reading the file it shrunk in size.
-In any case, increase your delay.  If you have an extremely slow SD card you could try replacing it with a faster one.
+### Can't save image because on is already being saved.
+This message appears in the log file when the time to save an image is more than the time to take an image plus the delay between images.
+For example, if it takes 10 seconds to save an image but your exposure time is 1 second and your delay between exposures is 2 seconds (for a total of 3 seconds), the software will try to save the second picture while the first one is still being saved.
+png files can take 10 or more seconds to save on a Pi 4 because there is no hardware support for them.
+You may also see these messages if the delay between images is too short, e.g., less than a second.
+There may be "file shrunk" messages in `/var/log/lighttpd/error.log` which means that a file shrunk in size while the web server was reading it.
+To fix this, increase your delay or save to jpg format instead of png.
+If you have an extremely slow SD card you could also try replacing it with a faster one.
 
 
 ***
