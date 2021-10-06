@@ -9,7 +9,5 @@
 `git clone --recursive https://github.com/thomasjacquin/allsky.git`
 
 `cd allsky`
-
-**NEED TO EDIT ALLSKY_HOME** - where is it at this point?
  
 `./install.sh`
