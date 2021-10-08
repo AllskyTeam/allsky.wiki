@@ -12,8 +12,8 @@ The most common causes of FTP failures are:
   * YOU need to create the necessary directories on the FTP server.  For example, if `ftp-settings.sh` has `KEOGRAM_DIR=/allsky/keogram`, make sure your FTP server has a directory called `/allsky/keogram`.  Note that some FTP servers don't accept the leading "/" so you may need to set `KEOGRAM_DIR=allsky/keogram`.
 * **Incorrect settings**
   * Make sure the values you entered into `ftp-settings.sh` are the same as what's on your FTP server, and the username and password are correct.  Try this from the command line and see what messages it produces:  
-   * `echo hi > /tmp/test.txt`  
-   * `scripts/upload.sh /tmp/test.txt IMAGE_DIR test.txt`  
+     * `echo hi > /tmp/test.txt`  
+     * `scripts/upload.sh /tmp/test.txt IMAGE_DIR test.txt`  
    * Set `IMAGE_DIR` to what's in your `ftp-settings.sh` file.  
   * Running this will output the file name that contains the commands used during `lftp`.  You can also look in that file to make sure the username, password, and other information is correct.  If it's not, double check `ftp-settings.sh`.
 
