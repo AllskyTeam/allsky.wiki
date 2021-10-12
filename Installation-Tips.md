@@ -1,16 +1,21 @@
-* Install the AllSky Software somewhere other than `/home/pi/allsky`  
+### To install the AllSky Software in a different location: 
 If you want to install it in, for example, `/home/xyz`, do the following:  
-  * `mkdir /home/xyz`    # if it's not already there.  
-  * `cd /home/xyz`  
-  * `sudo apt-get install git`  
-  * `git clone --recursive https://github.com/thomasjacquin/allsky.git`  
-  * `cd allsky`  
-  * `./install.sh`
+~~~
+sudo mkdir /home/xyz    # if it's not already there.
+cd /home/xyz
+sudo chown pi . ; sudo chgrp pi .; chmod 664 .
+sudo apt-get install git
+git clone --recursive https://github.com/thomasjacquin/allsky.git
+cd allsky
+./install.sh
+~~~
+
+If you install "allsky-portal", after installing it but before using it you need to change the lines in `/var/www/html/index.php` and `/var/www/html/public.php` that sets the `ALLSKY_HOME` variable.  Change `/home/pi/allsky` to the full path where you installed "allsky", for example, "/home/xyz".
 
 **THIS NEEDS TO BE TESTED**
 
 ***
-* Install the web interface on a remote machine  
+### Install the web interface on a remote machine  
 Note this is for installing the `allsky-website` package, not the administrative WebUI (`allsky-portal`), which only works on the Pi.  
 By default, installing `allsky-website` by executing `allsky/website/install.sh` installs the files in `/var/www/html/allsky` on your Pi.  If your Pi is not available via the Internet (e.g., it's behind a firewall) you can install the web interface on a publicly-available machine.  In order to do so:
   * The server needs to support Python.
