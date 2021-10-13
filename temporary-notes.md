@@ -11,7 +11,7 @@
 * `mv allsky allsky.bak`
 *  If you have the WebUI installed
    * `sudo mv /etc/raspap /etc/raspap.bak`
-*  If you have allsky-website installed (not needed if you only have the WebUI installed):
+*  If you have allsky-website installed:
    * `sudo mv /var/www/html /var/www/html.bak`
 
 
@@ -24,7 +24,7 @@
 * At the prompt to reboot, type `yes`. 
 
 
-### Install "allsky-portal" package (Admin WebUI, f.k.a., GUI):
+### Install "allsky-portal" package (administrative WebUI, previously called "GUI"):
 * `cd ~/allsky`
 * `sudo gui/install.sh [new_host_name]`
 * Enter `yes` to reboot
@@ -33,8 +33,8 @@ By default, your Pi will renamed to "allsky".  If you want to change the name, o
 
 
 ### Configure the system:  
-* Open the Raspberry Pi IP address in a browser to open the WebUI.  
-* Enter the user name and the default password.  
+* In a web browser window, go to `http://new_host_name` where "new_host_name" is what was used in the step above.  This will open the WebUI.  
+* Enter the default user name ("admin") and the password ("secret").
 * Click on the `Camera settings` link.  
 * Enter your settings based on what you used to have.  We plan to automate this step in the future.
 * Enter information into any new fields.  We plan to indicate new fields in the future.
@@ -50,7 +50,6 @@ By default, your Pi will renamed to "allsky".  If you want to change the name, o
 ### Restore data:  
 Restore your darks from backup, if you have them:  
 * `cd`
-* `cp allsky.bak/dark.jpg allsky/dark.jpg  # if it exists`
 * `mkdir allsky/darks`
 * `cp -R allsky.bak/darks allsky`
 
@@ -59,7 +58,13 @@ Optionally restore your images:
 * `mv allsky.bak/images allsky`  
 
 Optionally restore your saved startrails, keograms, and timelapse (if you have allsky-website installed):
-* `cd /var/www`
+~~~
+* new=/var/www/html/allsky
+* cd /var/www/html/bak/allsky
+* mv startrails/*.jpg  startrails/thumbnails  $new/startrails
+* mv keograms/*.jpg  keograms/thumbnails  $new/keograms
+* mv videos/*.mp4  videos/thumbnails  $new/videos
+~~~
 
 
 ### Restart the service:  
