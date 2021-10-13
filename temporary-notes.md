@@ -34,15 +34,15 @@ By default, your Pi will renamed to "allsky".  If you want to change the name, o
 
 ### Configure the system:  
 * In a web browser window, go to `http://new_host_name` where "new_host_name" is what was used in the step above.  This will open the WebUI.  
-* Enter the default user name ("admin") and the password ("secret").
-* Click on the `Camera settings` link.  
-* Enter your settings based on what you used to have.  We plan to automate this step in the future.
-* Enter information into any new fields.  We plan to indicate new fields in the future.
+* Enter the default user name ("admin") and password ("secret").
+* Click on the `Camera Settings` link.  
+* Enter your prior settings.  _We will automate this step in the future._
+* Enter information into any **new** fields.  _We will indicate new fields in the future._
 * Advanced users can click on the `Show advanced settings` button at the bottom of the page.  Advanced options are highlighted.
-* When done, click on the `Save settings` button.
+* When done, click on the `Save changes` button.
 * Click on the `Editor` link.
-* Select `config.sh` in the drop-down and update those options based on what you used to have.  We plan to automate this step in the future.
-* Enter information into any new fields.  We plan to indicate new fields in the future.
+* Select `config.sh` in the drop-down and update those options based on your prior settings.  _We will automate this step in the future._
+* Enter information into any **new **fields.  _We will indicate new fields in the future._
 * Do the same for the `ftp-settings.sh` file.
 * Advanced users can enter code into the `endOfNight_additionalSteps.sh` drop-down entry that will be executed at the end of every night.
 
