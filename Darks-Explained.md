@@ -17,7 +17,7 @@ Not currently because RPiHQ cameras do not have a camera temperature sensor.  We
 
 ### How do I use darks?
 There are two steps:
-1. Capture dark frames.  You do this by covering your camera, then setting the `Dark Frame` option in the WebUI to `Yes` and clicking on the `Save changes` button.  After you are done (possibly in the morning), set the `Dark Frame` option to `No` and restart the software and uncover the lens.  You will notice images in the `allsky/darks` folder; if there are none, something went wrong so check the `/var/log/allsky.log` file.
+1. Capture dark frames.  Cover your camera lens then sett the `Dark Frame` option in the WebUI to `Yes` and click on the `Save changes` button.  After you are done (possibly in the morning), set the `Dark Frame` option to `No`, restart the software, and uncover the lens.  You will notice images in the `allsky/darks` folder; if there are none, something went wrong so check the `/var/log/allsky.log` file.
 2. Subtract dark frames.  Set the `DARK_FRAME_SUBTRACTION` option in the `config.sh` file to `"true"` then restart the software.  You will get an error message if there aren't any dark frame, for example, if you do these steps in reverse order.
 
 
