@@ -1,9 +1,9 @@
-### First step after installing the "allsky" package
+## First step after installing the "allsky" package
 **IMPORTANT:** After you install the AllSky Software and before you run it or install the WebUI, manually edit the `config/config.sh` file and set the `CAMERA` variable to your type of camera - either `ZWO` or `RPiHQ`.  Note that `auto` is no longer allowed.
 
 This will be improved in a future release.
 
-
+***
 ### To install the AllSky Software in a different location: 
 If you want to install it in, for example, `/home/xyz`, do the following:  
 ~~~
