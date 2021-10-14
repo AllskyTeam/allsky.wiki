@@ -1,4 +1,4 @@
-# Notes that will eventually go into a "how to update" page.
+# The follow steps are used to update the "allsky" package.
 
 ### Preparation tasks:  
 * `sudo service allsky stop`  # stops the AllSky service
