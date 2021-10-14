@@ -15,6 +15,12 @@ You'll probably want to take dark frames before you install your allsky camera, 
 Not currently because RPiHQ cameras do not have a camera temperature sensor.  We are looking at ways of "faking" that by, for example, using the ambient temperature, but have not implemented anything yet.
 
 
+### How do I use darks?
+There are two steps:
+1. Capture dark frames.  You do this by covering your camera, then setting the `Dark Frame` option in the WebUI to `Yes` and clicking on the `Save changes` button.  After you are done (possibly in the morning), set the `Dark Frame` option to `No` and restart the software and uncover the lens.  You will notice images in the `allsky/darks` folder; if there are none, something went wrong so check the `/var/log/allsky.log` file.
+2. Subtract dark frames.  Set the `DARK_FRAME_SUBTRACTION` option in the `config.sh` file to `"true"` then restart the software.  You will get an error message if there aren't any dark frame, for example, if you do these steps in reverse order.
+
+
 ### How does the software handle darks?
 When you are **taking** dark frames, the software will turn off auto-exposure and any overlay settings (e.g., time) and use your nighttime settings for maxexposure, gain, bin, and delay.
 
@@ -28,9 +34,3 @@ When darks are being **subtracted**, the software looks in the `darks` directory
 For example, if the current temperature in `temperature.txt` is 21 and you have 3 darks, 17.jpg, 20.jpg, and 23.jpg, the software will pick 20.jpg because it's only 1 degree off from the current temperature of 21.
 
 The software does not actually look **in **the files - it simply looks at the **names **of the files.  Unless something is really weird with your camera, or your darks are pretty old, the closest dark frame will give the best results, assuming the dark and the light images have the same settings like exposure time, binning, etc.
-
-
-### How do I use darks?
-There are two steps:
-1. Capture dark frames.  You do this by covering your camera, then setting the `Dark Frame` option in the WebUI to `Yes` and clicking on the `Save changes` button.  After you are done (possibly in the morning), set the `Dark Frame` option to `No` and restart the software and uncover the lens.  You will notice images in the `allsky/darks` folder; if there are none, something went wrong so check the `/var/log/allsky.log` file.
-2. Subtract dark frames.  Set the `DARK_FRAME_SUBTRACTION` option in the `config.sh` file to `"true"` then restart the software.  You will get an error message if there aren't any dark frame, for example, if you do these steps in reverse order.
