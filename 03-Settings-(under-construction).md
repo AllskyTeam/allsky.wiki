@@ -3,3 +3,5 @@ This page will list all the settings and what they do.  Right now it's just some
 MORE TO COME
 
 Describe Angle and how it relates to latitude, longitude, and the `sunwait` command.
+
+sunwait list set angle -6 $latitude $longitude  (lat and long need to have N/S and E/W)
