@@ -1,3 +1,5 @@
-This page will list all the settings and what they do.
+This page will list all the settings and what they do.  Right now it's just some notes.
 
 MORE TO COME
+
+Describe Angle and how it relates to latitude, longitude, and the `sunwait` command.
