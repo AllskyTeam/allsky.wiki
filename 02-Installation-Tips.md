@@ -4,7 +4,7 @@
 This will be improved in a future release.
 
 ***
-### To install the AllSky Software in a different location: 
+### Install the AllSky software in a different location: 
 If you want to install it in, for example, `/home/xyz`, do the following:  
 ~~~
 sudo mkdir /home/xyz    # if it's not already there.
