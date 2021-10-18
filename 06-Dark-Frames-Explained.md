@@ -17,20 +17,33 @@ Not currently because RPiHQ cameras do not have a camera temperature sensor.  We
 
 ### How do I use darks?
 There are two steps:
-1. Capture dark frames.  Cover your camera lens then sett the `Dark Frame` option in the WebUI to `Yes` and click on the `Save changes` button.  After you are done (possibly in the morning), set the `Dark Frame` option to `No`, restart the software, and uncover the lens.  You will notice images in the `allsky/darks` folder; if there are none, something went wrong so check the `/var/log/allsky.log` file.
-2. Subtract dark frames.  Set the `DARK_FRAME_SUBTRACTION` option in the `config.sh` file to `"true"` then restart the software.  You will get an error message if there aren't any dark frame, for example, if you do these steps in reverse order.
+1. Capture dark frames.
+   * Cover your camera lens and/or dome.  Make sure NO light can get in.
+   * On the WebUI page, open the `Camera Settings` tab and set `Dark Frame` to Yes.
+   * Click on the `Save changes` button.
+   * Dark frames are created in the `darks` directory. A new dark is created every time the sensor temperature changes by 1 degree C.
+   * After you are done (possibly in the morning), on the `Camera Settings` tab in the WebUI set `Dark Frame` to No.
+   * Click on the `Save changes` button.
+   * If there are no dark frames in the `allsky/darks` folder something went wrong so check the `/var/log/allsky.log` file.
+   * Remove the cover from the lens/dome.
 
+2. Subtract dark frames.
+   * In the WebUI open the `Editor` tab, load `config/config.sh` and set `DARK_FRAME_SUBTRACTION="true"`.
+   * Click on the `Save Changes` button.
+   * Restart the software.  One way to do this is to go to the `Camera Settings` tab and click on the `Save changes` button without making any changes.
+   * You will get an error message if there aren't any dark frame, for example, if you do these steps in reverse order.
+   * Note that dark frames are only subtracted from images taken at night.  Daytime images are bright enough that noise is not an issue.
 
 ### How does the software handle darks?
-When you are **taking** dark frames, the software will turn off auto-exposure and any overlay settings (e.g., time) and use your nighttime settings for maxexposure, gain, bin, and delay.
+When you are **taking** dark frames, the software will turn off auto-exposure and any overlay settings (e.g., time) and use your nighttime settings for Max Auto-Exposure, Gain, Binning and Delay.
 
-**NOTE:** If you later change the maxexposure, gain, or bin you should discard the old darks and take new ones.
+**NOTE:** If you later change the Max Auto-Exposure, Gain, or Binning you should discard the old darks and take new ones.
 
-When a dark image is taken a file called `dark.jpg` (or `dark.png`) is saved and the sensor temperature is save to a file called `temperature.txt`.  The dark subtract software then moves the dark image to the `darks` directory with a name like "XX.jpg", where "XX" is the temperature.  It will continue to do this until you restart the software with dark frame capture off.
+When a dark image is taken a file called `dark.jpg` (or `dark.png`) is saved and the sensor temperature is save to a file called `temperature.txt`.  The dark subtract software then moves the dark image to the `darks` directory with a name like "XX.jpg", where "XX" is the temperature.  It will continue to do this until you restart the software with dark frame capture off.  New files are created for every 1 degree C change in temperature.
 
 Some people put their camera in the freezer before taking darks, then take darks until the camera is fully warmed.  If that's not possible, take darks a few times a year when the temperature changes.  The goal is to have a range of temperatures, but it's not critical to have EVERY possible temperature.  A 2 or 3 degree spread is usually fine, e.g., 21.jpg, 24.jgp, 26.jpg.
 
 When darks are being **subtracted**, the software looks in the `darks` directory for the dark frame that is closest to the current temperature.
 For example, if the current temperature in `temperature.txt` is 21 and you have 3 darks, 17.jpg, 20.jpg, and 23.jpg, the software will pick 20.jpg because it's only 1 degree off from the current temperature of 21.
 
-The software does not actually look **in **the files - it simply looks at the **names **of the files.  Unless something is really weird with your camera, or your darks are pretty old, the closest dark frame will give the best results, assuming the dark and the light images have the same settings like exposure time, binning, etc.
+The software does not actually look **in** the files - it simply looks at the **names** of the files.  Unless something is really weird with your camera, or your darks are pretty old, the closest dark frame will give the best results, assuming the dark and the light images have the same settings like exposure time, binning, etc.
