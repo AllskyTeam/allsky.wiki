@@ -29,4 +29,4 @@ To disable automatic startrails, open `config/config.sh` and set
 STARTRAILS=false
 ```
 
-Tip: if you set the `Image Width` and `Image Height` of your camera in the WebUI `Camera Settings` page to the actual values of your camera, startrails generation will skip any file that's not the correct size.  This will eliminate any garbage images that happen to be generated.
+**Tip**: if you set the `Image Width` and `Image Height` of your camera in the WebUI `Camera Settings` page to the actual values of your camera, startrails generation will skip any file that's not the correct size.  This will eliminate any garbage images that happen to be generated.
