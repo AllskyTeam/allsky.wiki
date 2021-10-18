@@ -1,4 +1,4 @@
-### Overview of AllSky
+### AllSky Suite
 The AllSky suite of software consists of three packages:
 1. `allsky` is the main program that captures and saves images.  See [this](https://github.com/thomasjacquin/allsky).  It can run alone or with one or both the other packages.
 2. `allsky-portal` is the Web User Interface (**WebUI**) used to manage AllSky and to a lesser extent, your Pi.  See [this](https://github.com/thomasjacquin/allsky-portal).  This package must run on the same device as your camera.
