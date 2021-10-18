@@ -1,3 +1,5 @@
+# Welcome to the AllSky Wiki!
+
 This Wiki provides tips for configuring and running the AllSky software, including describing what various features are and how to troubleshoot and fix problems.
 
 We prefer that you **not** change any of the *.cpp, *.sh, or *.php source files; instead, if you find a **problem** please click the `Issues` link above and enter an Issue. If you have a **question** or want to **request a new feature** create a new discussion by clicking on the `Discussions` link above.
