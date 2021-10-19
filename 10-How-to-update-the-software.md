@@ -1,33 +1,34 @@
-# The follow steps are used to update the "allsky" package.
+# Steps to UPDATE the "allsky" package
 
 ### Preparation tasks:  
 * `sudo service allsky stop`  # stops the AllSky service
-* `sudo rm -f /var/log/allsky.log`  # AllSky logs
-* `sudo rm -f /var/log/lighttpd/error.log`  # web server logs
+* `sudo truncate -s 0 /var/log/allsky.log`  # remove old AllSky logs
+* `sudo truncate -s 0 /var/log/lighttpd/error.log`  # remove old web server logs
 
 
 ### Backup current settings:  
 * `cd`
 * `mv allsky allsky.bak`
-*  If you have the WebUI installed
-   * `sudo mv /etc/raspap /etc/raspap.bak`
+*  If you have the WebUI installed:
+   * `sudo cp /etc/raspap /etc/raspap.bak   # ??? Is this needed?`
 *  If you have allsky-website installed:
    * `sudo mv /var/www/html /var/www/html.bak`
 
 
-### Install "allsky" package:  
+### Re-install the "allsky" package:  
 * `cd`
 * `git clone --recursive https://github.com/thomasjacquin/allsky.git`
 * `cd allsky`
 * `./install.sh`
-* At the prompt for primary camera type, select an option.  Note that "auto" is no longer allowed.
-* At the prompt to reboot, type `yes`. 
+  * Select a camera when prompted.  Note that "auto" is no longer allowed.
+  * At the prompt to reboot, type `yes`. 
+* If you have the "allsky-portal" package installed, you should re-install it to keep it in sync with the "allsky" package.
 
-
-### Install "allsky-portal" package (administrative WebUI, previously called "GUI"):
+### Re-install the "allsky-portal" package (Web User Interface (WebUI), previously called "GUI"):
 * `cd ~/allsky`
 * `sudo gui/install.sh [new_host_name]`
-* Enter `yes` to reboot
+  * On a re-installation you normally will not change the host name (it was changed on the initial installation).  However, if you don't specify a new host name on the command line, you will be prompted if you want to use the default.
+  * Enter `yes` to reboot
 
 By default, your Pi will renamed to "allsky".  If you want to change the name, or you have multiple Pi's, specify a different name for `new_host_name`.
 
@@ -69,7 +70,7 @@ Optionally restore your saved startrails, keograms, and timelapse (if you have a
 
 ### Restart the service:  
 * `sudo service allsky restart`
-* Check `/var/log/allsky.log` to ensure there are no issues:  `tail -f /var/log/allsky.log`.
+* Check the log to ensure there are no issues:  `tail -f /var/log/allsky.log`.
 
 
 Delete the backups after a day or two when you know things are going well.
