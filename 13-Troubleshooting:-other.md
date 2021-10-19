@@ -46,11 +46,20 @@ This also happens if you change the extension, for example, from "image.jpg" to 
 
 ***
 ### Can't save image because one is already being saved.
-This message appears in the log file when the time to save an image is more than the time to take an image plus the delay between images.
-For example, if it takes 10 seconds to save an image but your exposure time is 1 second and your delay between exposures is 2 seconds (for a total of 3 seconds), the software will try to save the second picture while the first one is still being saved.
+This message appears in `/var/log/allsky.log` when the time to save and process an image is greater than the time to take an image plus the delay between images.
+For example, if it takes 10 seconds to save and process an image but your exposure time is 1 second and your delay between exposures is 2 seconds (for a total of 3 seconds), the software will try to save the second picture while the first one is still being saved.
+
 png files can take 10 or more seconds to save on a Pi 4 because there is no hardware support for them.
 You may also see these messages if the delay between images is too short, e.g., less than a second.
-There may be "file shrunk" messages in `/var/log/lighttpd/error.log` which means that a file shrunk in size while the web server was reading it.
+
+There also may be messages like these in `/var/log/lighttpd/error.log`:
+~~~
+2021-10-19 15:17:10: (chunk.c.831) file shrunk: /home/pi/allsky/inage.jpg
+2021-10-19 15:17:10 (connections.c.456) connection closed: write failed on fd 8
+~~~
+This means that a file shrunk in size while the web server was reading it.
+With these errors you'll also see lots of bands of pixels in the images.
+
 To fix this, increase your delay or save to jpg format instead of png.
 If you have an extremely slow SD card you could also try replacing it with a faster one.
 
@@ -62,13 +71,13 @@ This is usually a settings issue.  Look in `/var/log/lighttpd/error.log` for clu
 
 ***
 ### Images are too light or too dark
-Depending on what camera you have, you can try adjusting the `Gain`, `Brightness`, `Exposure` and `Bin`.
+Depending on what camera you have, you can try adjusting the `Gain`, `Brightness`, `Exposure`, and `Bin`.
 There are separate exposure-related settings for daytime and nighttime, so make sure you pick the right ones.
 During the day you'll normally use `Bin: 1x1` (i.e., binning off), and `Gain: 0` since images are bright enough that you don't need those settings.  If your images are too dark using auto exposure and the exposure length doesn't increase, it may be hitting the maximum exposure limit.  You can set it on the WebUI page but note that ZWO cameras usually have a maximum auto exposure length of 60 seconds.
 
 
 ***
 ### Images flicker in brightness
-Daytime auto exposures use an AllSky algorithm that looks at part of the image (called the `histogram box`) to determine the average brightness, and adjusts exposure to keep the brightness within an acceptable range.  By default the histogram box is centered on the image.  If your camera is positioned such that the Sun or Moon go through that box, your images may flicker, especially if there are clouds outside.  If that's the case, try moving the histogram box to one of the corners (but be sure it's within the image the camera lens produces and NOT in the black border).  You can also try adjusting the histogram box size - it should be around 15% of the width of the camera sensor in pixels.  For a sensor that's 1000 pixels wide, a histogram box of 150 pixels wide is a good place to start.
+Daytime auto exposures with ZWO cameras use an AllSky algorithm that looks at part of the image (called the `histogram box`) to determine the average brightness, and adjusts exposure to keep the brightness within an acceptable range.  By default the histogram box is centered on the image.  If your camera is positioned such that the Sun or Moon go through that box, your images may flicker, especially if there are clouds outside.  If that's the case, try moving the histogram box to one of the corners (but be sure it's within the image the camera lens produces and NOT in the black border).  You can also try adjusting the histogram box size - it should be around 15% of the width of the camera sensor in pixels.  For a sensor that's 1000 pixels wide, a histogram box of 150 pixels wide is a good place to start.
 
 The exposure algorithm is good but may need some tuning and we will be looking at ways to improve it.
