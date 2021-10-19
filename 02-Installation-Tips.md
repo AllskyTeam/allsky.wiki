@@ -11,7 +11,7 @@ sudo mkdir /home/xyz    # if it's not already there.
 sudo chown pi:pi /home/xyz
 cd /home/xyz
 sudo apt-get install git
-git clone --recursive https://github.com/thomasjacquin/allsky.git
+git clone --recursive https://github.com/thomasjacquin/allsky.git    # this creates the "allsky" directory
 cd allsky
 ./install.sh
 ~~~
