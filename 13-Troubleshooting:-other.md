@@ -1,17 +1,3 @@
-### Always include git revision in issues
-Whenever reporting issues, include the output of `git log | head`.
-
-***
-### Pro-tip: install the `gh` cli tool on your allsky machine, so you can easily collaborate using Github Gists
-Click [here](https://cli.github.com/) for the full details or download the latest release from [here](https://github.com/cli/cli/releases/latest). Once you have the cli installed, you can easily upload a script you wrote with something like:
-
-* `gh gist create -d "a tool to find alien spaceships" < my_awesome_allsky_script.py`
-
-or share logs using something like
-* `journalctl --since 05:00 -u allsky | gh gist create`
-* `gh gist create < log.txt`
-
-***
 ### Images aren't saved due to ASI_ERROR_TIMEOUT
 In prior versions of AllSky Software the ZWO camera's video mode was turned on when the AllSky Software started and was turned off when the Software stopped.  This meant the cameras was working all the time, even in between pictures, which resulted in a hotter camera.  Version 0.8 of the AllSky Software changed this to start video mode, take a picture, then stop video mode.  Although this resulted in a large decrease in sensor temperature, on some cameras it resulted in ASI_ERROR_TIMEOUTs which kept images from being saved.
 If you are having these problems (an occasional message can be ignored) try the following, in this order:
