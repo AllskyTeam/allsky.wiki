@@ -10,7 +10,7 @@
 * `cd`
 * `mv allsky allsky.bak`
 *  If you have the WebUI installed:
-   * `sudo cp /etc/raspap /etc/raspap.bak   # ??? Is this needed?`
+   * `sudo cp /etc/raspap /etc/raspap.bak`   # **??? Is this needed?**
 *  If you have allsky-website installed:
    * `sudo mv /var/www/html /var/www/html.bak`
 
@@ -22,19 +22,17 @@
 * `./install.sh`
   * Select a camera when prompted.  Note that "auto" is no longer allowed.
   * At the prompt to reboot, type `yes`. 
-* If you have the "allsky-portal" package installed, you should re-install it to keep it in sync with the "allsky" package.
+* If you have the "allsky-portal" package installed, you should re-install it to keep it in sync with the `allsky` package.
 
 ### Re-install the "allsky-portal" package (Web User Interface (WebUI), previously called "GUI"):
 * `cd ~/allsky`
-* `sudo gui/install.sh [new_host_name]`
-  * On a re-installation you normally will not change the host name (it was changed on the initial installation).  However, if you don't specify a new host name on the command line, you will be prompted if you want to use the default.
+* `sudo gui/install.sh`
+  * On a re-installation you normally will not change the host name (it was changed on the initial installation), but you can.
   * Enter `yes` to reboot
-
-By default, your Pi will renamed to "allsky".  If you want to change the name, or you have multiple Pi's, specify a different name for `new_host_name`.
 
 
 ### Configure the system:  
-* In a web browser window, go to `http://new_host_name` where "new_host_name" is what was used in the step above.  This will open the WebUI.  
+* **After rebooting**, go to `http://new_host_name` where "new_host_name" is what was used in the step above.  This will open the WebUI.  
 * Enter the default user name ("admin") and password ("secret").
 * Click on the `Camera Settings` link.  
 * Enter your prior settings.  _We will automate this step in the future._
