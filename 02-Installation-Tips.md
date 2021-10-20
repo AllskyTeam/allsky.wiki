@@ -16,14 +16,12 @@ cd allsky
 ./install.sh
 ~~~
 
-If you then install "allsky-portal", _before using it_ change the `ALLSKY_HOME` location in:
-* `/var/www/html/index.php`
-* `/var/www/html/public.php`
-* `/var/www/html/includes/file_save.php`
+If you already had the WebUI installed it won't know about the new location so you'll need to re-install it:
+* `cd ~/allsky`
+* `sudo gui/install.sh`
+* When prompted for a host name, use the existing one.
+* If you have the `allsky-website` installed it's files will not be impacted by re-installing the WebUI. 
 
-Change `/home/pi/allsky` to the directory where you installed "allsky", for example, `/home/xyz`.
-
-**A SOON-TO-BE-RELEASED VERSION OF allsky/gui/install.sh WILL DO THIS FOR YOU**
 
 ***
 ### Install the web interface on a remote machine  
