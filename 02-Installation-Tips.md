@@ -1,9 +1,8 @@
-## First step after installing the "allsky" package
-**IMPORTANT:** After you install the AllSky Software and before you run it or install the WebUI, manually edit the `config/config.sh` file and set the `CAMERA` variable to your type of camera - either `ZWO` or `RPiHQ`.  Note that `auto` is no longer allowed.
-
-This will be improved in a future release.
-
+### Pi host names
+The installation script in the `allsky` package starting October 18, 2021 prompts for your camera type, and when installing the WebUI it prompts for a new host name (default is 'allsky').  If you have multiple Pi's they must all have unique names.
 ***
+
+
 ### Install the AllSky software in a different location: 
 If you want to install it in, for example, `/home/xyz`, do the following:  
 ~~~
@@ -16,12 +15,13 @@ cd allsky
 ./install.sh
 ~~~
 
-If you already had the WebUI installed it won't know about the new location so you'll need to re-install it:
-* `cd ~/allsky`
-* `sudo gui/install.sh`
-* When prompted for a host name, use the existing one.
-* If you have the `allsky-website` installed it's files will not be impacted by re-installing the WebUI. 
+If you **already** had the WebUI installed it won't know about /home/xyz so you'll need to re-install the WebUI:
+1. `cd ~/allsky`
+1. `sudo gui/install.sh`
+1. When prompted for a host name, use the existing one.
+1. If you have the `allsky-website` installed it's files will not be impacted by re-installing the WebUI. 
 
+If you are installing the WebUI for the **first time** follow steps 1 and 2 and for step 3, select a **new** host name.
 
 ***
 ### Install the web interface on a remote machine  
