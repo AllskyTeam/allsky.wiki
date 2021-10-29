@@ -34,21 +34,22 @@ STARTRAILS=false
 
 ***
 ### Troubleshooting
-If your startrails aren't working and you get a message "No images below threshold 0.100, writing the minimum image only", this means all your images are too bright.
-If startrails previously worked, did you recently update the `BRIGHTNESS_THRESHOLD `setting in config.sh?  If so, set it back to what it used to be.
+If your startrails aren't working and you get a message **No images below threshold 0.100, writing the minimum image only**, this means all your images are too bright.
+If startrails previously worked, did you recently update the `BRIGHTNESS_THRESHOLD` setting in config.sh?  If so, set it back to what it used to be.
 
-The key to getting startrails to work is making sure the BRIGHTNESS_THRESHOLD setting is correct for your skies.  To do this you need to know typical **nighttime** sky brightness values. Do the following (replace "DATE" with the date of a non-working startrails):
+The key to getting startrails to work is making sure `BRIGHTNESS_THRESHOLD` is correct for your skies.  To do this you need to know typical **nighttime** sky brightness values. Do the following (replace `DATE` with the date of a non-working startrails):
 
 * `mkdir ~/allsky/images/test` # create a temporary directory to hold nighttime images
-* Open a "File Manager" window and go into `allsky/images/DATE`
-* Using the time of each image, **move** the nighttime files to `allsky/images/test` (select with mouse, then drag to the "test" directory).
+* Open a "File Manager" window and go into `allsky/images/DATE`.
+* Using the time of each image, move the **nighttime** files to `allsky/images/test` (select with mouse, then drag to the "test" directory).
+* **nighttime** includes any file you want in the startrails image.
 * `cd ~/allsky/scripts`
 * `./generateForDay.sh -s test`  # run s(tartrails) on the "test" directory, which contains only nighttime images
-* It should say "No images below..."
+* It should say "**No images below**...".
 * Look at the "Minimum..." line.  Set the `BRIGHTNESS_THRESHOLD` to the maximum, or slightly below it.
 * `./generateForDay.sh -s test` # this should give pretty good results
-* Adjust `BRIGHTNESS_THRESHOLD` and re-run "generateForDay.sh" as needed
-* When done, in the "File Manager", move all the images in `allsky/images/test` back to `allsky/images/DATE`
+* Adjust `BRIGHTNESS_THRESHOLD` and re-run "generateForDay.sh" as needed.
+* When done, in the "File Manager", move all the images in `allsky/images/test` back to `allsky/images/DATE`.
 * `rm -fr ~/allsky/images/test`  # remove the temporary directory
 * Now, create the final startrails:
   * `./generateForDay.sh -s DATE`
