@@ -10,9 +10,9 @@ Lenses need to be matched to your camera and your environment. If you're in an u
 ***
 
 ### Moisture on dome
-If you are getting moisture on the inside of your allsky dome, consider adding a heater.  Click [here](https://github.com/thomasjacquin/allsky/issues/113).
-***
+If you are getting moisture on the inside of your allsky dome, consider adding a heater.  Click [here](https://github.com/thomasjacquin/allsky/issues/113) and [here](https://www.instructables.com/Raspberry-Pi-Dew-Heater-for-All-sky-Camera/).
 
+***
 ### Allsky-website: adjust image size
 Adjusting the image size that appears on the allsky-website page is tricky, because the constellation overlay doesn't adjust its size when the image size changes.  To change the image size, change the width and height in `/var/www/html/allsky/virtualsky.json` (or wherever the file is on your server).
 
