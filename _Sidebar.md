@@ -1,7 +1,7 @@
 1. [Welcome to the AllSky Wiki!](https://github.com/thomasjacquin/allsky/wiki)
 1. [Nomenclature](https://github.com/thomasjacquin/allsky/wiki/Nomenclature)
 1. [Installation Tips](https://github.com/thomasjacquin/allsky/wiki/Installation-Tips)
-1. [Settings - under construction](https://github.com/thomasjacquin/allsky/wiki/Settings-(under-construction))
+1. [Settings - under construction](https://github.com/thomasjacquin/allsky/wiki/Settings---under-construction)
 1. [Overlays Tips - under construction](https://github.com/thomasjacquin/allsky/wiki/Overlays-Tips---under-construction)
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
 1. [Dark Frames Explained](https://github.com/thomasjacquin/allsky/wiki/Dark-Frames-Explained)
