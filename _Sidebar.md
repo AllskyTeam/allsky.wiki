@@ -14,4 +14,4 @@
    1. [Timelapse](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-timelapse)
    1. [Image flicker](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-image-flicker)
    1. [Pi](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-Pi)
-   1. [Other](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-other
+   1. [Other](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-other)
