@@ -5,11 +5,11 @@ Daytime auto exposures with ZWO cameras use an AllSky algorithm that looks at pa
 If you are STILL having flicker issues after doing the above, please do the following so we can debug:
 <!-- cd src
 make capture
-sudo service allsky stop
+sudo systemctl stop allsky
 cp capture .. -->
 ~~~
-sudo service allsky stop
+sudo systemctl stop allsky
 sudo truncate -s 0 /var/log/allsky.log
-sudo service allsky start
+sudo systemctl start allsky
 ~~~
 Let it run for a couple minutes so it includes the flickering, then upload `/var/log/allsky.log`.
