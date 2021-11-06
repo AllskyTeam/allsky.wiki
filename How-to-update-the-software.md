@@ -6,7 +6,7 @@
 * `sudo truncate -s 0 /var/log/lighttpd/error.log`  # remove old web server logs
 
 
-### Backup current settings:  
+### Backup current files and settings:  
 * `cd`
 * `mv allsky allsky.bak`
 *  If you have the WebUI installed:
