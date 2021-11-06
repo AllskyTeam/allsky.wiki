@@ -67,7 +67,7 @@ Optionally restore your saved startrails, keograms, and timelapse (if you have a
 
 
 ### Restart the service:  
-* `sudo service allsky restart`
+* `sudo systemctl restart allsky`
 * Check the log to ensure there are no issues:  `tail -f /var/log/allsky.log`.
 
 
