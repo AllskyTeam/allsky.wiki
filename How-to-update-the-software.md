@@ -1,7 +1,7 @@
 # Steps to UPDATE the "allsky" package
 
 ### Preparation tasks:  
-* `sudo service allsky stop`  # stops the AllSky service
+* `sudo systemctl stop allsky`  # stops the AllSky service
 * `sudo truncate -s 0 /var/log/allsky.log`  # remove old AllSky logs
 * `sudo truncate -s 0 /var/log/lighttpd/error.log`  # remove old web server logs
 
