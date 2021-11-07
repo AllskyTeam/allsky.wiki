@@ -25,7 +25,7 @@ If you are having these problems (an occasional message can be ignored) try the 
 This issue is normally resolved by upgrading the firmware on your Pi by doing the following:  
    * `sudo apt update`  
    * `sudo apt full-upgrade`  
-   * `sudo shutdown - r now`
+   * `sudo shutdown -r now`
 
 
 ***
