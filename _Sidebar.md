@@ -15,4 +15,4 @@
    1. [Image flicker](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-image-flicker)
    1. [Pi](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-Pi)
    1. [Other](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-other)
-1.[Picking an allsky camera](https://github.com/thomasjacquin/allsky/wiki/Picking-An-Allsky-Camera)
+1. [Picking an allsky camera](https://github.com/thomasjacquin/allsky/wiki/Picking-An-Allsky-Camera)
