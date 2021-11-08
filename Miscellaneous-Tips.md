@@ -24,7 +24,7 @@ To change the overlay size, edit `overlaySize` in `/var/www/html/allsky/config.j
 
 ***
 ### Always include git revision in issues
-Whenever reporting issues, include the output of `git log | head`.
+Whenever reporting issues, include the output of `cd ~/allsky; git log | head`.
 
 ***
 ### Pro-tip: install the `gh` cli tool on your allsky machine, so you can easily collaborate using Github Gists
