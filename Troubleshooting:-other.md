@@ -10,17 +10,18 @@ If you are having these problems (an occasional message can be ignored) try the 
 1. See if the system is in under-voltage mode or is throttling which could lead to insufficient power getting to the camera:
     * `vcgencmd get_throttled`
     * `throttled=0x0` means no throttling is happening, which is what you want.
-    * Bits 0 and 16 indicate under-voltage; bits 2 and 18 indicate throttling has occurred.
-<!--
-bit: meaning
-0: under-voltage
-1: arm frequency capped
-2: currently throttled 
-16: under-voltage has occurred
-17: arm frequency capped has occurred
-18: throttling has occurred
-0x50005 = BIT(18 ) + BIT(16) + BIT(2) + BIT(0).
--->
+~~~
+      111100000000000001010
+      ||||             ||||_ under-voltage [bit 0]
+      ||||             |||_ currently throttled [bit 1]
+      ||||             ||_ arm frequency capped [bit 2]
+      ||||             |_ soft temperature reached [bit 3]
+      ||||_ under-voltage has occurred since last reboot [bit 17]
+      |||_ throttling has occurred since last reboot [bit 18]
+      ||_ arm frequency capped has occurred since last reboot [bit 19]
+      |_ soft temperature reached since last reboot [bit 20]
+~~~
+
 
 1. If you have easy access to your Pi:
    * Move the camera to a different port or from a USB 2 port to USB 3 or vice versa.
