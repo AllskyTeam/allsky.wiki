@@ -11,3 +11,5 @@ sudo systemctl start allsky
 ~~~
 Wait until the problem occurs, then attach `/var/log/allsky.log` (do not copy/paste it) to your issue.
 The commands above will limit the log file to the time when you were having the problem, which makes it easier for us to find the problem.
+
+In your description, please include the output of `cd ~/allsky; git log | head`.
