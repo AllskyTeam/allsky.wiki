@@ -10,6 +10,7 @@
 1. [Cleaning up a web site](https://github.com/thomasjacquin/allsky/wiki/Cleaning-up-a-web-site)
 1. [How to update the software](https://github.com/thomasjacquin/allsky/wiki/How-to-update-the-software)
 1. Troubleshooting
+   1. [Reporting Issues]()
    1. [Uploads](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-uploads)
    1. [Timelapse](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-timelapse)
    1. [Image flicker](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-image-flicker)
