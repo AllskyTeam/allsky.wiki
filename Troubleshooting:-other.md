@@ -7,9 +7,21 @@ If you are having these problems (an occasional message can be ignored) try the 
 
 1. If you have easy access to your Pi, unplug and replug the camera to fully reboot it. If not, you can power-cycle the port with <br>`sudo uhubctl -a 2 $(grep -l 03c3 /sys/bus/usb/devices/*/idVendor | cut -d / -f 6 | sed -Ee 's/(.*)[.]([0-9]+)$/-l \1 -p \2/')`
 1. Change the USB settings.  In the WebUI, click on the `Camera Settings` link and look for the `USB Bandwidth` setting.  Try increasing and decreasing it, and try turning `Auto USB Bandwidth` on and off.  If you are not using the WebUI, edit the `usb` and `autousb` settings in the `settings_ZWO.json` file and restart the service.
-1. See if the system is throttling which could be due to insufficient power getting to the camera:
+1. See if the system is in under-voltage mode or is throttling which could lead to insufficient power getting to the camera:
     * `vcgencmd get_throttled`
     * `throttled=0x0` means no throttling is happening, which is what you want.
+    * Bits 0 and 16 indicate under-voltage; bits 2 and 18 indicate throttling has occurred.
+<!--
+bit: meaning
+0: under-voltage
+1: arm frequency capped
+2: currently throttled 
+16: under-voltage has occurred
+17: arm frequency capped has occurred
+18: throttling has occurred
+0x50005 = BIT(18 ) + BIT(16) + BIT(2) + BIT(0).
+-->
+
 1. If you have easy access to your Pi:
    * Move the camera to a different port or from a USB 2 port to USB 3 or vice versa.
    * If you have a powered USB hub, plug the hub into your Pi and a power source, and plug the camera into the hub.  The ASI_ERROR_TIMEOUT messages are sometimes caused by insufficient power going to the camera.
