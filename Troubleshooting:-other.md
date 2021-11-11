@@ -10,7 +10,7 @@ If you are having these problems (an occasional message can be ignored) try the 
 1. See if the system is in under-voltage mode or is throttling which could lead to insufficient power getting to the camera:
     * `vcgencmd get_throttled`
     * `throttled=0x0` means no throttling is happening, which is what you want.
-~~~
+    ~~~
       111100000000000001010
       ||||             ||||_ under-voltage [bit 0]
       ||||             |||_ currently throttled [bit 1]
@@ -20,8 +20,8 @@ If you are having these problems (an occasional message can be ignored) try the 
       |||_ throttling has occurred since last reboot [bit 18]
       ||_ arm frequency capped has occurred since last reboot [bit 19]
       |_ soft temperature reached since last reboot [bit 20]
-~~~
-
+    ~~~
+    If you are getting under-voltage, [this power unit](https://lifepo4wered.com/lifepo4wered-pi.html) may help.  Or use a more powerful power supply or power cables with thicker wires.
 
 1. If you have easy access to your Pi:
    * Move the camera to a different port or from a USB 2 port to USB 3 or vice versa.
