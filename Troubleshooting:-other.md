@@ -6,14 +6,6 @@ This issue is normally resolved by upgrading the firmware on your Pi by doing th
 
 
 ***
-### Pi 3B+ doesn't run the latest AllSky Software
-It either hangs while booting with a camera connected or it gives ASI_ERROR_TIMEOUT messages when connecting the camera after booting.
-If you are running the older "stretch" version of Linux, upgrade the GPU firmware:  
-   * `sudo apt-get install rpi-update`    # on Raspbian  
-   * `sudo rpi-update`
-
-
-***
 ### USB reset messages in system logs
 You can ignore entries similar to the following in the system logs:  
 `Sep 15 17:44:28 Pi-Allsky kernel: [108641.695297] usb 1-1.5: reset high-speed USB device number 4 using dwc_otg`
