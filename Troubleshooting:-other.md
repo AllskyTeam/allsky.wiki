@@ -22,11 +22,6 @@ They are caused by the ZWO software whenever video mode is turned on, which is e
 
 
 ***
-### After changing the file name you no longer see images on the website
-If you change the file name or extension (for example, from "image.jpg" to "myimage.jpg") update the `filename` value in `/var/www/html/allsky/config.js`.  
-This also happens if you change the extension, for example, from "image.jpg" to "image.png".
-
-***
 ### Can't save image because one is already being saved.
 This message appears in `/var/log/allsky.log` when the time to save and process an image is greater than the time to take an image plus the delay between images.
 For example, if it takes 10 seconds to save and process an image but your exposure time is 1 second and your delay between exposures is 2 seconds (for a total of 3 seconds), the software will try to save the second picture while the first one is still being saved.
@@ -44,11 +39,6 @@ With these errors you'll also see lots of bands of pixels in the images.
 
 To fix this, increase your delay or save to jpg format instead of png.
 If you have an extremely slow SD card you could also try replacing it with a faster one.
-
-
-***
-### Can't access the WebUI or the website
-This is usually a settings issue.  Look in `/var/log/lighttpd/error.log` for clues to the problem.
 
 
 ***
