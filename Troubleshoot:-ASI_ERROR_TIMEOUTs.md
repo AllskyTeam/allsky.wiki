@@ -34,3 +34,14 @@ If you are having these problems (an occasional message can be ignored) try the 
    * Let it run until you notice you are not getting pictures.  
    * `sudo systemctl stop allsky`  
    * Create an Issue and attach (do not copy/paste) /var/log/allsky.log.
+
+
+***
+IGNORE THESE NOTES FOR NOW:
+
+Add ` swiotlb=131072` to end of the line in `/boot/cmdline.txt`.
+Reboot
+This might be needed for cameras with very large sensors like the ASI294MM (8288 x 5644) @ 16 bits.
+This number was chosen because it is the value of 128 * 1024 = 131072. (The default size was 32 * 1024 = 32768).
+
+I checked the content of `/sys/kernel/debug/swiotlb/io_tlb_used` and it was only maxxing out at about 46000, and it was not hitting the limit in `/sys/kernel/debug/swiotlb/io_tlb_nslabs` listed as 131072.
