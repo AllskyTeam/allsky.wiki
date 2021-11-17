@@ -2,7 +2,7 @@
 1. [Nomenclature](https://github.com/thomasjacquin/allsky/wiki/Nomenclature)
 1. [Installation Tips](https://github.com/thomasjacquin/allsky/wiki/Installation-Tips)
 1. Settings
-   1. [allsky](https://github.com/thomasjacquin/allsky/wiki/Allsky-Settings)
+   1. [allsky](https://github.com/thomasjacquin/allsky/wiki/allsky-Settings)
    1. [allsky-website](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings)
 1. [Overlays Tips - under construction](https://github.com/thomasjacquin/allsky/wiki/Overlays-Tips)
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
