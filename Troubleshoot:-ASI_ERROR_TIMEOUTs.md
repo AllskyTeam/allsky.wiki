@@ -46,3 +46,5 @@ This increases the number of USB buffers from 32 to 128 and might be needed for 
 128 buffers * 1024 bytes/buffer = 131072 bytes.
 
 Prior to this change the contents of `/sys/kernel/debug/swiotlb/io_tlb_used` was hitting the maximum of 32768 bytes.  After the change it was hitting a maximum of about 46000.
+
+Enable `DebugPrint` in `~/.ZWO/ASIconfig.xml` - path depends on the user accessing the camera, but may offer some insight into causes of exposure failure.
