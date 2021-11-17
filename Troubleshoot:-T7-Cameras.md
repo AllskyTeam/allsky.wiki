@@ -1,4 +1,4 @@
-Although the Datyson T7 camera (an OEM version of the ASI120) isn't officially supported, you _may_ get it to work by following these instructions.
+Although the T7 camera (an OEM version of the ASI120, available from many resellers) isn't officially supported, you _may_ get it to work by following these instructions.
 
 * Upgrade the firmware with [ZWO's compatible firmware](https://astronomy-imaging-camera.com/software-drivers).
 * You may need to append `program_usb_boot_mode=0` to `/boot/config.txt`. As this changes some one-time-programmable EPROM, do not set this unless absolutely necessary.
