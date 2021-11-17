@@ -39,9 +39,10 @@ If you are having these problems (an occasional message can be ignored) try the 
 ***
 IGNORE THESE NOTES FOR NOW:
 
-Add ` swiotlb=131072` to end of the line in `/boot/cmdline.txt`.
-Reboot
-This might be needed for cameras with very large sensors like the ASI294MM (8288 x 5644) @ 16 bits.
-This number was chosen because it is the value of 128 * 1024 = 131072. (The default size was 32 * 1024 = 32768).
+Try adding ` swiotlb=131072` to end of the line in `/boot/cmdline.txt`, then reboot.
 
-I checked the content of `/sys/kernel/debug/swiotlb/io_tlb_used` and it was only maxxing out at about 46000, and it was not hitting the limit in `/sys/kernel/debug/swiotlb/io_tlb_nslabs` listed as 131072.
+This increases the number of USB buffers from 32 to 128 and might be needed for cameras with very large sensors like the ASI294MM (8288 x 5644) @ 16 bits.
+32  buffers * 1024 bytes/buffer =  32768 bytes.
+128 buffers * 1024 bytes/buffer = 131072 bytes.
+
+Prior to this change the contents of `/sys/kernel/debug/swiotlb/io_tlb_used` was hitting the maximum of 32768 bytes.  After the change it was hitting a maximum of about 46000.
