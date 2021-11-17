@@ -1,4 +1,4 @@
-This page will list all the settings and what they do.  Right now it's just some notes.
+This page will list all the settings for the "AllSky" package and what they do.  Right now it's just some notes.
 
 **MORE TO COME**
 
