@@ -73,8 +73,7 @@ If you do NOT have the WebUI installed, use "0" for "No" and "1" for "Yes" when 
 | newexposure | Yes | Determines if the new version 0.8 exposure method is used. If you see ASI_ERROR_TIMEOUTs in the log file, try setting this to 0. See [issue 417](https://github.com/thomasjacquin/allsky/issues/417). |
 | debuglevel | 1 | Determines the amount of output in the log file (usually `/var/log/allsky.log` also can be viewed with `journalctl -u allsky`). |
 
-The second configuration file is called `config/config.sh` lets you configure the overall behavior of the camera. Options include functionalities such as upload, timelapse, dark frame subtraction, and keogram creation.  Note that with the WebUI, you can edit the file via the "Editor" link on the left side of the page.
-
+The second configuration file is called `config/config.sh` lets you configure the overall behavior of the camera. Options include functionalities such as dark frame subtraction, keogram and timelapse creation, and upload to a web host.  Note that with the WebUI, you can edit the file via the "Editor" link on the left side of the page.
 
 | Configuration     | Default     | Additional Info |
 | ----------- | ----------- | ----------------|
