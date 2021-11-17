@@ -2,7 +2,7 @@
 1. [Nomenclature](https://github.com/thomasjacquin/allsky/wiki/Nomenclature)
 1. [Installation Tips](https://github.com/thomasjacquin/allsky/wiki/Installation-Tips)
 1. Settings
-1. [Allsky - under construction](https://github.com/thomasjacquin/allsky/wiki/Settings)
+   1. [Allsky - under construction](https://github.com/thomasjacquin/allsky/wiki/Settings)
 1. [Overlays Tips - under construction](https://github.com/thomasjacquin/allsky/wiki/Overlays-Tips)
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
 1. [Dark Frames Explained](https://github.com/thomasjacquin/allsky/wiki/Dark-Frames-Explained)
