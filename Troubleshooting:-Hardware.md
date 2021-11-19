@@ -24,6 +24,8 @@ If your Pi either hangs while booting with a camera connected or it gives ASI_ER
 If you are running the older "Stretch" version of Linux, upgrade the firmware:  
    * `sudo apt-get install rpi-update`    # on Raspbian  
    * `sudo rpi-update`
+
+***
 </details>
 
 
