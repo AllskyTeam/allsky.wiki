@@ -1,6 +1,7 @@
 ### This page is for WebUI (`allsky-portal`) and Website (`allsky-website`) troubleshooting tips.
 
-
+&nbsp;
+&nbsp;
 ***
 ### After changing the file name you no longer see images on the website
 If you change the file name or extension (for example, from "image.jpg" to "myimage.jpg") update the `filename` value in `/var/www/html/allsky/config.js`.  
