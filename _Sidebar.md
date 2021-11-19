@@ -4,7 +4,7 @@
 1. Settings
    1. [allsky](https://github.com/thomasjacquin/allsky/wiki/allsky-Settings)
    1. [allsky-website](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings)
-1. [Overlays Tips - under construction](https://github.com/thomasjacquin/allsky/wiki/Overlays-Tips)
+1. [Overlays Explained](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained)
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
 1. [Dark Frames Explained](https://github.com/thomasjacquin/allsky/wiki/Dark-Frames-Explained)
 1. [Keograms Explained](https://github.com/thomasjacquin/allsky/wiki/Keograms-explained)
