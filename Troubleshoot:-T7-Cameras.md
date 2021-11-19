@@ -1,4 +1,4 @@
-Although the T7 camera (an OEM version of the ASI120, available from many resellers) isn't officially supported, you _may_ get it to work by following these instructions.
+The T7 camera (an OEM version of the ASI120, available from many resellers) isn't officially supported, but you _may_ get it to work by following these instructions.
 
 * Upgrade the firmware with [ZWO's compatible firmware](https://astronomy-imaging-camera.com/software-drivers). Without this firmware the camera will not work on linux.
 * You may need to append `program_usb_boot_mode=0` to `/boot/config.txt`. As this changes some one-time-programmable EPROM, do not set this unless absolutely necessary.
