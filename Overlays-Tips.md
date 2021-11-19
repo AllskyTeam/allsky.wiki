@@ -17,15 +17,27 @@ The contents of the text file will go below the optional time, sensor temperatur
 For more information, see the `Extra Text File` setting in the WebUI.
 
 ## Manually
-A manual way to do it is described in this [article](https://stackoverflow.com/questions/23236898/add-text-on-image-at-specific-point-using-imagemagick).
 
 When specifying the starting location of the text, remember that 0,0 is the upper left pixel of the image.
 
 `convert -font helvetica -fill white -pointsize 60 -gravity center -draw "text 0,300 'TEXT TO BE DISPLAYED'" input_image.png output_image.png `
-* -weight bold|italics|?
-* -fill white : text color, can specify as a word (e.g., "white" or a hex value
-* -pointsize 40 : size of text in pixels
-* -gravity north|south|east|west : not needed if specifying exact text position
 
+
+* -weight <bold|italics|?>
+* -fill <color> : text color
+* -stroke <color> : text stroke (i.e., outline) color
+* -strokewidth <number> : width of -stroke in pixels
+* -pointsize <number>: size of text in pixels
+* -gravity <north|south|east|west|center> : not needed if specifying exact text position
+* -font <name> : name of font to use
+* -background Khaki label:"some text" : creates TWO files with "-0" (contains "some text") and "-1" (the input picture) endings.
+* -append : ?
+
+Notes:
+* <color> can specify as a word (e.g., "white") or a hex value (e.g., "#ff44aa")
+* <font_name> : for example, "helvetica"
+
+For more options, run `convert --help`.
+Also see [this page](https://legacy.imagemagick.org/Usage/annotating/).
 
 </details>
