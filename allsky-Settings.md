@@ -1,9 +1,9 @@
 Once you've installed the "allsky" package there are a few configuration files you'll need to modify.
 If you have not installed the WebUI, it is **highly** recommended that you do since it simplifies administration of the AllSky software and provides a description of what each option does.  To install it, execute: `sudo gui/install.sh`.
 
-The tables below give the label in the WebUI as well as the variable name in the actual file.
-
 ### Camera settings
+<details><summary>Click here</summary>
+
 The first configuration file is called `settings_RPiHQ.json` or `settings_ZWO.json`, depending on which camera type you have. It contains the camera parameters such as exposure, gain, delay, etc.  Many settings have both a daytime ("dayXXXX") and nighttime ("nightXXXX") version.
 If you have the WebUI installed you don't need to know anything about the files themselves as the WebUI hides those details.  If you do NOT have the WebUI those files are in `~/allsky/config` and need to be edited manually.
 
@@ -12,8 +12,9 @@ The range of valid values varies by camera model so is not shown below.  For exa
 
 If you do NOT have the WebUI installed, use "0" for "No" and "1" for "Yes" when manually editing the appropriate `settings_*.json` file.  Also, use "1" for "1x1" binning, "2" for "2x2", etc.
 
+The table below gives the label in the WebUI as well as the variable name in the settings_CAMERA.json file.
 
-| Setting     | Default     | Additional Info |
+| WebUI Setting (variable)    | Default     | Additional Info |
 | ----------- | ----------- | ----------------|
 | width | 0 | 0 means max width. Look up your camera specifications to know what values are supported. |
 | height | 0 |  0 means max height. Look up your camera specifications to know what values are supported. |
@@ -73,18 +74,26 @@ If you do NOT have the WebUI installed, use "0" for "No" and "1" for "Yes" when 
 | newexposure | Yes | Determines if the new version 0.8 exposure method is used. If you see ASI_ERROR_TIMEOUTs in the log file, try setting this to 0. See [issue 417](https://github.com/thomasjacquin/allsky/issues/417). |
 | debuglevel | 1 | Determines the amount of output in the log file (usually `/var/log/allsky.log` also can be viewed with `journalctl -u allsky`). |
 
-The second configuration file is called `config/config.sh` lets you configure the overall behavior of the camera. Options include functionalities such as dark frame subtraction, keogram and timelapse creation, and upload to a web host.  Note that with the WebUI, you can edit the file via the "Editor" link on the left side of the page.
+***
+</details>
 
-| Configuration     | Default     | Additional Info |
-| ----------- | ----------- | ----------------|
-| CAMERA | | Choose between ZWO and RPiHQ.  You MUST set this prior to using the WebUI or AllSky.
+### Software settings 
+<details><summary>Click here</summary>
+
+The `config/config.sh` file lets you configure the overall behavior of the software.
+Options include dark frame subtraction, keogram and timelapse creation, and upload to a web host.
+Note that with the WebUI, you can edit the file via the "Editor" link on the left side of the page.
+
+| Configuration | Default     | Additional Info |
+| ------------- | ----------- | ----------------|
+| CAMERA | | Choose between ZWO and RPiHQ.  You MUST set this prior to using AllSky; if not, you'll receive an error message.
 | IMG_UPLOAD | false | Upload the current image to a server (website, blog, host, etc)? |
 | IMG_DIR | current | Location of the image the website will use.  "allsky" is `/var/www/html/allsky` and "current" is `/home/pi/allsky`. |
 | IMG_PREFIX | liveview- | An optional prefix on the image file name, before "image.jpg" (or whatever your image is called). |
 | IMG_RESIZE | false | Resize images before cropping, stretching, and saving. Adjust width and height according to your own sensor ratio. |
 | IMG_HEIGHT | 2028 | The height of the resized image. |
 | IMG_WIDTH | 1520 | The width of the resized image. |
-| CROP_IMAGE | false | Crop images before stretching and saving. This can be used, for example, to crop out most of the dark border when using a fisheye lens. Cropped images may need the "textx" and/or "texty" settings changed. |
+| CROP_IMAGE | false | Crop images before stretching and saving. This can be used, for example, to crop out most of the dark border when using a fisheye lens. Note the image is cropped from the center so you will need to experiment with the correct settings. Cropped images may need the "textx" and/or "texty" settings changed. |
 | CROP_WIDTH | 640| The width of the resulting image. |
 | CROP_HEIGHT | 480 | The height of the resulting image. |
 | CROP_OFFSET_X | 0 | The x offset to use when cropping. |
@@ -127,10 +136,13 @@ The second configuration file is called `config/config.sh` lets you configure th
 | CAMERA_SETTINGS | n/a | Do not change this line. |
 | ALLSKY_DEBUG_LEVEL | n/a | Do not change this line. |
 
-When using the cropping options the image is cropped from the center so you will need to experiment with the correct width and height values. Normally there will be no need to amend the offset values.
+***
+</details>
+
+### Upload settings
+<details><summary>Click here</summary>
 
 In order to upload files to your website, you'll need to edit connection details in `config/ftp-settings.sh`.  Edit this file via the "Editor" link on the left side of the page.
-
 
 | Configuration     | Default     | Additional Info |
 | ----------- | ----------- | ----------------|
@@ -150,7 +162,11 @@ In order to upload files to your website, you'll need to edit connection details
 | REMOTE_PASSWORD |  | Your ftp / sftp password. |
 | LFTP_COMMANDS | | Any additional commands needed by `lftp`. |
 
-**MORE TO COME**
+***
+</details>
+
+### [MORE TO COME ...]
+<details><summary>Click here</summary>
 
 Describe Angle and how it relates to latitude, longitude, and the `sunwait` command.
 
@@ -159,3 +175,5 @@ sunwait list set angle -6 $latitude $longitude  (lat and long need to have N/S a
 Color balance
 * RPiHQ red: 3.24,  blue: 1.47
 * ASI224MC: ?
+
+</details>
