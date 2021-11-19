@@ -172,8 +172,8 @@ Describe Angle and how it relates to latitude, longitude, and the `sunwait` comm
 
 sunwait list set angle -6 $latitude $longitude  (lat and long need to have N/S and E/W)
 
-Color balance
-* RPiHQ red: 3.24,  blue: 1.47
-* ASI224MC: ?
+These color balances work for some people:
+* RPiHQ Red: 3.24,  Blue: 1.47
+* RPiHQ AWB: Disabled, Red: 2.8, Blue: 2.2, Gamma: 40
 
 </details>
