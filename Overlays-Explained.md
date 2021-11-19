@@ -24,7 +24,7 @@ You'll want to play around with these values to get the best results based on yo
 <details><summary>Click here</summary>
 
 The sky's the limit in terms of what text and images you can manually add to an Allsky image.
-The `convert` command is a great way to add text and images.  Below are _some_ of the options, but execute `convert --help` to see all of them.  [This page](https://legacy.imagemagick.org/Usage/annotating/) has some good example.
+The `convert` command is a great way to add text and images.  Below are _some_ of the options, but execute `convert --help` to see all of them.  [This page](https://legacy.imagemagick.org/Usage/annotating/) has some good example.  [This page](https://imagemagick.org/script/convert.php) is a great resource for options.
 
 **NOTE:** If you create a script to add text and/or images, there is currently no way to have that script automatically called after an image is written to disk.  We are looking at ways to accomplish that.
 
