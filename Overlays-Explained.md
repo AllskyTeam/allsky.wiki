@@ -6,17 +6,17 @@ You can add text to an image automatically or manually, or add images manually.
 ### Automatically add text
 <details><summary>Click here</summary>
 
-**NOTE:** The RPiHQ camera current has _very_ limited text overlay capabilities.  We are working to fix that so it has the same capabilities as ZWO cameras.
+**NOTE:** The RPiHQ camera currently has _very_ _very_ limited text overlay capabilities.  We are working to fix that though.
 
-AllSky is able to automatically add text to an image.  In the WebUI under the "Image overlay settings" section, look for the "Show" settings, like "Show Exposure".  You can also add a line of text using the "Text Overlay" setting.  This line is added after the "Show" data.
+AllSky is able to automatically add text to an image.  In the WebUI under the **Image overlay settings** section, look for the "Show" settings, like **Show Exposure**.  Turning any of these settings on will cause that information to be added to the overlay. You can also add your own line of text using the **Text Overlay** setting.  This line is added after the optional time and before the "Show" data.
 
-Allsky can also add text from a text file you create - see the "Extra Text File" and "Max Age Of Extra" settings.  The AllSky Software reads the "Extra Text File" file and overlays the contents onto your images.  The file can have multiple lines.  The "Max Age Of Extra" setting determines how old the file can be before it is no longer use.  Set it to 0 to always display the information.  This file can contain static information that is rarely updated, or can contain data that is updated regularly by a script you write.  For example, weather information.  If your script updates the file every, for example, one minute, you might want to set the "Max Age Of Extra" setting to 5 minutes so it doesn't display outdated information.
+Allsky can also add text from a file you create - see the **Extra Text File** and **Max Age Of Extra** settings.  The AllSky Software reads the **Extra Text File** file and overlays the contents onto your images.  The file can have multiple lines.  The **Max Age Of Extra** setting determines how old the file can be before it is no longer use.  Set it to **0** to always display the information.  This file can contain static information that is rarely updated, or can contain data that is updated regularly by a script you write.  For example, weather information.  If your script updates the file every, for example, one minute, you might want to set the **Max Age Of Extra** setting to 5 minutes so it doesn't display outdated information.
 
-When considering what to include in the file, remember the size of your image - do you care if the text covers the image?
+When considering what to include in the file, remember the size of your image - do you care if the text covers the image, for example?
 The contents of the text file will go below the optional time, sensor temperature, and other information.
 
-You can format the text that's displayed.  The optional time and "Text Overlay" line are formatted using the "Font Color" and other settings; the remaining data is formatted with the "Small Font Color" setting.  Note that the small font's size is 80% of the size of the large fonts.
-You'll want to play around with these values to give you the best results based on your sensor size, cropping, resizing, etc.
+You can format the text that's displayed.  The optional time and **Text Overlay** lines are formatted using the **Font Color** and other settings; the remaining data is formatted with the **Small Font Color** setting.  Note that the small font's size is 80% of the size of the large fonts. Sorry, but the 80% is not user-settable, but with a big enough donation that could change :-).
+You'll want to play around with these values to get the best results based on your sensor size, cropping, resizing, etc.
 ***
 </details>
 
@@ -24,7 +24,9 @@ You'll want to play around with these values to give you the best results based 
 <details><summary>Click here</summary>
 
 The sky's the limit in terms of what text and images you can manually add to an Allsky image.
-The `convert` command is a great way to add text and images.  Below are _some_ of the options but execute `convert --help` to see all of them.  [This page](https://legacy.imagemagick.org/Usage/annotating/) has some good example.
+The `convert` command is a great way to add text and images.  Below are _some_ of the options, but execute `convert --help` to see all of them.  [This page](https://legacy.imagemagick.org/Usage/annotating/) has some good example.
+
+**NOTE:** If you create a script to add text and/or images, there is currently no way to have that script automatically called after an image is written to disk.  We are looking at ways to accomplish that.
 
 When specifying the starting location of the text or image, remember that 0,0 is the upper left pixel of the AllSky image.
 
@@ -35,20 +37,20 @@ convert -font helvetica -fill white -pointsize 60 -draw "text 0,300 'Hello World
 ```
 Some options you may find useful:
 
-* -weight <bold|italics|?>
-* -fill <color> : text color
-* -stroke <color> : text stroke (i.e., outline) color
-* -strokewidth <number> : width of -stroke in pixels
-* -pointsize <number>: size of text in pixels
-* -gravity <north|south|east|west|center> : not needed if specifying exact text position
-* -font <name> : name of font to use
-* -background Khaki label:"some text" : creates TWO files with "-0" (contains "some text") and "-1" (the input picture) endings.
-* -append : ?
-* -rectangle <width,height,x,y> : usually used with "-fill <color>" before it
-* -undercolor <color> : similar to using "-fill <color> -rectangle <width,height,x,y>" but with no padding
+| **Option**  | **Description** |
+| :------ | :---------- |
+| -weight &lt;bold/italics/?&gt; |
+| -fill &lt;color&gt; | text color
+| -stroke &lt;color&gt; | text stroke (i.e., outline) color
+| -strokewidth &lt;number&gt; | width of -stroke in pixels
+| -pointsize &lt;number&gt; | size of text in pixels
+| -gravity &lt;north/south/east/west/center/northeast&gt; | Specifies where the text should be placed.  It's needed if specifying and exact text position (for example, using "0,300" in the sample command above).
+| -font &lt;name&gt; | Name of the font to use, for example "helvetica", "arial", etc.
+| -background Khaki label:"some text" | creates TWO files with "-0" (contains "some text") and "-1" (the input picture) endings.
+| -rectangle &lt;width,height,x,y&gt; | Creates a rectangle and is usually used with "-fill &lt;color&gt;" before it.
+| -undercolor &lt;color&gt; | similar to using "-fill <color> -rectangle <width,height,x,y>" but with no padding
 
 Notes:
-* <color> can be a word like "white" or a hex value without opacity like "#ff44aa" or with opacity like "#ff44aa88" (where "88" is the opacity - "00" is transparent, "ff" is opaque)
-* <font_name> : for example, "helvetica", "arial", etc.
+* &lt;color&gt; can be a word like "white" or a hex value without opacity like "#ff44aa" or with opacity like "#ff44aa88" (where "88" is the opacity - "00" is transparent, "ff" is opaque)
 
 </details>
