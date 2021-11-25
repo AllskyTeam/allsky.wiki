@@ -18,7 +18,7 @@ This is usually caused by a lack of memory or swap space.  Try the following, in
 1. Decrease the `TIMELAPSEWIDTH `and `TIMELAPSEHEIGHT` variables in `config/config.sh`.
 1. Bin your images 2x2.
 
-If the number in the "VIRT" (virtual memory) column of `htop` hits a maximum of around 2900 and then the timelapse fails, adding swap space will unlikely fix the issue so you'll need to try one of the other workarounds.  Unfortunately the `ffmpeg` command (which actually looks at all the images and creates the timelapse video) has a limited amount of memory it can use, regardless of how much you actually have on your Pi.
+If the number in the "VIRT" (virtual memory) column of `htop` hits a maximum of around **2900M** and then the timelapse fails, adding swap space will unlikely fix the issue so you'll need to try one of the other workarounds.  Unfortunately the `ffmpeg` command (which actually looks at all the images and creates the timelapse video) has a limited amount of memory it can use, regardless of how much you actually have on your Pi.
 
 ***
 ### "deprecated pixel format used, make sure you did set range correctly"
