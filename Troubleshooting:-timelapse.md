@@ -17,6 +17,8 @@ This is usually caused by a lack of memory or swap space.  Try the following, in
 1. Increase swap space, especially if you have a Pi Zero or Pi 3 or earlier which have limited memory.  Click [here](https://pimylifeup.com/raspberry-pi-swap-file/) for details.  1 GB (1024 MB) of swap is a good amount.
 1. Decrease the `TIMELAPSEWIDTH `and `TIMELAPSEHEIGHT` variables in `config/config.sh`.
 1. Bin your images 2x2.
+1. **Another possibility** if you don't want to decrease the size of the video is to use the mpeg4 coded by setting `VCODEC="mpeg4"` in config/config.sh.  The mpeg4 codec uses significantly less memory.  
+   Note: the video may have color banding; if you don't like it then use a different workaround.
 
 If the number in the "VIRT" (virtual memory) column of `htop` hits a maximum of around **2900M** and then the timelapse fails, adding swap space will unlikely fix the issue so you'll need to try one of the other workarounds.  Unfortunately the `ffmpeg` command (which actually looks at all the images and creates the timelapse video) has a limited amount of memory it can use, regardless of how much you actually have on your Pi.
 
