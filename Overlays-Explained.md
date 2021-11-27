@@ -20,7 +20,7 @@ You'll want to play around with these values to get the best results based on yo
 ***
 </details>
 
-### Manually add text, images and/or drawings
+### Manually add text, images, and/or drawings
 <details><summary>Click here</summary>
 
 The sky's the limit in terms of what text, images, and drawings you can manually add to an Allsky image.
@@ -40,7 +40,7 @@ Some options you may find useful:
 | **Option**  | **Description** |
 | :------ | :---------- |
 | -draw | Allows adding text and all sorts of shapes to an image.  See [this page](https://imagemagick.org/script/command-line-options.php#draw).
-| -weight &lt;bold/italics/?&gt; |
+| -weight &lt;font weight&gt; | See [here](https://imagemagick.org/script/command-line-options.php#weight) for a list of possible weights, such as **bold**.
 | -fill &lt;color&gt; | text color
 | -stroke &lt;color&gt; | text stroke (i.e., outline) color
 | -strokewidth &lt;number&gt; | width of -stroke in pixels
