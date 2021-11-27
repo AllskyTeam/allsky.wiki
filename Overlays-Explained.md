@@ -1,12 +1,12 @@
 ## What is an "Overlay"?
 An overlay is information that is added on top of each image.  This often includes the time the image was taken, the sensor temperature, and other information.  It can also include any other text or images you want.
 
-You can add text to an image automatically or manually, or add images manually.
+You can add text to an image automatically or manually, or add images and drawings manually.
 
 ### Automatically add text
 <details><summary>Click here</summary>
 
-**NOTE:** The RPiHQ camera currently has _very_ _very_ limited text overlay capabilities.  We are working to fix that though.
+**NOTE:** The RPiHQ camera currently has _very_ limited text overlay capabilities.  A version that resolves that is forthcoming.
 
 AllSky is able to automatically add text to an image.  In the WebUI under the **Image overlay settings** section, look for the "Show" settings, like **Show Exposure**.  Turning any of these settings on will cause that information to be added to the overlay. You can also add your own line of text using the **Text Overlay** setting.  This line is added after the optional time and before the "Show" data.
 
@@ -20,13 +20,13 @@ You'll want to play around with these values to get the best results based on yo
 ***
 </details>
 
-### Manually add text and/or images
+### Manually add text, images and/or drawings
 <details><summary>Click here</summary>
 
-The sky's the limit in terms of what text and images you can manually add to an Allsky image.
-The `convert` command is a great way to add text and images.  Below are _some_ of the options, but execute `convert --help` to see all of them.  [This page](https://legacy.imagemagick.org/Usage/annotating/) has some good example.  [This page](https://imagemagick.org/script/convert.php) is a great resource for options.
+The sky's the limit in terms of what text, images, and drawings you can manually add to an Allsky image.
+The `convert` command is a great way to add these.  Below are _some_ of the options, but execute `convert --help` to see all of them.  [This page](https://legacy.imagemagick.org/Usage/annotating/) has some good example.  [This page](https://imagemagick.org/script/convert.php) and [this page](https://imagemagick.org/script/command-line-options.php) are great resources for options.
 
-**NOTE:** If you create a script to add text and/or images, there is currently no way to have that script automatically called after an image is written to disk.  We are looking at ways to accomplish that.
+**NOTE:** If you create a script to add something to an image, there is currently no way to have that script automatically called after an image is written to disk.  We are looking at ways to accomplish that.
 
 When specifying the starting location of the text or image, remember that 0,0 is the upper left pixel of the AllSky image.
 
@@ -39,6 +39,7 @@ Some options you may find useful:
 
 | **Option**  | **Description** |
 | :------ | :---------- |
+| -draw | Allows adding text and all sorts of shapes to an image.  See [this page](https://imagemagick.org/script/command-line-options.php#draw).
 | -weight &lt;bold/italics/?&gt; |
 | -fill &lt;color&gt; | text color
 | -stroke &lt;color&gt; | text stroke (i.e., outline) color
