@@ -4,6 +4,11 @@ If you have not installed the WebUI, it is **highly** recommended that you do si
 ### Camera settings
 <details><summary>Click here</summary>
 
+**IMPORTANT NOTE FOR PEOPLE WITH AN RPiHQ CAMERA ON THE "BULLSEYE" OPERATING SYSTEM**
+
+Several settings have different ranges on Bullseye versus Buster, so you'll need to update them.  For example, "Brightness" in Buster ranged from 0 (black) to 100 (white).  In Bullseye it's now -100 to 100.
+***
+
 The first configuration file is called `settings_RPiHQ.json` or `settings_ZWO.json`, depending on which camera type you have. It contains the camera parameters such as exposure, gain, delay, etc.  Many settings have both a daytime ("dayXXXX") and nighttime ("nightXXXX") version.
 If you have the WebUI installed you don't need to know anything about the files themselves as the WebUI hides those details.  If you do NOT have the WebUI those files are in `~/allsky/config` and need to be edited manually.
 
