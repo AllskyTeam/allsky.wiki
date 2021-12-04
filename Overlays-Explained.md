@@ -6,7 +6,7 @@ You can add text to an image automatically or manually, or add images and drawin
 ### Automatically add text
 <details><summary>Click here</summary>
 
-**NOTE:** The RPiHQ camera currently has _very_ limited text overlay capabilities.  A version that resolves that is forthcoming.
+**NOTE:** As of December 3, 2021, the RPiHQ camera supports most of the text overlay that the ZWO camera supports - it does not support the "extra text" file yet.
 
 AllSky is able to automatically add text to an image.  In the WebUI under the **Image overlay settings** section, look for the "Show" settings, like **Show Exposure**.  Turning any of these settings on will cause that information to be added to the overlay. You can also add your own line of text using the **Text Overlay** setting.  This line is added after the optional time and before the "Show" data.
 
@@ -47,9 +47,7 @@ Some options you may find useful:
 | -pointsize &lt;number&gt; | size of text in pixels
 | -gravity &lt;north/south/east/west/center/northeast&gt; | Specifies where the text should be placed.  It's needed if specifying and exact text position (for example, using "0,300" in the sample command above).
 | -font &lt;name&gt; | Name of the font to use, for example "helvetica", "arial", etc.
-| -background Khaki label:"some text" | creates TWO files with "-0" (contains "some text") and "-1" (the input picture) endings.
 | -rectangle &lt;width,height,x,y&gt; | Creates a rectangle and is usually used with "-fill &lt;color&gt;" before it.
-| -undercolor &lt;color&gt; | similar to using "-fill <color> -rectangle <width,height,x,y>" but with no padding
 
 Notes:
 * &lt;color&gt; can be a word like "white" or a hex value without opacity like "#ff44aa" or with opacity like "#ff44aa88" (where "88" is the opacity - "00" is transparent, "ff" is opaque)
