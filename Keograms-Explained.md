@@ -24,6 +24,11 @@ Arguments:
 -N | --font-name <str> : font name (simplex)
 -S | --font-size <float> : font size (2.0)
 -T | --font-type <int> : font line type (1)
+-Q | --max-threads <int> : limit maximum number of processing threads. (use all cpus)
+-q | --nice-level <int> : nice(2) level of processing threads (10)
+-x | --image-expand : expand image to get the proportions of source
+-c | --channel-info : show channel infos - mean value of R/G/B
+-f | --fixed-channel-number <int> : define number of channels 0=auto, 1=mono, 3=rgb (0=auto)
 
 Font name is one of these OpenCV font names:
         Simplex, Plain, Duplex, Complex, Triplex, ComplexSmall, ScriptSimplex, ScriptComplex
@@ -42,3 +47,7 @@ KEOGRAM="false"
 ```
 
 **Tip**: if you set the `Image Width` and `Image Height` of your camera in the WebUI `Camera Settings` page to the actual values of your camera, keogram generation will skip any file that's not the correct size.  This will eliminate any garbage images that happen to be generated.
+
+**Tip**: use -c for channel infos
+
+**Tip**: use -x to avoid tall and narrow keograms
