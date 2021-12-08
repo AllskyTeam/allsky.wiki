@@ -48,6 +48,6 @@ KEOGRAM="false"
 
 **Tip**: if you set the `Image Width` and `Image Height` of your camera in the WebUI `Camera Settings` page to the actual values of your camera, keogram generation will skip any file that's not the correct size.  This will eliminate any garbage images that happen to be generated.
 
-**Tip**: use -c for channel infos
+**Tip**: use -c for channel infos - Average value of the entire image and the individual channels (RGB)
 
 **Tip**: use -x to avoid tall and narrow keograms
