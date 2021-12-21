@@ -1,0 +1,1 @@
+Version 0.8.3 added some variables to `config_repo/config.sh.repo` that you **must** incorporate into your `config/config.sh` file before running version 0.8.3 or later.
