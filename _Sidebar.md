@@ -1,5 +1,5 @@
-1. [Welcome to the AllSky Wiki!](https://github.com/thomasjacquin/allsky/wiki)<b>hi</b>
-1. [IMPORTANT: Upgrading from 0.8.2 or prior versions](https://github.com/thomasjacquin/allsky/wiki/Upgrade-from-0.8.2-or-prior-versions)
+1. [Welcome to the AllSky Wiki!](https://github.com/thomasjacquin/allsky/wiki)
+1. [<span style="color: red">IMPORTANT: Upgrading from 0.8.2 or prior versions</span>](https://github.com/thomasjacquin/allsky/wiki/Upgrade-from-0.8.2-or-prior-versions)
 1. [Nomenclature](https://github.com/thomasjacquin/allsky/wiki/Nomenclature)
 1. [Installation Tips](https://github.com/thomasjacquin/allsky/wiki/Installation-Tips)
 1. Settings
