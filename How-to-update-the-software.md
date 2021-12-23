@@ -11,7 +11,7 @@
 * `mv allsky allsky.bak`
 *  If you have the WebUI installed:
    * `sudo cp /etc/raspap /etc/raspap.bak`   # **??? Is this needed?**
-*  If you have allsky-website installed:
+*  If you have "allsky-website" installed:
    * `sudo mv /var/www/html /var/www/html.bak`
 
 
@@ -22,12 +22,13 @@
 * `./install.sh`
   * Select a camera when prompted.  Note that "auto" is no longer allowed.
   * At the prompt to reboot, type `yes`. 
-* If you have the "allsky-portal" package installed, you should re-install it to keep it in sync with the `allsky` package.
 
-### Re-install the "allsky-portal" package (Web User Interface (WebUI), previously called "GUI"):
+### Re-install the "allsky-portal" package (WebUI), if already installed:
+If you have the "allsky-portal" package installed, you should re-install it to keep it in sync with the "allsky" package since changes to "allsky" often impact "allsky-portal".
+
 * `cd ~/allsky`
 * `sudo gui/install.sh`
-  * On a re-installation you normally will not change the host name (it was changed on the initial installation), but you can.
+  * On a re-installation you will normally not change the host name (it was changed on the initial installation), but you can.
   * Enter `yes` to reboot
 
 
@@ -56,13 +57,13 @@ Optionally restore your images:
 * `cd`
 * `mv allsky.bak/images allsky`  
 
-Optionally restore your saved startrails, keograms, and timelapse (if you have allsky-website installed):
+Optionally restore your saved startrails, keograms, and timelapse (if you have "allsky-website" installed):
 ~~~
 * new=/var/www/html/allsky
-* cd /var/www/html/bak/allsky
-* mv startrails/*.jpg  startrails/thumbnails  $new/startrails
-* mv keograms/*.jpg  keograms/thumbnails  $new/keograms
-* mv videos/*.mp4  videos/thumbnails  $new/videos
+* cd /var/www/html.bak/allsky
+* mv startrails/*.jpg  startrails/thumbnails  ${new}/startrails
+* mv keograms/*.jpg  keograms/thumbnails  ${new}/keograms
+* mv videos/*.mp4  videos/thumbnails  ${new}/videos
 ~~~
 
 
