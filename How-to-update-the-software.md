@@ -1,4 +1,5 @@
 # Steps to UPDATE the "allsky" package
+If you have the "allsky-portal" package installed, you should re-install it after updating "allsky" to keep the packages in sync since changes to "allsky" often impact "allsky-portal".
 
 ### Preparation tasks:  
 * `sudo systemctl stop allsky`  # stops the AllSky service
@@ -24,7 +25,6 @@
   * At the prompt to reboot, type `yes`. 
 
 ### Re-install the "allsky-portal" package (WebUI), if already installed:
-If you have the "allsky-portal" package installed, you should re-install it to keep it in sync with the "allsky" package since changes to "allsky" often impact "allsky-portal".
 
 * `cd ~/allsky`
 * `sudo gui/install.sh`
