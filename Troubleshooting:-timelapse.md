@@ -1,7 +1,5 @@
 ### Timelapse video is not created
-The first thing to do is check that `TIMELAPSE="true"` is set in `config/config.sh`.
-
-If it is, then you should see a message in `/var/log/allsky.log` like this:
+Check that `TIMELAPSE="true"` is set in `config/config.sh`.  If it is, then you should see a message in `/var/log/allsky.log` like this:
 ```
 *** timelapse.sh: ERROR: ffmpeg failed.
 Error log is in '/home/pi/allsky/tmp/timelapseTMP.txt'.
@@ -13,13 +11,13 @@ Look at the end of the `timelapseTMP.txt` file for an error message that looks l
   OR
 x264 [error]: malloc of size 38600544 failed
 ```
-Try the following:
-1. Install `htop` - it's a nicer version of top, and great for checking ffmpeg's memory use (`sudo apt install htop`). Then run `htop` in one terminal while running `scripts/generateForDay.sh -t DATE` in another terminal to check on ffmpeg's memory use.
-1. If you see the "killed" error, increase swap space, especially if you have a Pi Zero or Pi 3 or earlier which have limited memory.  Click [here](https://pimylifeup.com/raspberry-pi-swap-file/) for details.  1 GB (1024 MB) of swap is a good amount.
-1. If you see the "malloc" error do one of the following:
-   1. Decrease the `TIMELAPSEWIDTH `and `TIMELAPSEHEIGHT` variables in `config/config.sh`.
-   1. Use the "libx265" video codec (VCODEC) in `config/config.sh` along with `TIMELAPSE_EXTRA_PARAMETERS="-x265-params crf=30"`.  The default VCODEC is "libx264" which has a maximum resolution of 4096 × 2304, but the RPiHQ camera's resolution is 4096 x **3040** so causes the "malloc" error (which is a misleading message).  Note that the "libx265" VCODEC creates HUGE files, but file size can be adjusted by changing `crf=30` - lower numbers mean larger, higher-quality videos, while higher numbers mean smaller, lower-quality videos.
-1. Bin your images 2x2.
+To fix, do the following:
+1. Install `htop` via `sudo apt install htop`.  It's a nicer version of `top`, and great for checking ffmpeg's memory use. Run `htop` in one terminal while running `scripts/generateForDay.sh -t DATE` in another terminal to check on ffmpeg's memory use.
+1. If you saw the "killed" error in `timelapseTMP.txt`, increase swap space.  Click [here](https://pimylifeup.com/raspberry-pi-swap-file/) for details.  Start with 1 GB (1024 MB) of swap.
+1. If you saw the "malloc" error do one of the following.  This error is often caused by using a sensor with a resolution higher than 4096 x 2304 in either height, width, or both.  The default video codec (VCODEC) in `config/config.sh` is "libx264" which has a maximum resolution of 4096 × 2304.  However, the RPiHQ, ASI183, and some newer cameras have resolutions higher than the "libx264" limit.
+   1. Decrease the `TIMELAPSEWIDTH `and `TIMELAPSEHEIGHT` variables in `config/config.sh`.  For the RPiHQ camera, try 3110 x 2304; this will keep the same aspect ratio as the original images, but put the resolution under the maximum for the "libx264" VCODEC.
+   1. Bin your images 2x2.  This is similar to halving the `TIMELAPSEWIDTH `and `TIMELAPSEHEIGHT` variables.
+   1. Use the "libx265" VCODEC in `config/config.sh` along with `TIMELAPSE_EXTRA_PARAMETERS="-x265-params crf=30"`.  Note that this VCODEC takes a _long_ time to create a video (x hours on a PI 4b with 1650 RPiHQ images).  It is also **very** sensitive to changes in the crf value - lower numbers mean larger, higher-quality videos, while higher numbers mean smaller, lower-quality videos.  For example, going from crf=30 to crf=25 can increase the video size by over five times.
 
 If the number in the "VIRT" (virtual memory) column of `htop` hits a maximum of around **2900M** and then the timelapse fails, adding swap space will unlikely fix the issue so you'll need to try one of the other workarounds.
 
