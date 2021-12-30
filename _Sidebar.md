@@ -14,12 +14,12 @@
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
 1. Troubleshooting
    1. [Reporting Issues](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues)
-   1. [RPiHQ camera not found or not working](https://github.com/thomasjacquin/allsky/wiki/RPiHQ-camera-not-found-or-not-working)
    1. [ASI_ERROR_TIMEOUTs](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot:-ASI_ERROR_TIMEOUTs)
    1. [Uploads](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-uploads)
    1. [Timelapse](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-timelapse)
    1. [Image flicker](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-image-flicker)
    1. [WebUI and Website](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-WebUI-and-Website)
+   1. [RPiHQ camera not found or not working](https://github.com/thomasjacquin/allsky/wiki/RPiHQ-camera-not-found-or-not-working)
    1. [Hardware](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-Hardware)
    1. [T7 Cameras](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot:-T7-Cameras)
    1. [Other](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-other)
