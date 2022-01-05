@@ -9,6 +9,7 @@
 1. [Dark Frames Explained](https://github.com/thomasjacquin/allsky/wiki/Dark-Frames-Explained)
 1. [Keograms Explained](https://github.com/thomasjacquin/allsky/wiki/Keograms-explained)
 1. [Startrails Explained](https://github.com/thomasjacquin/allsky/wiki/Startrails-Explained)
+1. [DAY/NIGHT and sunrise/sunset Explained](https://github.com/thomasjacquin/allsky/wiki/DAY---NIGHT,-sunrise---sunset)
 1. [Cleaning up a web site](https://github.com/thomasjacquin/allsky/wiki/Cleaning-up-a-web-site)
 1. [How to update the software](https://github.com/thomasjacquin/allsky/wiki/How-to-update-the-software)
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
