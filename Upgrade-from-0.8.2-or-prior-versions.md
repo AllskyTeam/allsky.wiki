@@ -38,6 +38,6 @@ Copy your settings from `~/allsky-OLD/config/ftp-settings.sh` to `allsky/config/
 ~~~shell
 cd ~/allsky
 sudo gui/install.sh
-# On a re-installation you will normally not change the host name (it was changed on the initial installation), but you can.
+# On a re-installation you will normally not change the host name (it was changed on the initial installation).
 # Enter `yes` to reboot.  Allsky will start automatically.
 ~~~
