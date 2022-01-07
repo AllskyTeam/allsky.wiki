@@ -4,7 +4,7 @@
 Version 0.8.3 added some variables to `config_repo/config.sh.repo` that you **must** incorporate into `config/config.sh` file before running Allsky.
 It also deleted a couple files so it's HIGHLY recommended that you do a complete re-install of the Allsky software.
 
-### Installing new Allsky software
+### === Installing new Allsky software
 
 ~~~shell
 sudo systemctl stop allsky     # Stop the Allsky service
@@ -19,7 +19,7 @@ cd allsky
 ~~~
 
 
-### Update config/config.sh
+### === Update config/config.sh
 
 Copy your settings from `~/allsky-OLD/config/config.sh` to `allsky/config/config.sh`, **except** for these variables:
 * **`IMG_DIR`**: The `image.jpg` file is now stored in "allsky/tmp" which required changing the `IMG_DIR` variable.  **If you have the Allsky website (the "allsky-website" package) installed on your Pi** set "imageName" in `/var/www/html/allsky/config.js` to  `imageName: "/current/tmp/image.jpg",`
@@ -27,14 +27,14 @@ Copy your settings from `~/allsky-OLD/config/config.sh` to `allsky/config/config
 * **`REMOVE_BAD_IMAGES`**: Now defaults to "true" since this helps decrease problems when creating startrails, keograms, and timelapse videos.  This only adds a couple seconds every time an image is saved so we recommend leaving it at "true".
 * **`IMG_PREFIX`**: Do not copy - it's no longer used.  The name of the final image is now whatever you specify in the WebUI.
 
-## Do NOT simply copy all the contents of the old file to the new one since other changes were made to the new file in addition to what's listed above.
+### Do NOT simply copy all the contents of the old file to the new one since other changes were made to the new file in addition to what's listed above.
 
 
-### Update config/ftp-settings.sh
+### === Update config/ftp-settings.sh
 Copy your settings from `~/allsky-OLD/config/ftp-settings.sh` to `allsky/config/ftp-settings.sh`.
 
 
-### Re-install the "allsky-portal" package (WebUI), if already installed:
+### === Re-install the "allsky-portal" package (WebUI), if already installed:
 ~~~shell
 cd ~/allsky
 sudo gui/install.sh
