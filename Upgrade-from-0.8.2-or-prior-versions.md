@@ -15,7 +15,7 @@ git clone --recursive https://github.com/thomasjacquin/allsky.git  # puts the ne
 cd allsky
 ./install.sh
 # Select a camera when prompted.
-# At the prompt to reboot, type "no".
+# At the prompt to reboot, type "no".    *** NOTE: do NOT reboot yet ***
 ~~~
 
 
@@ -40,6 +40,16 @@ If upgrading from version 0.8 or later, copy your settings from `~/allsky-OLD/co
 mv ~/allsky-OLD/darks ~/allsky
 ~~~
 
+### === Update the "allsky-website", if installed
+If your version of the "allsky-website" package is more than a few months old, we suggest updating it:
+~~~shell
+cd ~/allsky
+website/install.sh
+~~~
+
+Regardless of whether or not you updated the website, you'll need to update `/var/www/html/allsky/config.js` by changing the "imageName" variable to `/current/tmp/image.jpg`.
+If the image doesn't appear on the website, press F12 and on the right side of the browser window, click on "Network", then check the "Disable cache" box and refresh your browser.  This will force it to re-read the config.js file you just updated.  In order to see the "Network" link you may first need to click on ">>".
+
 
 ### === Re-install the "allsky-portal" package (WebUI), if already installed:
 ~~~shell
@@ -48,3 +58,8 @@ sudo gui/install.sh
 # On a re-installation you will normally not change the host name (it was changed on the initial installation).
 # Enter `yes` to reboot.  Allsky will start automatically.
 ~~~
+
+### === Final steps
+If you did NOT (re)install the WebUI, reboot your Pi now.
+
+Once your Pi is back up, get into the WebUI and change settings as needed.  The overlay settings (font size and spacing) have changed so you'll probably need to update those settings.  There are additional overlay settings you may be interested in.
