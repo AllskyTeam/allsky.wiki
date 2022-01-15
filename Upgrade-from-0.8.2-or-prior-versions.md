@@ -33,6 +33,11 @@ Copy your settings from `~/allsky-OLD/config/config.sh` to `allsky/config/config
 ### === Update config/ftp-settings.sh
 Copy your settings from `~/allsky-OLD/config/ftp-settings.sh` to `allsky/config/ftp-settings.sh`.
 
+### === Restore darks, if using them
+~~~shell
+mv ~/allsky-OLD/darks ~/allsky
+~~~
+
 
 ### === Re-install the "allsky-portal" package (WebUI), if already installed:
 ~~~shell
