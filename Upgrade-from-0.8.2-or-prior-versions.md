@@ -32,6 +32,7 @@ Copy your settings from `~/allsky-OLD/config/config.sh` to `allsky/config/config
 
 ### === Update config/ftp-settings.sh
 If upgrading from version 0.7 or earlier, copy your settings from `~/allsky-OLD/scripts/ftp-settings.sh` to `allsky/config/ftp-settings.sh`.
+
 If upgrading from version 0.8 or later, copy your settings from `~/allsky-OLD/config/ftp-settings.sh` to `allsky/config/ftp-settings.sh`.
 
 ### === Restore darks, if using them
