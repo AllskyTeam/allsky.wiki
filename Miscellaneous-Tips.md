@@ -17,7 +17,7 @@ rm -fr allsky/tmp/*            # Delete everything in the directory, but not the
 ~~~
 Add the following line to "/etc/fstab" (you'll need sudo for this):
 ~~~
-tmpfs /home/pi/allsky/tmp tmpfs size=50M,noatime,lazytime,nodev,nosuid,mode=1777
+tmpfs /home/pi/allsky/tmp tmpfs size=50M,user,noatime,lazytime,nodev,nosuid,mode=1777
 ~~~
 Run:
 ~~~
