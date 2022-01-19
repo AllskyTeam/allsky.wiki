@@ -14,7 +14,7 @@
 1. [How to update the software](https://github.com/thomasjacquin/allsky/wiki/How-to-update-the-software)
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
 1. Troubleshooting
-   1. [<b>Reporting Issues</b><span style='color: red'>hi</span>](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues)
+   1. [<b>Reporting Issues</b>](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues)
    1. [ASI_ERROR_TIMEOUTs](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot:-ASI_ERROR_TIMEOUTs)
    1. [Uploads](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-uploads)
    1. [Timelapse](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-timelapse)
