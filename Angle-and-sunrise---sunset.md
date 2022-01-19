@@ -17,7 +17,7 @@ Many people use an Angle of **-6** for their allsky camera but it's up to you to
 
 To determine what Allsky thinks your daytime and nighttime are, execute:
 ~~~
-( cd ~/allsky; source config/config.sh; ./sunwait list angle $(jq -r ".angle,.latitude,.longitude" ${CAMERA_SETTINGS}) )
+(source ~/allsky/config/config.sh; sunwait list angle $(jq -r ".angle,.latitude,.longitude" ${CAMERA_SETTINGS}))
 ~~~
 It will display the start of daytime followed by the start of nighttime, adjusted for your Angle.
 
