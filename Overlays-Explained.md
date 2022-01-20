@@ -23,6 +23,8 @@ Let's say you want to display the humidity on each image.  The camera doesn't re
 
 The other setting you need to be aware of is **Max Age Of Extra**.  Let's say your software that saves the humidity stops working - the `/home/pi/allsky/humidity.txt` file will still have **Humidity: 21%** forever and that's what your pictures will show.  You may not notice for several days.  As a failsafe, you could set the **Max Age Of Extra** field to **1800** seconds (30 minutes).  Before Allsky saves every picture it checks the age of the file, and if it's LESS than the **Max Age Of Extra** seconds old it will add the contents of the file to the image.  If the file is MORE than **Max Age Of Extra** seconds old it will ignore the file.  If your software starts running again, the next picture will automatically have the humidity because Allsky checks the age of the file before every picture.  Why 30 minutes in this example? Clearly you can set it to anything, but 30 allows for a couple humidity measurements to be missed before it stops displaying the humidity.  For humidity it probably doesn't matter, but for something like wind speed you may want to save it every minute and have a **Max Age Of Extra** of 180 seconds (3 minutes), for example.
 
+If you want to stop using the **Extra Text File** simply erase what's in the field in the WebUI.  At that point it won't matter what's in the **Max Age Of Extra** field since that field only applies if you are using a extra text file.
+
 ***
 </details>
 
