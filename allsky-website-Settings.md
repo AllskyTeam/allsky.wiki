@@ -26,7 +26,7 @@ On the Pi they are in `/var/www/html/allsky` unless you installed the website so
 | auroraForecast     | false             | Displays the 3-day aurora forecast in the top right corner when set to `true` |
 | showOverlayAtStartup     | false             | Determines whether or not the overlay should be displayed when the page is loaded |
 
-[Note 1] - these values are automatically set during installation, based on what's in your camera settings. You can still change it if you wish.
+[Note 1] - these values are automatically set during installation, based on what's in your camera settings. You can still change it if you wish.  
 [Note 2] - this value is automatically set during installation based on your detected Pi model. You can still change it if you wish.
 
 ***
