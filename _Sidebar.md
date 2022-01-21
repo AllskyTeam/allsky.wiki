@@ -21,6 +21,7 @@
    1. [Image flicker](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-image-flicker)
    1. [WebUI and Website](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-WebUI-and-Website)
    1. [RPiHQ camera not found or not working](https://github.com/thomasjacquin/allsky/wiki/RPiHQ-camera-not-found-or-not-working)
+   1. [RPiHQ camera and RETCODE=137](https://github.com/thomasjacquin/allsky/wiki/RETCODE=137-error)
    1. [Hardware](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-Hardware)
    1. [T7 Cameras](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot:-T7-Cameras)
    1. [Other](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-other)
