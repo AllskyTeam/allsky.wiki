@@ -40,5 +40,7 @@ Lenses need to be matched to your camera and your environment. If you're in an u
 <details><summary>Click here</summary>
 
 If you are getting moisture on the inside of your allsky dome, consider adding a heater.  Click [here](https://github.com/thomasjacquin/allsky/issues/113) and [here](https://www.instructables.com/Raspberry-Pi-Dew-Heater-for-All-sky-Camera/).
+
+You can also add a fan to the enclosure that sends air warmed by the Pi into the dome via one hole, and out via another.
 ***
 </details>
