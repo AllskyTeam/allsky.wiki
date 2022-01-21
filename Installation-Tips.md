@@ -1,13 +1,13 @@
 ### Raspberry Pi host names
 <details><summary>Click here</summary>
 
-The installation script in the `allsky` package starting October 18, 2021 prompts for your camera type, and when installing the WebUI it prompts for a new host name (default is 'allsky').  If you have multiple Pi's they must all have unique names.
+The installation script in the `allsky` package starting October 18, 2021 prompts for your camera type, and when installing the WebUI it prompts for a new host name (default is 'allsky').  If you have multiple Pi's on the same network they must all have unique names.
 
 ***
 </details>
 
 
-### Install the AllSky software in a different location:
+### Install the AllSky software in a different location
 <details><summary>Click here</summary>
 
 If you want to install it in, for example, `/home/xyz`, do the following:
@@ -37,9 +37,35 @@ If you are installing the WebUI for the **first time** follow steps 1 and 2 and 
 <details><summary>Click here</summary>
 
 Note this is for installing the `allsky-website` package, not the WebUI (`allsky-portal`), which only works on the Pi.
-By default, installing `allsky-website` by executing `allsky/website/install.sh` installs the files in `/var/www/html/allsky` on your Pi.  If your Pi is not available via the Internet (e.g., it's behind a firewall) you can install the web interface on a publicly-available machine.  In order to do so:
 
-  * The server needs to support Python.
-  * **MORE TO COME**
+Installing `allsky-website` by executing `allsky/website/install.sh` on your Pi installs the files in `/var/www/html/allsky`.
+Many people have their Pi behind a firewall so it's not accessible on the Internet, so they install the web interface on a **different** machine that **is** accessible on the Internet.
+
+To do so, do the following:
+* Create an "allsky" directory on the web server to hold the Allsky website.
+* Grab the allsky-website zip file and copy it's contents to the "allsky" directory on your web server.  
+* Configure your website:
+  * The `fileName` variable in "allsky/config.js" must point to the uploaded image (usually "image.jpg").
+  * See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings) for details on other settings.  Ignore the two NOTEs since you did not install the website on your Pi.
+* On the Pi, update the "config/config.sh" file:
+  * Set `IMG_UPLOAD="true"` to have Allsky upload each image.
+  * Optionally set `RESIZE_UPLOADS="true"` and specify the size in the `RESIZE_UPLOADS_SIZE` variable.  This will resize the images and is useful if your network connections is slow or your camera has a large sensor, i.e., much bigger that will fit on a typical monitor.
+  * Optionally set `UPLOAD_VIDEO="true"` to have Allsky upload the timelapse videos every morning.
+  * Optionally set `UPLOAD_KEOGRAM="true"` to have Allsky upload the keogram files every morning.
+  * Optionally set `UPLOAD_STARTRAILS="true"` to have Allsky upload the startrails files every morning.
+  * Set `POST_END_OF_NIGHT_DATA="true"` to have Allsky send a small file to your website telling it what you consider daytime and nighttime, and whether or not you are taking daytime pictures.
+* On the Pi, update the "config/ftp-settings.sh" file:
+  * Specify the REMOTE_HOST (i.e., web server) name.
+  * Enter the login and password.
+  * Enter the directory names for the images (usually "/allsky").
+  * If you are uploading them, enter the directories for the startrails (usually "/allsky/startrails"), and keograms (usually "/allsky/keograms").
+* Make sure the Pi can upload a file.  If it fails, view the Wiki page on [Troubleshooting uploads](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-uploads).
+* Give your family and friends the URL to your Allsky website so they can enjoy your pictures!
+
+***
+The web server needs to support the following:
+* PHP.
+* The "imagecreatefromjpeg" function in PHP to create thumbnails of the startrails and keogram files.  If that function does not exist, you'll see a thumbnail that says "No thumbnail".  Everything will still work.
+* The `ffmpeg` command to create thumbnails of the timelapse videos.  Note that many hosting solutions don't support this, but you can always ask them.
 
 </details>
