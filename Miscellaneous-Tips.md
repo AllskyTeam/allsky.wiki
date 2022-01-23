@@ -53,7 +53,7 @@ If you display the constellation overlay, you'll notice it no longer fits the im
 * Adjust **overlayOffssetLeft** and **overlayOffsetTop** in `config.js` as needed.
 * Change **az** in `config.js` in needed.
 
-Getting the overlay to be placed over sky image in the correct size and orientation is a trial-and-error effort and may take some time.
+Getting the overlay to be placed over sky image in the correct size and orientation is a trial-and-error effort and may take some time.  It helps to have multiple windows open: one with where you are editing `config.js`, one where you are editing `virtualsky.json`, and a big one that shows the full-size of the image (whatever you will use instead of 960 pixels).
 
 ***
 </details>
