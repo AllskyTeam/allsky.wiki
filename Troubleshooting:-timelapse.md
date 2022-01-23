@@ -20,7 +20,7 @@ x264 [error]: malloc of size 38600544 failed
 To fix, do the following:
 1. Install `htop` via `sudo apt install htop`.  It's a nicer version of `top`, and great for checking ffmpeg's memory use. Run `htop` in one terminal while running `scripts/generateForDay.sh -t DATE` in another terminal to check on ffmpeg's memory use.
 
-1. If you saw the **killed** error in `timelapseTMP.txt`, increase swap space (or buy a Pi with more memory).  The Linux kernel will kill any process that is taking "too much" memory and swap space to avoid system issues. Click [here](https://pimylifeup.com/raspberry-pi-swap-file/) for details on how to increase swap.  Start with 1 GB (1024 MB) of swap.  
+1. If you saw the **Killed** error in `timelapseTMP.txt`, increase swap space (or buy a Pi with more memory).  The Linux kernel will kill any process that is taking "too much" memory and swap space to avoid system issues. Click [here](https://github.com/thomasjacquin/allsky/wiki/Increase-swap-space) for details on how to increase swap.  Start with 1 GB (1024 MB) of swap and if that doesn't work, try 2 GB (2048 MB).   
 If the number in the "VIRT" (virtual memory) column of `htop` hits a maximum of around **2900M** and the timelapse fails, adding swap space will unlikely fix the issue so you'll need to try one of the other workarounds.
 
 1. The **malloc** error is often caused by using high-resolution camera.  The default video codec (VCODEC) in `config/config.sh` is "libx264" which has a maximum resolution of 4096 × 2304 at level 5.2.  However, the RPiHQ, ASI183, and some newer cameras have resolutions higher than the "libx264" limit.  If you saw the **malloc** error do one of the following:
