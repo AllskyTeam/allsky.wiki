@@ -36,16 +36,24 @@ Try get your camera at least roughly focused during the day. It'll be easier to 
 </details>
 
 
-### Allsky-website: adjust image size
+### Allsky-website: adjust image size and overlay
 <details><summary>Click here</summary>
 
-Adjusting the image size that appears on the allsky-website page is tricky, because the constellation overlay doesn't adjust its size when the image size changes.  To change the image size, change the width and height in `/var/www/html/allsky/virtualsky.json` (or wherever the file is on your server).
+The default maximum width of the rectangular image from your camera that's displayed on the website is 960 pixels.  The part of that image that contains the sky is usually smaller and round, possible with the top and bottom cut off.  If you have a large monitor you may wish to increase that size.
 
-If that doesn't help, change the couple occurrences of `max-width: 960px` in the "allsky.css" file.
+To change the image size:
+* If the website is on your Pi, get into the `/var/www/html/allsky` directory.  If the website is on a remote server get into the `allsky` directory.
+* Change both occurrences of **max-width: 960px** in the `allsky.css` file to the image size you want.
+* Refresh your browser.  If the size doesn't change, press F12 in the browser, and on the right side, click on **Network**, then refresh the page.  If you don't see **Network** click on the **>>** to move the menu bar until you see it.
+* If you set **RESIZE_UPLOADS="true"** in `allsky/config/config.sh` that size should be the same or greater than the size of the **max-width** value you set above.
 
-To change the overlay size, edit `overlaySize` in `/var/www/html/allsky/config.js`.  The size and rotation need to be adjusted manually to match the image size.  This is a trial-and-error effort and may take some time.
+If you display the constellation overlay, you'll notice it no longer fits the image.  To fix that:
+* Change the **width** and **height** in `virtualsky.json`.  These should be roughly the size of the sky in the image and should normally be the same value.
+* Change  **overlaySize** in `config.js` to the same as the previous step.
+* Adjust **overlayOffssetLeft** and **overlayOffsetTop** in `config.js` as needed.
+* Change **az** in `config.js` in needed.
 
-**THIS NEEDS TO BE TESTED**
+Getting the overlay to be placed over sky image in the correct size and orientation is a trial-and-error effort and may take some time.
 
 ***
 </details>
