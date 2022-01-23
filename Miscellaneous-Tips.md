@@ -31,7 +31,10 @@ You can make the filesystem any size you want, but 50 MB should be more than suf
 ### Focusing
 <details><summary>Click here</summary>
 
-Try get your camera at least roughly focused during the day. It'll be easier to see your focus ring, and exposure duration will be much shorter. (#580)
+Try get your camera at least roughly focused during the day. It'll be easier to see your focus ring, and exposure duration will be much shorter so you'll get more instant feedback. (#580)
+
+The RPiHQ camera can display a focus metric - enable it in the WebUI. The higher the number, the better focus you have.
+Note that the number can change depending on the brightness, so focus when the brightness isn't changing.
 ***
 </details>
 
