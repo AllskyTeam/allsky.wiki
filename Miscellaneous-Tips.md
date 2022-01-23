@@ -36,7 +36,7 @@ Try get your camera at least roughly focused during the day. It'll be easier to 
 </details>
 
 
-### Allsky-website: adjust image size and overlay
+### Allsky-website: adjust image size and constellation overlay
 <details><summary>Click here</summary>
 
 The default maximum width of the rectangular image from your camera that's displayed on the website is 960 pixels.  The part of that image that contains the sky is usually smaller and round, possible with the top and bottom cut off.  If you have a large monitor you may wish to increase that size.
@@ -53,7 +53,15 @@ If you display the constellation overlay, you'll notice it no longer fits the im
 * Adjust **overlayOffssetLeft** and **overlayOffsetTop** in `config.js` as needed.
 * Change **az** in `config.js` in needed.
 
-Getting the overlay to be placed over sky image in the correct size and orientation is a trial-and-error effort and may take some time.  It helps to have multiple windows open: one with where you are editing `config.js`, one where you are editing `virtualsky.json`, and a big one that shows the full-size of the image (whatever you will use instead of 960 pixels).  It also helps to get the size and placement of the overlay correct before dealing with the rotation (**az**).
+Getting the overlay to be placed over sky image in the correct size and orientation is a trial-and-error effort and may take some time.
+
+### Tips:
+* Increase the opacity of the overlay.  In `allsky.css`, search for **opacity** and increase it up to 1.0 (pure white).
+* Have multiple windows open:
+  * One with where you are editing `config.js`
+  * One where you are editing `virtualsky.json`
+  * A big one that shows the full-size of the image (whatever you will use instead of 960 pixels).
+* Get the size and placement of the overlay correct before dealing with the rotation (**az**).
 
 ***
 </details>
