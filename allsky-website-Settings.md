@@ -13,11 +13,11 @@ On the Pi they are in `/var/www/html/allsky` unless you installed the website so
 | title         | Whitehorse, YT    | Title displayed next to the logo.  Can be anything you want, but keep it short. |
 | imageName     | image.jpg  | The image uploaded from your allsky camera.  To use the image from /home/pi/allsky, enter "/current/zzz" where "zzz" is the name of the image file, e.g., "image.jpg". |
 | location      | Whitehorse        | The location of your camera. |
-| latitude      | [Note 1]          | Latitude of the camera as a decimal number, negative is Southern Equator. |
-| longitude     | [Note 1]          | Longitude of the camera, negative is west. |
+| latitude      | [Note]            | Latitude of the camera as a decimal number, negative is Southern Equator. |
+| longitude     | [Note]            | Longitude of the camera, negative is west. |
 | az            | 180               | Azimuth at the bottom of the image (0 is north, 90 is east, 180 is south, 270 is west). |
 | camera        | ASI224MC          | Your camera model. |
-| computer      | [Note 2]          | Your Raspberry Pi model. |
+| computer      | [Note]            | Your Raspberry Pi model. |
 | owner         | Thomas Jacquin    | The camera owner |
 | auroraMap     | north             | aurora oval map for the north or south hemisphere |
 | overlaySize	| 875               | Size of the overlay, used for width and height. |
@@ -26,8 +26,7 @@ On the Pi they are in `/var/www/html/allsky` unless you installed the website so
 | auroraForecast     | false             | Displays the 3-day aurora forecast in the top right corner when set to `true` |
 | showOverlayAtStartup     | false             | Determines whether or not the overlay should be displayed when the page is loaded |
 
-[Note 1] - these values are automatically set during installation, based on what's in your camera settings. You can still change it if you wish.  
-[Note 2] - this value is automatically set during installation based on your detected Pi model. You can still change it if you wish.
+[Note 1] - On the Pi, these values are automatically set during installation, based on what's in your camera settings and your detected Pi model. You can still change it if you wish.
 
 ***
 </details>
@@ -37,10 +36,10 @@ On the Pi they are in `/var/www/html/allsky` unless you installed the website so
 
 | Option        | Default        | Description  |
 | :------------ | :------------- | :-----|
-| id            | starmap | This is used by the web page so do not change |
-| projection    | fisheye | Leave at the default if your Allsky camera has a fisheye lens
-| width         | 960 | width of the overlay | Width of the sky in the picture, in pixels
-| height        | 960 | height of the overlay | Height of the sky in the picture, in pixels
+| id            | starmap | This is used by the web page so **do not change** |
+| projection    | fisheye | Leave at the default if your Allsky camera has a fisheye lens (most do)
+| width         | 960 | Width of the sky overlay, in pixels
+| height        | 960 | Height of the sky overlay, in pixels
 | constellations| true | Show constellation lines? |
 | mouse         | false | Allow the mouse to rotate the overlay? |
 | gridlines_eq  | true | Show the RA/Dec grid lines? |
@@ -56,6 +55,8 @@ On the Pi they are in `/var/www/html/allsky` unless you installed the website so
 
 </details>
 
+
+***
 
 ## Adjusting image size and constellation overlay
 <details><summary>Click here</summary>
