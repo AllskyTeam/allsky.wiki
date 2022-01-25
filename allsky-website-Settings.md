@@ -10,7 +10,7 @@ On the Pi they are in `/var/www/html/allsky` unless you installed the website so
 
 | Option        | Default           | Description  |
 | :------------- | :-------------    | :-----|
-| title         | Whitehorse, YT    | Title displayed next to the logo.  Can be anything you want, but keep it short. |
+| title         | Whitehorse, YT    | Title displayed next to the logo.  Can be anything you want, but keep it short. It is also displayed on the tab in your browser. |
 | imageName     | image.jpg  | The image uploaded from your allsky camera.  To use the image from /home/pi/allsky, enter "/current/zzz" where "zzz" is the name of the image file, e.g., "image.jpg". |
 | location      | Whitehorse        | The location of your camera. |
 | latitude      | [Note]            | Latitude of the camera as a decimal number, negative is Southern Equator. |
