@@ -45,7 +45,7 @@ Any option whose default is **XX_need_to_update_XX** needs to be updated prior t
 | constellations| true           | Show constellation lines? |
 | mouse         | false          | Allow the mouse to rotate the overlay? |
 | gridlines_eq  | true           | Show the RA/Dec grid lines? |
-| keyboard      | true           | Allow keyboard controls? See the `virtualsky/virtualsky.js` file around line 3065 for a list of keyboard commands. For example, typing "M" toggles the "showgalaxy" view. |
+| keyboard      | true           | Allow keyboard controls? See the `virtualsky/virtualsky.js` file around line 3065 for a list of keyboard commands. If set to "true", type "?" when over the image for help information. |
 | showdate      | false          | Show the date and time?  Not really needed if you add the date and time to your images. |
 | showposition  | false          | Show/hide the latitude/longitude |
 | sky_gradient  | false          | Should the sky lighten toward the horizon? |
