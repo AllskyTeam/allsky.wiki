@@ -40,14 +40,12 @@ Any option whose default is **XX_need_to_update_XX** needs to be updated prior t
 | :------------ | :------------- | :----------  |
 | id            | starmap        | This is used by the web page; **do not change**. |
 | projection    | fisheye        | Leave at the default if your Allsky camera has a fisheye lens (most do).
-| width         | 960            | Width of the sky overlay, in pixels.
-| height        | 960            | Height of the sky overlay, in pixels.
 | constellations| true           | Show constellation lines? |
-| mouse         | false          | Allow the mouse to rotate the overlay? |
+| mouse         | false          | Allow the mouse to rotate the overlay? Can be useful when trying to get the overlay to fit properly over your image. |
 | gridlines_eq  | true           | Show the RA/Dec grid lines? |
 | keyboard      | true           | Allow keyboard controls? See the `virtualsky/virtualsky.js` file around line 3065 for a list of keyboard commands. If set to "true", type "?" when over the image for help information. |
 | showdate      | false          | Show the date and time?  Not really needed if you add the date and time to your images. |
-| showposition  | false          | Show/hide the latitude/longitude |
+| showposition  | false          | Show/hide the latitude/longitude.  Not very useful since clicking on the camera icon on the left displays this information. |
 | sky_gradient  | false          | Should the sky lighten toward the horizon? |
 | gradient      | false          | Reduce the brightness of stars near the horizon? |
 | showgalaxy    | true           | Show galaxies? |
