@@ -36,6 +36,8 @@ Any option whose default is **XX_need_to_update_XX** needs to be updated prior t
 ### `virtualsky.json` options
 <details><summary>Click here</summary>
 
+A complete list of options is [here](https://slowe.github.io/VirtualSky/#options).
+
 | Option        | Default        | Description  |
 | :------------ | :------------- | :----------  |
 | id            | starmap        | This is used by the web page; **do not change**. |
