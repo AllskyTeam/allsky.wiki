@@ -9,6 +9,7 @@ Or better yet, just install the WebUI.
 If you have a **question** or want to **request a new feature** create a new discussion by clicking on the `Discussions` link above.
 
 ## Issues
-We prefer that you **not** change any of the *.cpp, *.sh, or *.php source files; instead, if you find a **problem** please read [wiki/Reporting-Issues](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues) and click the `Issues` link above and enter an Issue. 
+We prefer that you **not** change any of the *.cpp, *.sh, or *.php source files; instead, if you find a **problem** please read [wiki/Reporting-Issues](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues), try to find [similar issues](https://github.com/thomasjacquin/allsky/issues?q=is%3Aissue+sort%3Aupdated-desc).
+If nothing found create an new issue. 
 
 Thanks - the developers
