@@ -11,5 +11,6 @@ If you have a **question** or want to **request a new feature** create a new dis
 ## Issues
 We prefer that you **not** change any of the *.cpp, *.sh, or *.php source files; instead, if you find a **problem** please read [wiki/Reporting-Issues](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues), try to find [similar issues](https://github.com/thomasjacquin/allsky/issues?q=is%3Aissue+sort%3Aupdated-desc).
 If nothing found create an new issue. 
+**And please don't forget to close resolved issues**
 
 Thanks - the developers
