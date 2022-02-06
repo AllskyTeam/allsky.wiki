@@ -13,7 +13,7 @@
 1. [Cleaning up a web site](https://github.com/thomasjacquin/allsky/wiki/Cleaning-up-a-web-site)
 1. [How to update the software](https://github.com/thomasjacquin/allsky/wiki/How-to-update-the-software)
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
-1. [Putting Allsky camera on map with other cameras](https://github.com/thomasjacquin/allsky/wiki/Putting-Pi-on-map-of-other-Pi's)
+1. [Putting Allsky camera on map with other cameras](https://github.com/thomasjacquin/allsky/wiki/Putting-Allsky-camera-on-map-with-other-cameras)
 1. Troubleshooting
    1. [<b>Reporting Issues</b>](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues)
    1. [ASI_ERROR_TIMEOUTs](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot:-ASI_ERROR_TIMEOUTs)
