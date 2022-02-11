@@ -135,6 +135,7 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | DARK_FRAME_SUBTRACTION | false | Enable hot pixels subtraction at night? |
 | DAYTIME_CAPTURE | true | Capture images during the day? |
 | DAYTIME_SAVE | false | Save images during the day?  They are always saved at night. |
+| FAN_DATA_FILE |  | Full path name to a text file that contains fan speed in RPM and fan percent, on one line.  The percent is displayed on the WebUI "System" page. |
 | UHUBCTL_PATH |  | If you have the "uhubctl" command installed enter its path name. uhubctl resets the USB bus an can sometimes eliminate ASI_ERROR_TIMEOUTs. |
 | UHUBCTL_PORT | 2 | Enter the USB port the camera is on.  Port 1 is USB 2.0 and port 2 is USB 3.0. |
 | CAMERA_SETTINGS_DIR | Either `/home/pi/allsky/config` or `/etc/raspap` | Path to the camera settings file.  Set automatically. |
@@ -172,10 +173,6 @@ In order to upload files to your website, you'll need to edit connection details
 
 ### [MORE TO COME ...]
 <details><summary>Click here</summary>
-
-Describe Angle and how it relates to latitude, longitude, and the `sunwait` command.
-
-sunwait list set angle -6 $latitude $longitude  (lat and long need to have N/S and E/W)
 
 These color balances work for some people:
 * RPiHQ Red: 3.24,  Blue: 1.47
