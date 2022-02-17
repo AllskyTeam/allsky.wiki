@@ -46,7 +46,7 @@ To do so, do the following:
 * Grab the allsky-website zip file and copy it's contents to the "allsky" directory on your web server.  
 * Configure your website:
   * The `fileName` variable in "allsky/config.js" must point to the uploaded image (usually "image.jpg").
-  * See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings) for details on other settings.  Ignore the two NOTEs since you did not install the website on your Pi.
+  * See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings) for details on other settings.  Ignore the **NOTE** since you did not install the website on your Pi.
 * On the Pi, update the "config/config.sh" file:
   * Set `IMG_UPLOAD="true"` to have Allsky upload each image.
   * Optionally set `RESIZE_UPLOADS="true"` and specify the size in the `RESIZE_UPLOADS_SIZE` variable.  This will resize the images and is useful if your network connections is slow or your camera has a large sensor, i.e., much bigger that will fit on a typical monitor.
