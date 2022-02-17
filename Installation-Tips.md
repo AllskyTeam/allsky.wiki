@@ -49,23 +49,27 @@ To do so, do the following:
   * See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings) for details on other settings.  Ignore the **NOTE** since you did not install the website on your Pi.
 * On the Pi, update the "config/config.sh" file:
   * Set `IMG_UPLOAD="true"` to have Allsky upload each image.
-  * Optionally set `RESIZE_UPLOADS="true"` and specify the size in the `RESIZE_UPLOADS_SIZE` variable.  This will resize the images and is useful if your network connections is slow or your camera has a large sensor, i.e., much bigger that will fit on a typical monitor.
+  * Optionally set `RESIZE_UPLOADS="true"` and specify the size in the `RESIZE_UPLOADS_SIZE` variable.  This will resize the images and is useful if your network connection is slow or your camera has a large sensor, i.e., much bigger that will fit on a typical monitor.
   * Optionally set `UPLOAD_VIDEO="true"` to have Allsky upload the timelapse videos every morning.
   * Optionally set `UPLOAD_KEOGRAM="true"` to have Allsky upload the keogram files every morning.
   * Optionally set `UPLOAD_STARTRAILS="true"` to have Allsky upload the startrails files every morning.
-  * Set `POST_END_OF_NIGHT_DATA="true"` to have Allsky send a small file to your website telling it what you consider daytime and nighttime, and whether or not you are taking daytime pictures.
+  * Set `POST_END_OF_NIGHT_DATA="true"` to have Allsky send a small configuration file (called _data.json_) to your website telling it what you consider daytime and nighttime, and whether or not you are taking daytime pictures.
 * On the Pi, update the "config/ftp-settings.sh" file:
   * Specify the REMOTE_HOST (i.e., web server) name.
   * Enter the login and password.
   * Enter the directory names for the images (usually "/allsky").
   * If you are uploading them, enter the directories for the startrails (usually "/allsky/startrails"), and keograms (usually "/allsky/keograms").
 * Make sure the Pi can upload a file.  If it fails, view the Wiki page on [Troubleshooting uploads](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-uploads).
+* On the Pi, run `allsky/scripts/postData.sh` to upload the _data.json_ file to your remote server.
+* Your remote server is now ready.
 * Give your family and friends the URL to your Allsky website so they can enjoy your pictures!
 
 ***
 The web server needs to support the following:
 * PHP.
-* The "imagecreatefromjpeg" function in PHP to create thumbnails of the startrails and keogram files.  If that function does not exist, you'll see a thumbnail that says "No thumbnail".  Everything will still work.
-* The `ffmpeg` command to create thumbnails of the timelapse videos.  Note that many hosting solutions don't support this, but you can always ask them.
+* The "imagecreatefromjpeg" function in PHP to create thumbnails of the startrails and keogram files.  If that function does not exist, you'll see a thumbnail that says "No thumbnail".  Everything else will still work.
+* The `ffmpeg` command and `exec` function in PHP to create thumbnails of the timelapse videos.  Note that many hosting solutions don't support this, but you can always ask them to support it.  If `ffmpeg` or `exec` do not work, you'll see a thumbnail that says "No thumbnail".  Everything else will still work.
+
+A future version of Allsky will support the ability to have the thumbnails created on the Pi and uploaded to the remote server.
 
 </details>
