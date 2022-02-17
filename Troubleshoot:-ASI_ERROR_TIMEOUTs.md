@@ -3,30 +3,17 @@ In prior versions of AllSky Software the ZWO camera's video mode was turned on w
 
 Additionally, some cameras may have buggy firmware that causes image acquisition to fail, even when other operations succeed. This condition may persist through a restart of allsky.
 
-If you are having these problems (an occasional message can be ignored) try the following, in this order:
+If you are seeing lots of ASI_ERROR_TIMEOUTs (an occasional message can be ignored) try the following, in this order:
 
 1. If you have easy access to your Pi, unplug and replug the camera to fully reboot it. If not, you can power-cycle the port with <br>`sudo uhubctl -a 2 $(grep -l 03c3 /sys/bus/usb/devices/*/idVendor | cut -d / -f 6 | sed -Ee 's/(.*)[.]([0-9]+)$/-l \1 -p \2/')`
-1. Change the USB settings.  In the WebUI, click on the `Camera Settings` link and look for the `USB Bandwidth` setting.  Try increasing and decreasing it, and try turning `Auto USB Bandwidth` on and off.  If you are not using the WebUI, edit the `usb` and `autousb` settings in the `settings_ZWO.json` file and restart the service.
-1. See if the system is in under-voltage mode or is throttling which could lead to insufficient power getting to the camera:
-    * `vcgencmd get_throttled`
-    * `throttled=0x0` means no throttling is happening, which is what you want.
-    ~~~
-      111100000000000001010
-      ||||             ||||_ under-voltage [bit 0]
-      ||||             |||_ currently throttled [bit 1]
-      ||||             ||_ arm frequency capped [bit 2]
-      ||||             |_ soft temperature reached [bit 3]
-      ||||_ under-voltage has occurred since last reboot [bit 17]
-      |||_ throttling has occurred since last reboot [bit 18]
-      ||_ arm frequency capped has occurred since last reboot [bit 19]
-      |_ soft temperature reached since last reboot [bit 20]
-    ~~~
+1. Change the USB settings.  In the WebUI, click on the `Camera Settings` link and look for the `USB Bandwidth` setting.  Try increasing and decreasing it, and try turning `Auto USB Bandwidth` on and off.
+1. See if the system is in under-voltage mode or is throttling which could lead to insufficient power getting to the camera.  In the WebUI, go to the "System" page; it will display the throttle and under voltage status.
     If you are getting under-voltage, [this power unit](https://lifepo4wered.com/lifepo4wered-pi.html) may help.  Or use a more powerful power supply or power cables with thicker wires.
 
 1. If you have easy access to your Pi:
    * Move the camera to a different port or from a USB 2 port to USB 3 or vice versa.
    * If you have a powered USB hub, plug the hub into your Pi and a power source, and plug the camera into the hub.  The ASI_ERROR_TIMEOUT messages are sometimes caused by insufficient power going to the camera.
-1. Revert to the pre-0.8 exposure method.  In the WebUI, click on the `Camera Settings` link.  At the bottom of the page click on the `Show advanced options` link and look for the `Version 0.8 Exposure` setting.  Set it to `No` and click on the `Save settings` button.  If you are not using the WebUI, edit the `newexposure` setting in the `settings_ZWO.json` file and restart the service.
+1. Revert to the pre-0.8 exposure method.  In the WebUI, click on the `Camera Settings` link.  At the bottom of the page click on the `Show advanced options` link and look for the `Version 0.8 Exposure` setting.  Set it to `No` and click on the `Save settings` button.
 1. The above changes work for almost everyone.  If they don't work for you, do the following:  
    * `sudo systemctl stop allsky`  
    * `sudo rm -f /var/log/allsky.log`  
