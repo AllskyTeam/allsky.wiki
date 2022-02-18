@@ -15,6 +15,7 @@ If you are seeing lots of ASI_ERROR_TIMEOUT messages (an occasional one can be i
 1. If you have easy access to your Pi:
    * Move the camera to a different port or from a USB 2 port to USB 3 or vice versa.
    * If you have a spare powered USB hub, plug the hub into your Pi and a power source, and plug the camera into the hub.  This will usually resolve any power issues with the camera.
+1. If you have a Windows PC, plug the camera into it and use the ZWO software that came with the camera to see if it also has problems.  If it does, it's likely a hardware issue.
 1. Revert to the pre-0.8 exposure method.  In the WebUI, click on the `Camera Settings` link.  At the bottom of the page click on the `Show advanced options` link and look for the `Version 0.8 Exposure` setting.  Set it to `No` and click on the `Save settings` button.  If it was already set to `No`, set it to `Yes`.
 1. The above changes work for almost everyone.  If they don't work for you, do the following:  
    * `sudo systemctl stop allsky`  
