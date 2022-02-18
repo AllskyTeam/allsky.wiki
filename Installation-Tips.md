@@ -43,7 +43,9 @@ Many people have their Pi behind a firewall so it's not accessible on the Intern
 
 To do so, do the following:
 * Create an "allsky" directory on the web server to hold the Allsky website.
-* Grab the allsky-website zip file and copy it's contents to the "allsky" directory on your web server.  
+* Go to the [allsky-website GitHub page](https://github.com/thomasjacquin/allsky-website). 
+* Click the green “Code” button and download the “allsky-website-master” zip file. Unzip this to a location on your PC.
+* Copy / FTP the contents of the `allsky-website-master` directory to the `allsky` directory on your web server you created above.
 * Configure your website:
   * The `fileName` variable in "allsky/config.js" must point to the uploaded image (usually "image.jpg").
   * See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings) for details on other settings.  Ignore the **NOTE** since you did not install the website on your Pi.
