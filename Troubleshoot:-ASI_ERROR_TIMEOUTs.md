@@ -38,4 +38,4 @@ This increases the number of USB buffers from 32 to 128 and might be needed for 
 
 Prior to this change the contents of `/sys/kernel/debug/swiotlb/io_tlb_used` was hitting the maximum of 32768 bytes.  After the change it was hitting a maximum of about 46000.
 
-Enable `DebugPrint` in `~/.ZWO/ASIconfig.xml` - path depends on the user accessing the camera, but may offer some insight into causes of exposure failure.
+Enable `DebugPrint` in `~/.ZWO/ASIconfig.xml` by changing the `00` to `01`, then restart Allsky.  A LOT of lines will be added to /var/log/allsky.log, so be sure to set it back to `00` when done testing.  The extra log entries may offer some insight into causes of the exposure failures.
