@@ -26,9 +26,10 @@ Any option whose default is **XX_need_to_update_XX** needs to be updated prior t
 | overlayOffsetTop  | 0                 | Vertical adjustment of the overlay in pixels (+/-) |
 | showOverlayAtStartup | false          | Determines whether or not the overlay should be displayed when the page is loaded |
 | auroraForecast | false                | Displays the 3-day aurora forecast in the top right corner when set to `true` |
-| auroraMap      | XX_need_to_update_XX | aurora oval map for the north or south hemisphere |
+| auroraMap      | XX_need_to_update_XX | Aurora oval map for the "north" or "south" hemisphere |
+| intervalSeconds | 10                  | Number of seconds between checks for new image.  Suggest to set to half the time between exposures. |
 
-**[Note]** - On the Pi, these values are automatically set during installation based on what's in your camera settings and your detected Pi model. You can still change it if you wish.  On remote servers these need to be updated manually.
+**[Note]** - On the Pi, these values are automatically set during installation based on what's in your camera settings and your detected Pi model. You can still change if you wish.  On remote servers these need to be updated manually.
 
 ***
 </details>
