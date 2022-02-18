@@ -6,7 +6,8 @@ Additionally, some cameras have buggy firmware that causes image acquisition to 
 
 If you are seeing lots of ASI_ERROR_TIMEOUT messages (an occasional one can be ignored) try the following, in this order:
 
-1. If you have easy access to your Pi, unplug and replug the camera to fully reboot it. If not, you can power-cycle the port with <br>`sudo uhubctl -a 2 $(grep -l 03c3 /sys/bus/usb/devices/*/idVendor | cut -d / -f 6 | sed -Ee 's/(.*)[.]([0-9]+)$/-l \1 -p \2/')`
+1. If you have easy access to your Pi, unplug and replug the camera to fully reboot it.
+1. If you don't have easy access to the Pi **and you have the `uhubctl` command installed on your Pi**, power-cycle the port with <br>`sudo uhubctl -a cycle -l $(grep -l 03c3 /sys/bus/usb/devices/*/idVendor | cut -d / -f 6 | sed -Ee 's/(.*)[.]([0-9]+)$/-l \1 -p \2/')`
 1. Change the USB settings.  In the WebUI, click on the `Camera Settings` link and look for the `USB Bandwidth` setting.  Try increasing and decreasing it, and try turning `Auto USB Bandwidth` on and off.  You will have to click on the `Show advanced options` button at the bottom of the page in order to view the USB options.
 1. See if the system is in under-voltage mode or is throttling which could lead to insufficient power getting to the camera.  In the WebUI, go to the "System" page; it will display the throttle and under voltage status.
     If you are getting under-voltage, [this power unit](https://lifepo4wered.com/lifepo4wered-pi.html) may help.  Or use a more powerful power supply or power cables with thicker wires.
