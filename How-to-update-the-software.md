@@ -20,7 +20,7 @@
    ```
 *  If you have the WebUI installed:
    ```
-   sudo cp /etc/raspap /etc/raspap.bak
+   sudo cp -r /etc/raspap /etc/raspap.bak
    ```
 * If you have "allsky-website" installed:
    ```
