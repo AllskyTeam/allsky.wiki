@@ -42,7 +42,7 @@ Installing `allsky-website` by executing `allsky/website/install.sh` on your Pi 
 Many people have their Pi behind a firewall so it's not accessible on the Internet, so they install the web interface on a **different** machine that **is** accessible on the Internet.
 
 To do so, do the following:
-* Create an "allsky" directory on the web server to hold the Allsky website. d
+* Create an "allsky" directory on the web server to hold the Allsky website.
 * Keep track of the full path name of the directory that "allsky" is in - you will need that information later when you tell Allsky where to upload the images.  For example, when you FTP to the server, are you in the root directory ("/") or further down?  It is **very** important that you get this correct.
 * Go to the [allsky-website GitHub page](https://github.com/thomasjacquin/allsky-website). 
 * Click the green “Code” button and download the “allsky-website-master” zip file. Unzip this to a location on your PC.
