@@ -135,12 +135,25 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | DARK_FRAME_SUBTRACTION | false | Enable hot pixels subtraction at night? |
 | DAYTIME_CAPTURE | true | Capture images during the day? |
 | DAYTIME_SAVE | false | Save images during the day?  They are always saved at night. |
-| FAN_DATA_FILE |  | Full path name to a text file that contains fan speed in RPM and fan percent, on one line.  The percent is displayed on the WebUI "System" page. |
+| WEBUI_DATA_FILES |  | One or more colon-separated full path names to text files that contain data to display on the WebUI's "System" page as additional progress bars. Each file contains one or more data lines.  Blank lines and lines that begin with "#" are ignored.  Each data line must contain the fields listing in the table below, separated by tabs. |
 | UHUBCTL_PATH |  | If you have the "uhubctl" command installed enter its path name. uhubctl resets the USB bus an can sometimes eliminate ASI_ERROR_TIMEOUTs. |
 | UHUBCTL_PORT | 2 | Enter the USB port the camera is on.  Port 1 is USB 2.0 and port 2 is USB 3.0. |
 | CAMERA_SETTINGS_DIR | Either `/home/pi/allsky/config` or `/etc/raspap` | Path to the camera settings file.  Set automatically. |
 | CAMERA_SETTINGS | n/a | Do not change this line. |
 | ALLSKY_DEBUG_LEVEL | n/a | Do not change this line. |
+
+
+| Field | Type | Meaning |
+| ------------- | ----------- | ----------------|
+| **date/time** | text | The date and time the data was created, in the format: yyyy-mm-dd hh:mm:ss |
+| **timeout** | integer | Number of seconds after **date/time** the data should expire.  **0** disables the check. |
+| **label** | text| The name for this data, for example: "Ambient temperature". |
+| **data** | text | What should appear in the progress bar.  Typically a number followed by an option unit specifier, for example, "20 C" for temperature, but could be any text. |
+| **minimum value** | integer | The minimum possible value; often 0. |
+| **current value** | integer | The current value.  This determines how wide the progress bar is. Will typically be the same as **data** without the unit specifier, for example, "20".  This value should be between "minimum value" and "maximum value" inclusive. |
+| **maximum value** | integer | The maximum possible value; often 100. |
+| **danger** | integer | A "current value" greater than or equal to "danger" causes the progress bar to turn red.
+| **warning** | integer | A "current value" less than "danger" but greater than or equal to "warning" causes the progress bar to turn amber. Any value below "warning" causes the progress bar to be green. |
 
 ***
 </details>
