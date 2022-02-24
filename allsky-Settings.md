@@ -143,9 +143,9 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 
 &nbsp;
 
-"data" lines go directly under the last two-column data line.  
-"progress" bars go directly after the last system-supplied progress bar.  
-"buttons" go directly under the last system-supplied button and are all on one line.
+"data" lines go before the first system-supplied progress bar. These lines are good when the data has no associated status.  
+"progress" bars go after the last system-supplied progress bar and are good when the data has an associated status.  
+"buttons" go under the last system-supplied button and are used to initiate some action.  
 
 | "data" Fields | Field Type        | Meaning |
 | ------------- | ----------- | --------|
