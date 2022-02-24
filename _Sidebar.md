@@ -5,6 +5,7 @@
 1. [Installation Tips](https://github.com/thomasjacquin/allsky/wiki/Installation-Tips)
 1. Settings
    1. [allsky](https://github.com/thomasjacquin/allsky/wiki/allsky-Settings)
+   1. [allsky-portal (WebUI)](https://github.com/thomasjacquin/allsky/wiki/allsky-portal)
    1. [allsky-website](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings)
 1. [Overlays Explained](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained)
 1. [Dark Frames Explained](https://github.com/thomasjacquin/allsky/wiki/Dark-Frames-Explained)
