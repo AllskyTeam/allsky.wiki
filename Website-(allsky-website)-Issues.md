@@ -5,7 +5,7 @@ you must update the `fileName` value in `/var/www/html/allsky/config.js`.
 ***
 
 
-## Can't access the website
+## Can't access the Website from a browser
 If nothing appears when you go to the Website it's usually a settings issue.  Look in `/var/log/lighttpd/error.log` for clues to the problem.
 
 If you are using the Pi's hostname in the URL, for example `http://allsky/allsky`, then try using the Pi's IP address,
