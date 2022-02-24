@@ -134,54 +134,12 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | DARK_FRAME_SUBTRACTION | false | Enable hot pixels subtraction at night? |
 | DAYTIME_CAPTURE | true | Capture images during the day? |
 | DAYTIME_SAVE | false | Save images during the day?  They are always saved at night. |
-| WEBUI_DATA_FILES |  | One or more colon-separated full path names to text files that contain additional data to display on the WebUI's "System" page. Each file contains one or more data lines - each one will have its own line on the "System" page.  Blank lines and lines that begin with "#" are ignored.  Each data line must contain the fields listing in the tables below, separated by tabs. |
+| WEBUI_DATA_FILES |  | One or more colon-separated full path names to text files that contain additional data to display on the WebUI's "System" page. See the [allsky-portal (WebUI)](https://github.com/thomasjacquin/allsky/wiki/allsky-portal) Wiki page for more information and an example of this setting. |
 | UHUBCTL_PATH |  | If you have the "uhubctl" command installed enter its path name. uhubctl resets the USB bus an can sometimes eliminate ASI_ERROR_TIMEOUTs. |
 | UHUBCTL_PORT | 2 | Enter the USB port the camera is on.  Port 1 is USB 2.0 and port 2 is USB 3.0. |
-| CAMERA_SETTINGS_DIR | Either `/home/pi/allsky/config` or `/etc/raspap` | Path to the camera settings file.  Set automatically. |
+| CAMERA_SETTINGS_DIR | Either `/home/pi/allsky/config` or `/etc/raspap` | Do not change this line. |
 | CAMERA_SETTINGS | n/a | Do not change this line. |
 | ALLSKY_DEBUG_LEVEL | n/a | Do not change this line. |
-
-&nbsp;
-
-"data" lines go before the first system-supplied progress bar. These lines are good when the data has no associated status.  
-"progress" bars go after the last system-supplied progress bar and are good when the data has an associated status.  
-"buttons" go under the last system-supplied button and are used to initiate some action.  
-
-| "data" Fields | Field Type        | Meaning |
-| ------------- | ----------- | --------|
-| **type** | text | Must be "data". Describes the type of line this is.
-| **date/time** | text | The date and time the data was created, in the format: yyyy-mm-dd hh:mm:ss. |
-| **timeout** | integer | Number of seconds after **date/time** the data should expire.  **0** disables the check. Expired data will be silently ignored. 
-| **label** | text| The name for this data, for example: "Ambient temperature". |
-| **data** | text | What should appear in the second column on the web page.  Typically a number followed by an option unit specifier, for example, "20 C" for temperature, but could be any text. |
-
-&nbsp;
-
-| "progress" Fields | Field Type        | Meaning |
-| ------------- | ----------- | --------|
-| **type** | text | Must be "progress".  Describes the type of line this is.
-| **date/time** | text | The date and time the data was created, in the format: yyyy-mm-dd hh:mm:ss. |
-| **timeout** | integer | Number of seconds after **date/time** the data should expire.  **0** disables the check. Expired data will be silently ignored. 
-| **label** | text| The name for this data, for example: "Ambient temperature". |
-| **data** | text | What should appear in the progress bar.  Typically a number followed by an option unit specifier, for example, "20 C" for temperature, but could be any text. |
-| **minimum value** | integer | The minimum possible value; often 0. |
-| **current value** | integer | The current value.  This determines how wide the progress bar is. Will typically be the same as **data** without the unit specifier, for example, "20".  This value should be between "minimum value" and "maximum value" inclusive. |
-| **maximum value** | integer | The maximum possible value; often 100. |
-| **danger** | integer | A "current value" greater than or equal to "danger" causes the progress bar to turn red.
-| **warning** | integer | A "current value" less than "danger" but greater than or equal to "warning" causes the progress bar to turn amber. Any value below "warning" causes the progress bar to be green. |
-
-&nbsp;
-
-| "button" Fields | Field Type        | Meaning |
-| ------------- | ----------- | --------|
-| **type** | text | Either "data", "progress", or "button".  Describes the type of line this is.
-| **date/time** | text | The date and time the data was created, in the format: yyyy-mm-dd hh:mm:ss. |
-| **timeout** | integer | Number of seconds after **date/time** the data should expire.  **0** disables the check. Expired data will be silently ignored. 
-| **message** | text| A message that should appear when the button is pressed.  For example, "Turning on dew heater". |
-| **action** | text | The program that should be executed when the button is pressed.  For example, "/home/pi/turn_on_dew_heater.sh". |
-| **button class** | text | The button's class, usually used to determine the color of the button.  Common classes are "btn-success" (green), "button-warning" (amber), and "btn-danger" (red). |
-| **fa class** | text | The Fonts Awesome class that creates an icon on the button.  For example, the right-facing triangle on the "Start allsky" button has an fa class of "fa-play". |
-| **button label** | text | What should appear on the button face, for example, "Enable dew heater". |
 
 ***
 </details>
