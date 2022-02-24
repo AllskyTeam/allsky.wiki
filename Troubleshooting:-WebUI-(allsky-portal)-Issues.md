@@ -1,11 +1,11 @@
 
-### WebUI doesn't accept your username and password (or you forgot what they are)
+## WebUI doesn't accept your username and password (or you forgot what they are)
 If you previously changed the username or password they are stored in encrypted format in a file, so delete it, which will restore the default values:
 `sudo rm -f /etc/raspap/raspap.auth`
 
 
 ***
-### Can't access the WebUI from a browser
+## Can't access the WebUI from a browser
 For example, you aren't prompted for username and password.
 This is usually a settings issue.  Look in `/var/log/lighttpd/error.log` for clues to the problem.
 
