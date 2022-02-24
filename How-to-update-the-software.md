@@ -2,7 +2,7 @@
 
 ## Note:
 * Changes to `allsky` often impact `allsky-portal`.
-* If you have the `allsky-portal` (the Web Interface) package installed, you should re-install it after updating `allsky` to keep the packages in sync.
+* If you have the `allsky-portal` (WebUI) package installed, you should re-install it after updating `allsky` to keep the packages in sync.
 
 ## Preparation tasks:
 * The following commands stop the AllSky service and empty the logs:
@@ -22,10 +22,6 @@
    ```
    sudo cp -r /etc/raspap /etc/raspap.bak
    ```
-* If you have "allsky-website" installed:
-   ```
-   sudo mv /var/www/html /var/www/html.bak
-   ```
 
 ## Re-install the "allsky" package:
 * Go through the normal allsky installation:
@@ -36,9 +32,9 @@
    ./install.sh
    ```
 * Select a camera when prompted.  Note that `auto` is no longer allowed.
-* At the prompt to reboot, type `yes`. 
+* At the prompt to reboot, type `no`. 
 
-## Re-install the "allsky-portal" package (WebUI), if already installed:
+## Re-install the "allsky-portal" package, if already installed:
 * Perform the normal allsky-portal install steps:
    ```
    cd ~/allsky
@@ -75,15 +71,6 @@
    mv allsky.bak/images allsky/
    ```
 
-* Optionally restore your saved startrails, keograms, and timelapse (if you have "allsky-website" installed):
-   ```
-   new=/var/www/html/allsky
-   cd /var/www/html.bak/allsky
-   mv startrails/* ${new}/startrails
-   mv keograms/* ${new}/keograms
-   mv videos/* ${new}/videos
-   ```
-
 
 ## Finishing up:
 * Restart the service:
@@ -99,9 +86,9 @@
 * Remove the `allsky.bak` directory:
    ```
    cd
-   rm -rf allsky.bak
+   rm -fr allsky.bak
    ```
 * Remove the backup WebUI `allsky-portal` folder:
    ```
-   sudo rm -rf /var/www/html.bak
+   sudo rm -fr /var/www/html.bak
    ```
