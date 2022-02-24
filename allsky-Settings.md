@@ -134,7 +134,7 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | DARK_FRAME_SUBTRACTION | false | Enable hot pixels subtraction at night? |
 | DAYTIME_CAPTURE | true | Capture images during the day? |
 | DAYTIME_SAVE | false | Save images during the day?  They are always saved at night. |
-| WEBUI_DATA_FILES |  | One or more colon-separated full path names to text files that contain additional data to display on the WebUI's "System" page. See the [allsky-portal (WebUI)](https://github.com/thomasjacquin/allsky/wiki/allsky-portal) Wiki page for more information and an example of this setting. |
+| WEBUI_DATA_FILES |  | One or more colon-separated full path names to text files that contain user-supplied data to display on the WebUI's "System" page. See the [allsky-portal (WebUI)](https://github.com/thomasjacquin/allsky/wiki/allsky-portal) Wiki page for more information and an example of this setting. |
 | UHUBCTL_PATH |  | If you have the "uhubctl" command installed enter its path name. uhubctl resets the USB bus an can sometimes eliminate ASI_ERROR_TIMEOUTs. |
 | UHUBCTL_PORT | 2 | Enter the USB port the camera is on.  Port 1 is USB 2.0 and port 2 is USB 3.0. |
 | CAMERA_SETTINGS_DIR | Either `/home/pi/allsky/config` or `/etc/raspap` | Do not change this line. |
