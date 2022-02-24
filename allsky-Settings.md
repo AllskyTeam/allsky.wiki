@@ -1,4 +1,4 @@
-Once you've installed the "allsky" package there are a few configuration files you'll need to modify.
+Once you've installed the "allsky" package there are a few configuration files you must modify.
 If you have not installed the WebUI, it is **highly** recommended that you do since it simplifies administration of the AllSky software and provides a description of what each option does.  To install it, execute: `sudo gui/install.sh`.
 
 ### Camera settings
@@ -6,7 +6,7 @@ If you have not installed the WebUI, it is **highly** recommended that you do si
 
 **IMPORTANT NOTE FOR PEOPLE WITH AN RPiHQ CAMERA ON THE "BULLSEYE" OPERATING SYSTEM**
 
-Several settings have different ranges on Bullseye versus Buster, so you'll need to update them.  For example, "Brightness" in Buster ranged from 0 (black) to 100 (white).  In Bullseye it's now -100 to 100.
+Several settings have different ranges on Bullseye versus Buster, so you'll need to update them.  For example, "Brightness" in Buster ranged from 0 (black) to 100 (white).  In Bullseye it's -100 to 100.
 ***
 
 The first configuration file is called `settings_RPiHQ.json` or `settings_ZWO.json`, depending on which camera type you have. It contains the camera parameters such as exposure, gain, delay, etc.  Many settings have both a daytime ("dayXXXX") and nighttime ("nightXXXX") version.
@@ -31,7 +31,7 @@ The table below gives the label in the WebUI as well as the variable name in the
 | nightautoexposure | Yes | Should auto-exposure be on at **night**? When on, *maxexposure* value will be used as the delay between timelapse frames. |
 | nightmaxexposure | 20000 | This is the maximum exposure for **night** images when using auto-exposure.
 | nightexposure | 10000 | **Night**time manual exposure in milliseconds. |
-| nightautogain | No | Should auto-gain be on at **night**? This mode will adjust the gain of night images when the overall brightness of the sky changes (cloud cover, moon, aurora, etc). **Avoid using autoexposure and autogain together** as it can produce unpredicatble results (dark frames, but not always).|
+| nightautogain | No | Should auto-gain be on at **night**? This mode will adjust the gain of night images when the overall brightness of the sky changes (cloud cover, moon, aurora, etc). **Avoid using autoexposure and autogain together** as it can produce unpredictable results (dark frames, but not always).|
 | nightmaxgain | 200 | Maximum gain for **night** images when using auto-gain.|
 | nightgain | 50 | Gain for **Night** images. During the day, gain is always set to 0. |
 | nightdelay | 10 | Time in milliseconds to wait between 2 frames at night. |
@@ -50,15 +50,15 @@ The table below gives the label in the WebUI as well as the variable name in the
 | flip | No flipping | How to flip the image (No flipping, Horizontal, Vertical, or Both). |
 | text |  | Text overlay that appears below the time, in the same font. |
 | extratext | | (ZWO ONLY) The FULL path to a text file which will be displayed under other information. The file can contain multiple lines which will be displayed underneath each other. |
-| extratextage | 600 | (ZWO ONLY) If using the extra text file then it must be updated within this number of seconds, if not it will not be displayed. Set to 0 to ignore this check and always didplay it. |
-| textlineheight | 60 | (ZWO ONLY) The line height of the text displayed in the image, if you chnage the font size then adjust this value if required. |
+| extratextage | 600 | (ZWO ONLY) If using the extra text file then it must be updated within this number of seconds, if not it will not be displayed. Set to 0 to ignore this check and always display it. |
+| textlineheight | 60 | (ZWO ONLY) The line height of the text displayed in the image, if you change the font size then adjust this value if required. |
 | textx | 15 | Horizontal text placement from the left. |
 | texty | 30 | Vertical text placement from the top. |
 | fontname | 0 | Font type for the overlay. 0=Simplex, 1=Plain, 2=Duplex, 3=Complex, 4=Triplex, 5=Complex small, 6=Script simplex, 7=Script complex. |
 | fontcolor | 255 255 255 | Font color in Blue, Green, and Red (BGR). NOTE: When using RAW 16 only the first two values are used i.e. 255 128 0. |
 | smallfontcolor | 0 0 255 | Small font color in BGR. NOTE: When using RAW 16 only the first two values are used i.e. 255 128 0. |
 | fontsize | 7 | Font size. |
-| fonttype | 0 | Controls the smoothness of the fonts. 0=Antialiased, 1=8 Connected, 2=4 Connected. |
+| fonttype | 0 | Controls the smoothness of the fonts. 0=Anti-aliased, 1=8 Connected, 2=4 Connected. |
 | fontline | 1 | font line thickness. |
 | outlinefont | No | Should an outline to the text overlay be added to improve contrast? |
 | latitude | 60.7N | Latitude of the camera. N for North and S for South. |
@@ -92,9 +92,8 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | Configuration | Default     | Additional Info |
 | ------------- | ----------- | ----------------|
 | CAMERA | | Choose between ZWO and RPiHQ.  You MUST set this prior to using AllSky; if not, you'll receive an error message.
-| IMG_UPLOAD | false | Upload the current image to a server (website, blog, host, etc)? |
-| IMG_DIR | current | Location of the image the website will use.  "allsky" is `/var/www/html/allsky` and "current" is `/home/pi/allsky`. |
-| IMG_PREFIX | liveview- | An optional prefix on the image file name, before "image.jpg" (or whatever your image is called). |
+| IMG_UPLOAD | false | Upload the current image to a server (website, blog, host, etc.)? |
+| IMG_DIR | current/tmp | Location of the image the website will use.  "current" is an alias for `/home/pi/allsky`. |
 | IMG_RESIZE | false | Resize images before cropping, stretching, and saving. Adjust width and height according to your own sensor ratio. |
 | IMG_HEIGHT | 2028 | The height of the resized image. |
 | IMG_WIDTH | 1520 | The width of the resized image. |
@@ -104,11 +103,11 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | CROP_OFFSET_X | 0 | The x offset to use when cropping. |
 | CROP_OFFSET_Y | 0 | The y offset to use when cropping. |
 | AUTO_STRETCH | false | Stretch the image? |
-| AUTO_STRETCH_AMOUNT | 10 | Indicates how much to increase the contrast. For example, 0 is none, 3 is typical and 20 is a lot. |
-| AUTO_STRETCH_MID_POINT | 10% | Indicates where the maximum change 'slope' in contrast should fall in the resultant image (0 is white; 50% is middle-gray; 100% is black). |
+| AUTO_STRETCH_AMOUNT | 10 | How much to increase the contrast. 0 is none, 3 is typical and 20 is a lot. |
+| AUTO_STRETCH_MID_POINT | 10% | Where the maximum change 'slope' in contrast should fall in the resultant image (0 is white; 50% is middle-gray; 100% is black). |
 | RESIZE_UPLOADS | false | Resize uploaded pictures? |
 | RESIZE_UPLOADS_SIZE | 962x720 | Sets the width x height of resized images being uploaded. |
-| REMOVE_BAD_IMAGES | false | Remove corrupt or too bright/too dark images and their thumbnails before generating keograms and startrails? |
+| REMOVE_BAD_IMAGES | true | Remove corrupt or too bright/too dark images and their thumbnails before generating keograms and startrails? |
 | REMOVE_BAD_IMAGES_THRESHOLD_LOW | 1 | Images whose mean brightness is below this percent will be removed. |
 | REMOVE_BAD_IMAGES_THRESHOLD_HIGH | 90 | Images whose mean brightness is above this percent will be removed (max: 100). |
 | TIMELAPSE | true | Build a timelapse video at the end of the night? |
@@ -125,7 +124,7 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | KEOGRAM_EXTRA_PARAMETERS | various | Additional keogram parameters.  Execute `./keogram --help` for a list. |
 | UPLOAD_KEOGRAM | false | Upload the keogram image to your server? |
 | STARTRAILS | true | Stack images to create a startrail at the end of the night? |
-| BRIGHTNESS_THRESHOLD | 0.1 | Brightness level above which images are discarded (moon, head lights, aurora, etc). |
+| BRIGHTNESS_THRESHOLD | 0.1 | Brightness level above which images are discarded (moon, head lights, aurora, etc.). |
 | UPLOAD_STARTRAILS | false | Upload the startrails image to your server? |
 | THUMBNAIL_SIZE_X | 100 | Sets the width of thumbnails. |
 | THUMBNAIL_SIZE_Y | 75 | Sets the height of thumbnails. |
@@ -135,20 +134,22 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | DARK_FRAME_SUBTRACTION | false | Enable hot pixels subtraction at night? |
 | DAYTIME_CAPTURE | true | Capture images during the day? |
 | DAYTIME_SAVE | false | Save images during the day?  They are always saved at night. |
-| WEBUI_DATA_FILES |  | One or more colon-separated full path names to text files that contain data to display on the WebUI's "System" page as additional progress bars. Each file contains one or more data lines.  Blank lines and lines that begin with "#" are ignored.  Each data line must contain the fields listing in the table below, separated by tabs. |
+| WEBUI_DATA_FILES |  | One or more colon-separated full path names to text files that contain additional data to display on the WebUI's "System" page. Each file contains one or more data lines - each one will have its own line on the "System" page.  Blank lines and lines that begin with "#" are ignored.  Each data line must contain the fields listing in the table below, separated by tabs. |
 | UHUBCTL_PATH |  | If you have the "uhubctl" command installed enter its path name. uhubctl resets the USB bus an can sometimes eliminate ASI_ERROR_TIMEOUTs. |
 | UHUBCTL_PORT | 2 | Enter the USB port the camera is on.  Port 1 is USB 2.0 and port 2 is USB 3.0. |
 | CAMERA_SETTINGS_DIR | Either `/home/pi/allsky/config` or `/etc/raspap` | Path to the camera settings file.  Set automatically. |
 | CAMERA_SETTINGS | n/a | Do not change this line. |
 | ALLSKY_DEBUG_LEVEL | n/a | Do not change this line. |
 
+&nbsp;
 
-| Field | Type | Meaning |
-| ------------- | ----------- | ----------------|
-| **date/time** | text | The date and time the data was created, in the format: yyyy-mm-dd hh:mm:ss |
-| **timeout** | integer | Number of seconds after **date/time** the data should expire.  **0** disables the check. |
+| Field         | Field Type        | Meaning |
+| ------------- | ----------- | --------|
+| | | Note: If only the first 4 fields exist the data will be displayed as "Label   Data", otherwise the data will be displayed as a progress bar.
+| **date/time** | text | The date and time the data was created, in the format: yyyy-mm-dd hh:mm:ss. |
+| **timeout** | integer | Number of seconds after **date/time** the data should expire.  **0** disables the check. Expired data will be silently ignored. |
 | **label** | text| The name for this data, for example: "Ambient temperature". |
-| **data** | text | What should appear in the progress bar.  Typically a number followed by an option unit specifier, for example, "20 C" for temperature, but could be any text. |
+| **data** | text | What should appear in the second column or in the progress bar.  Typically a number followed by an option unit specifier, for example, "20 C" for temperature, but could be any text. |
 | **minimum value** | integer | The minimum possible value; often 0. |
 | **current value** | integer | The current value.  This determines how wide the progress bar is. Will typically be the same as **data** without the unit specifier, for example, "20".  This value should be between "minimum value" and "maximum value" inclusive. |
 | **maximum value** | integer | The maximum possible value; often 100. |
