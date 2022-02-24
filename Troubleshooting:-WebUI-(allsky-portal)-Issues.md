@@ -1,7 +1,9 @@
 
 ## WebUI doesn't accept your username and password (or you forgot what they are)
-If you previously changed the username or password they are stored in encrypted format in a file, so delete it, which will restore the default values:
-`sudo rm -f /etc/raspap/raspap.auth`
+If you previously changed the username or password they are stored in encrypted format in a file, so delete the file, which will restore the default values:
+```shell
+sudo rm -f /etc/raspap/raspap.auth
+```
 
 
 ***
