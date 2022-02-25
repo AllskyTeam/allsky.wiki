@@ -3,6 +3,8 @@
 
 The `WEBUI_DATA_FILES` setting in `~/allsky/config/config.sh` allows you to specify a list of file names that contain data to add to the WebUI "System" page.  The data can be anything you want, but often contains weather and/or fan data.
 
+**NOTE: This requires your `allsky-portal` software to be at version 0.8.3 or later.**
+
 Each file listed in the `WEBUI_DATA_FILES` variable contains one or more lines and each line has its own entry on the "System" page.  Blank lines and lines that begin with "#" are ignored.  Each data line must contain the fields listed in the tables below, separated by tabs.
 
 There are three types of lines in a data file.  The first word of a line determines what type of line it is:
@@ -134,6 +136,17 @@ Also notice there is no message to display on success.  The web page won't know 
 
 When you press the "Toggle dew heater" button or call `toggleDewHeater.py` from the command line, it will update the `/home/pi/dewheater/status.txt` file by changing the date/time on the second line, and change "off" to "on".  The rest of the file will remain the same.
 
-1. ### Test.
+1. ### Test
+To get a feel for what things look like and how the above actually works, create empty `/home/pi/weather/weatherdata.txt` and `/home/pi/dewheater/status.txt` files on your Pi, and copy/paste the file examples above to those files.  Then add
+~~~
+WEBUI_DATA_FILES="/home/pi/weather/weatherdata.txt:/home/pi/dewheater/status.txt
+~~~
+to `allsky/config/config.sh`.  Now, go to the "System" page in the WebUI and you should see lines for "Ambient temperature", "Dew point", "Dew heater status", a large red Humidity progress bar, and a green "Toggle dew heater" button at the page.  Refreshing the screen won't change that new information since the data files are not being updated.
+
+Clicking the "Toggle dew heater" button should display a red message at the top that says "'/home/pi/dewheater/toggleDewHeater.py' failed: sh: 1: /home/pi/dewheater/toggleDewHeater.py: not found".  That's the output when the web page tried to execute '/home/pi/dewheater/toggleDewHeater.py' which doesn't exist.
+
+Try making changes to the two data files you created.  For example, change the **command** for the button to "echo Hello, world!".  When you next click on the button you should see a green message the top saying "Hello, world!".  Now change it to "echo Hello, world!; exit 1".  What happens now?  Try changing the date/time to yesterday.  What happens?
+
+After you understand what's happening and why, start modifying your script(s) to put your own data into the required format.
 
 <!-- </details> -->
