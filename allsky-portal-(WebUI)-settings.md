@@ -1,14 +1,14 @@
 ## WEBUI_DATA_FILES configuration setting
 <!-- <details><summary>Click here</summary> -->
 
-The `WEBUI_DATA_FILES` setting in `~/allsky/config/config.sh` allows you to specify a colon-separated list of file names that contain data to add to the WebUI "System" page.  The data can be anything you want, but often contains weather and dome data.
+The `WEBUI_DATA_FILES` setting in `~/allsky/config/config.sh` allows you to specify a list of file names that contain data to add to the WebUI "System" page.  The data can be anything you want, but often contains weather and/or fan data.
 
-Each file listed in the `WEBUI_DATA_FILES` variable contains one or more lines and each line has its own entry on the "System" page.  Blank lines and lines that begin with "#" are ignored.  Each data line must contain the fields listing in the tables below, separated by tabs.
+Each file listed in the `WEBUI_DATA_FILES` variable contains one or more lines and each line has its own entry on the "System" page.  Blank lines and lines that begin with "#" are ignored.  Each data line must contain the fields listed in the tables below, separated by tabs.
 
-There are three types of lines in the data files.  The first word of each line determine what type of line it is:
+There are three types of lines in a data file.  The first word of a line determines what type of line it is:
 1. "data" lines specify basic, two-column information that goes before the first progress bar. These lines are good when the data has no associated status, for example, a simple on/off.  
-1. "progress" lines cause their data to be shown as a progress bar like the CPU temperature bar.  These bars go after the last system-supplied progress bar and are good when the data has an associated status, for example, when the CPU is too hot its bar turns red.  
-1. "button" lines cause a button to be added to the page under the last system-supplied button, and are used to initiate some action like turning a dew heater on. 
+1. "progress" lines have their data shown as a progress bar like the CPU temperature bar.  These bars go after the last system-supplied progress bar and are good when the data has an associated status, for example, when the CPU is too hot its bar turns red.  
+1. "button" lines add a button to the page under the last system-supplied button, and are used to initiate an action like turning a dew heater on. 
 
 The fields for each line type are described in the tables below.
 
@@ -47,8 +47,8 @@ The fourth column states whether or not the field _typically_ changes when the d
 | **type** | text | Must be "button".  Describes the type of line this is. | Never. |
 | **date/time** | text | Same as above. | Same as above. |
 | **timeout** | integer | Same as above. | Same as above. |
-| **message** | text| A status message that should appear near the top of the page after the button is pressed, if the button action was successful.   For example, "Dew heater turned on". If not successful an error message is displayed containing any output from the command. | No. |
-| **action** | text | The program that should be executed when the button is pressed.  For example, "/home/pi/turn_on_dew_heater.sh". If needed you can prepend "sudo" to the command. | No. |
+| **message** | text| An optional status message that should appear near the top of the page after the button is pressed, if the button command was successful.   For example, "Dew heater turned on". If not successful an error message is displayed containing any output from the command. Use "-" to indicate no message. | No. |
+| **command** | text | The program that should be executed when the button is pressed.  For example, "/home/pi/turn_on_dew_heater.sh". If needed you can prepend "sudo" to the command. | No. |
 | **button class** | text | The button's class, usually used to determine the color of the button.  Common classes are "btn-success" (green), "button-warning" (amber), and "btn-danger" (red). | No. |
 | **fa class** | text | The Fonts Awesome class that creates an icon on the button.  For example, the right-facing triangle on the "Start allsky" button has an fa class of "fa-play".  If you don't want an icon on the button, enter "-". | No. |
 | **button label** | text | What should appear on the button face, for example, "Enable dew heater". | No. |
@@ -56,7 +56,7 @@ The fourth column states whether or not the field _typically_ changes when the d
 ## Example
 Let's assume you have a weather station that provides the ambient temperature, humidity, and dew point, and the dome over your camera has a dew heater.
 
-You wrote a script called `/home/pi/weather/getWeatherData.sh` that polls the weather station and writes its data to a file called `/home/pi/weather/weatherdata.txt` every minute. You must manually turn the dew heater on and off via a command called `/home/pi/dewheater/toggleDewHeater.py` (a Python script) that you obtained from someone else.  (**NOTE**: How to write these scripts is outside the scope of this example.)
+You wrote a script called `/home/pi/weather/getWeatherData.sh` that polls the weather station and writes its data to a file called `/home/pi/weather/weatherdata.txt` every minute. You must manually turn the dew heater on and off via a Python script called `/home/pi/dewheater/toggleDewHeater.py` that you obtained from someone else.  (**NOTE**: How to write these scripts is outside the scope of this example.)
 That command writes the status of the dew heater to `/home/pi/dewheater/status.txt` whenever you toggle the status.
 
 To get all this working, follow the steps below:
@@ -87,17 +87,17 @@ You've noticed that when the humidity gets above 90% you get dew on the inside o
 The other items are of type "data" and "button" so this step doesn't apply to them.
 
 1. ### Determine expiration timeout
-If the weather data gets too old it may fool you into turning the dew heater off when it should remain on, so you want its data to expire.  You weather station provides new data every minute.  If it misses a minute or two you don't want the data on the "System" page to disappear, so you will set the weather data **timeout** fields to 600 (10 minutes).
+If the weather data gets too old it may fool you into turning the dew heater off when it should remain on, so you want its data to expire.  You weather station provides new data every minute.  If it misses a minute or two you don't want the data on the "System" page to disappear, so you will set the temperature and dew point data **timeout** fields to 600 (10 minutes).  Just for fun you will set the humidity **timeout** value to 900 (15 minutes).
 
 The dew heater status information doesn't change unless you manually turn it on or off, so you don't want it's status to expire, hence will use 0 for its **timeout** value.
 
 Timeout values don't really apply to buttons, so you'll set its **timeout** value to 0 as well.
 
-1. ### If you want a button, what should it look like
-You like green so will make the dew heater toggle button green by specifying its **button class** as "btn-success".  You want an icon on the button so you go to the [Font Awesome](https://fontawesome.com/v4/icons/) web page to look for an icon you like (Allsky uses Font Awesome version 4.7).  You pick the "random" icon so will set the button's **fa class** field to "fa-random".
+1. ### Determine what button(s) should look like
+You like green so will make the dew heater toggle button green by specifying its **button class** as "btn-success".  You want an icon on the button since the other buttons have icons so you go to the [Font Awesome](https://fontawesome.com/v4/icons/) web page to look for an icon (Allsky uses Font Awesome version 4.7).  You pick the "random" icon so will set the button's **fa class** field to "fa-random".
 
 1. ### Modify the `WEBUI_DATA_FILES` variable
-You need to enter the names of your data files in the `WEBUI_DATA_FILES` variable of the config/config.sh file, but how many data files should you have? You could put all the data in one file with 5 lines (for temperature, humidity, dew point, dew heater status, and button information, but you have two scripts that create files and would need to coordinate between them so they don't overwrite each other.  You pick 2 data files - one with the 3 pieces of weather data since they all come from the same script, and the other with the dew heater status and button information.
+You need to enter the names of your data files in the `WEBUI_DATA_FILES` variable of the `config/config.sh` file, but how many data files should you have? You could put all the data in one file with 5 lines (for temperature, humidity, dew point, dew heater status, and button information), but you have two scripts that create files and would need to coordinate between them so they don't overwrite each other.  You pick 2 data files - one with the 3 pieces of weather data since they all come from the same script, and the other with the dew heater status and dew heater button information.
 
 You decide you are going to modify your current scripts to create your current files with the format needed above, so you set
 ~~~
@@ -105,14 +105,34 @@ WEBUI_DATA_FILES="/home/pi/weather/weatherdata.txt:/home/pi/dewheater/status.txt
 ~~~
 Note the the file names must be full path names and must be separated by a colon (":").
 
-1 ### Create/modify scripts to update the data files
-Your `/home/pi/weather/getWeatherData.sh` script needs to write the "data" fields to `/home/pi/weather/weatherdata.txt` instead of just writing the temperature, humidity, and dew point numbers.
-It helps if you have your script create a header line that looks like
+1 ### Create/modify scripts to update the data file(s)
+Your `/home/pi/weather/getWeatherData.sh` script needs to write the three weather "data" lines and associated fields to `/home/pi/weather/weatherdata.txt` instead of just writing the temperature, humidity, and dew point numbers.
+It helps if you have the script create header lines in the output file so you remember what field is what.
+
+Your script would add five lines (two header and three "data" lines) every time it gets new weather data.  Using the decisions you made above, the `/home/pi/weather/weatherdata.txt` would look like the following, assuming it last wrote the data on July 10, 2022 at 7:21 am, the temperature was 20 C, the dew point was 19 C, and the humidity was 87%.  Recall that you wanted the temperature to appear before the dew point on the web page, hence the order below.  Since there is only one progress bar it doesn't matter where in the file you put that line.
 ~~~
-# Type	 Date/Time	timeout_s	Label	Data	Min	Current	Max	Danger	Warning
+# Type	 Date/Time              timeout Label                   Data
+data	 2022-07-10 07:21:00	600	Ambient temperature	20 C (68 F)
+data	 2022-07-10 07:21:00	600	Dew point	19 C
+# Type	 Date/Time              timeout Label           Data    Min     Current Max     Danger  Warning
+progress 2022-07-10 07:21:00	900	Humidity	87%	0	87	100	85	75
 ~~~
-so you remember what field is what.  Note the fields are separated by tabs.
-Your script would add three lines every 
+Note the "data" and "progress" fields are separated by **tabs**.  The header lines (which are ignored since they begin with "#") can be in any format, so you added multiple spaces between columns to line them up with the fields below.
+
+When the weather station provides new data, the `/home/pi/weather/weatherdata.txt` file will be updated with a new **date/time**, new dew point **data**, and new humidity **data* and **current value** values.  The rest of the file will remain the same.
+
+Your `/home/pi/dewheater/status.txt` will look like the following, assume the dew heater is currently off and the dew heater status was last updated at 4:18:03 pm the day before.  Since there is only one "data" and one "button" line, the order doesn't matter.  Note however, that since `/home/pi/dewheater/status.txt` was the second file in the `WEBUI_DATA_FILES` variable, its "data" line will come after the "data" lines in `/home/pi/weather/weatherdata.txt`.  If you wanted it to come first you'd simply reverse the order of the file names in `WEBUI_DATA_FILES`.
+
+~~~
+# Type	 Date/Time              timeout Label                   Data
+data	 2022-07-09 16:18:03	0	Dew heater status	off
+# Type  Date    timeout message command                                 button class    fa class        Button label
+button	-	0	-	/home/pi/dewheater/toggleDewHeater.py	btn-primary	fa-random	Toggle dew heater
+~~~
+Notice there is no time specified for the button since it doesn't really make sense, so you entered "-" instead.
+Also notice there is no message to display on success.  The web page won't know the status of the dew heater so you don't know if the message should be "Dew heater turned on" or "Dew heater turned off".  Because any output from the **command** is also displayed as a message, you modify the command to return either "Dew heater turned on" or "Dew heater turned off".  Remember that if `toggleDewHeater.py` exits with a failure (i.e., a non-0 exit code) any error message it outputs will be displayed an an error message so you should make sure the error messages are useful.
+
+When you press the "Toggle dew heater" button or call `toggleDewHeater.py` from the command line, it will update the `/home/pi/dewheater/status.txt` file by changing the date/time on the second line, and change "off" to "on".  The rest of the file will remain the same.
 
 1. ### Test.
 
