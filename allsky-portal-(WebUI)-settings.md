@@ -114,8 +114,8 @@ Your script would add five lines (two header and three "data" lines) every time 
 # Type	 Date/Time              timeout Label                   Data
 data	 2022-07-10 07:21:00	600	Ambient temperature	20 C (68 F)
 data	 2022-07-10 07:21:00	600	Dew point	19 C
-# Type	 Date/Time              timeout Label           Data    Min     Current Max     Danger  Warning
-progress 2022-07-10 07:21:00	900	Humidity	87%	0	87	100	85	75
+# Type	         Date/Time              timeout Label           Data    Min     Current Max     Danger  Warning
+progress	 2022-07-10 07:21:00	900	Humidity	87%	0	87	100	85	75
 ~~~
 Note the "data" and "progress" fields are separated by **tabs**.  The header lines (which are ignored since they begin with "#") can be in any format, so you added multiple spaces between columns to line them up with the fields below.
 
@@ -127,7 +127,7 @@ Your `/home/pi/dewheater/status.txt` will look like the following, assume the de
 # Type	 Date/Time              timeout Label                   Data
 data	 2022-07-09 16:18:03	0	Dew heater status	off
 # Type  Date    timeout message command                                 button class    fa class        Button label
-button	-	0	-	/home/pi/dewheater/toggleDewHeater.py	btn-primary	fa-random	Toggle dew heater
+button	-	0	-	/home/pi/dewheater/toggleDewHeater.py	btn-success	fa-random	Toggle dew heater
 ~~~
 Notice there is no time specified for the button since it doesn't really make sense, so you entered "-" instead.
 Also notice there is no message to display on success.  The web page won't know the status of the dew heater so you don't know if the message should be "Dew heater turned on" or "Dew heater turned off".  Because any output from the **command** is also displayed as a message, you modify the command to return either "Dew heater turned on" or "Dew heater turned off".  Remember that if `toggleDewHeater.py` exits with a failure (i.e., a non-0 exit code) any error message it outputs will be displayed an an error message so you should make sure the error messages are useful.
