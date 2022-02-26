@@ -21,11 +21,11 @@ If you are seeing lots of ASI_ERROR_TIMEOUT messages (an occasional one can be i
 1. Revert to the pre-0.8 exposure method.  In the WebUI, click on the `Camera Settings` link.  At the bottom of the page click on the `Show advanced options` link and look for the `Version 0.8 Exposure` setting.  Set it to `No` and click on the `Save settings` button.  If it was already set to `No`, set it to `Yes`.
 1. The above changes work for almost everyone.  If they don't work for you, do the following:  
    * `sudo systemctl stop allsky`  
-   * `sudo rm -f /var/log/allsky.log`  
+   * `sudo truncate -s 0 /var/log/allsky.log`  
    * `sudo systemctl start allsky`  
    * Let it run until you notice you are not getting pictures.  
    * `sudo systemctl stop allsky`  
-   * Create an Issue and attach (do not copy/paste) /var/log/allsky.log.
+   * Create an Issue and attach (do not copy/paste) `/var/log/allsky.log`.
 
 
 ***
