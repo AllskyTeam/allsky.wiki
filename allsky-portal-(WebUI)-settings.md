@@ -63,7 +63,7 @@ That command writes the status of the dew heater to `/home/pi/dewheater/status.t
 
 To get all this working, follow the steps below:
 
-1. ### Determine what data you want to display.
+### Determine what data you want to display.
 You want to display the temperature, humidity, and dew point, as well as something stating if the dew heater is on or off.  You will use both the humidity percent and dew point to determine if you should turn the dew heater on or off via a toggle button you will add to the web page.
 
 The items to be added to the WebUI's "System" page are thus:
@@ -73,32 +73,32 @@ The items to be added to the WebUI's "System" page are thus:
 * dew heater on/of
 * a button to toggle the dew heater on/off
 
-1. ### Determine what you want to call the items
+### Determine what you want to call the items
 This is pretty easy.  You will set the **label** fields of the temperature, humidity, dew point, and dew heater on/off to "Ambient temperature", "Humidity", "Dew point", and "Dew heater status" respectively.  You want the temperature and dew point to appear in both Celsius and Fahrenheit, even though the weather station only provides it in Celsius.
 
 The dew heater toggle button will have a **button label** of "Toggle dew heater".
 
-1. ### Determine how you want the data displayed
+### Determine how you want the data displayed
 The temperature and dew point are just numbers with no "good" or "bad" values so you will display them as "data", with the temperature appearing before the dew point.
 If the humidity percent gets "too high" you want to call attention to it, so you'll display it as a "progress" bar.
 The dew heater toggle switch will be a "button".
 
-1. ### For "progress" bars, determine the **danger** and **warning** cutoffs
+### For "progress" bars, determine the **danger** and **warning** cutoffs
 You've noticed that when the humidity gets above 90% you get dew on the inside of the dome, so you will set the dew heater **danger** value to 85.  You aren't sure what to use for the **warning** value so you'll initially set it to 75, and will adjust it later if needed.
 
 The other items are of type "data" and "button" so this step doesn't apply to them.
 
-1. ### Determine expiration timeout
+### Determine expiration timeout
 If the weather data gets too old it may fool you into turning the dew heater off when it should remain on, so you want its data to expire.  You weather station provides new data every minute.  If it misses a minute or two you don't want the data on the "System" page to disappear, so you will set the temperature and dew point data **timeout** fields to 600 (10 minutes).  Just for fun you will set the humidity **timeout** value to 900 (15 minutes).
 
 The dew heater status information doesn't change unless you manually turn it on or off, so you don't want it's status to expire, hence will use 0 for its **timeout** value.
 
 Timeout values don't really apply to buttons, so you'll set its **timeout** value to 0 as well.
 
-1. ### Determine what button(s) should look like
+### Determine what button(s) should look like
 You like green so will make the dew heater toggle button green by specifying its **button class** as "btn-success".  You want an icon on the button since the other buttons have icons so you go to the [Font Awesome](https://fontawesome.com/v4/icons/) web page to look for an icon (Allsky uses Font Awesome version 4.7).  You pick the "random" icon so will set the button's **fa class** field to "fa-random".
 
-1. ### Modify the `WEBUI_DATA_FILES` variable
+### Modify the `WEBUI_DATA_FILES` variable
 You need to enter the names of your data files in the `WEBUI_DATA_FILES` variable of the `config/config.sh` file, but how many data files should you have? You could put all the data in one file with 5 lines (for temperature, humidity, dew point, dew heater status, and button information), but you have two scripts that create files and would need to coordinate between them so they don't overwrite each other.  You pick 2 data files - one with the 3 pieces of weather data since they all come from the same script, and the other with the dew heater status and dew heater button information.
 
 You decide you are going to modify your current scripts to create your current files with the format needed above, so you set
@@ -107,7 +107,7 @@ WEBUI_DATA_FILES="/home/pi/weather/weatherdata.txt:/home/pi/dewheater/status.txt
 ~~~
 Note the the file names must be full path names and must be separated by a colon (":").
 
-1 ### Create/modify scripts to update the data file(s)
+### Create/modify scripts to update the data file(s)
 Your `/home/pi/weather/getWeatherData.sh` script needs to write the three weather "data" lines and associated fields to `/home/pi/weather/weatherdata.txt` instead of just writing the temperature, humidity, and dew point numbers.
 It helps if you have the script create header lines in the output file so you remember what field is what.
 
@@ -136,7 +136,9 @@ Also notice there is no message to display on success.  The web page won't know 
 
 When you press the "Toggle dew heater" button or call `toggleDewHeater.py` from the command line, it will update the `/home/pi/dewheater/status.txt` file by changing the date/time on the second line, and change "off" to "on".  The rest of the file will remain the same.
 
-1. ### Test
+**Note**: Commands listed in a button's **command** field must be executable by the web server, which runs as group **www-data**, and must be in a directory that web server has permissions to get to.  Do something like `chmod g+x /home/pi/dewheater/toggleDewHeater.py`.
+
+### Test, test, test.  Then test some more.
 To get a feel for what things look like and how the above actually works, create empty `/home/pi/weather/weatherdata.txt` and `/home/pi/dewheater/status.txt` files on your Pi, and copy/paste the file examples above to those files.  Then add
 ~~~
 WEBUI_DATA_FILES="/home/pi/weather/weatherdata.txt:/home/pi/dewheater/status.txt
