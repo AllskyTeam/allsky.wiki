@@ -1,4 +1,4 @@
-### Many ASI_ERROR_TIMEOUT messages in log file
+### ASI_ERROR_TIMEOUT messages in log file
 
 If images are not being taken with your ZWO camera and you see many `ASI_ERROR_TIMEOUT` messages in the `/var/log/allsky.log` file, try the steps below.  The exact reason for these messages is unclear, although it's often due to incorrect USB settings or excessive voltage drop going to the Pi or the camera.  Long or thin wires can cause a voltage drop big enough that the camera has problems producing an image.
 
