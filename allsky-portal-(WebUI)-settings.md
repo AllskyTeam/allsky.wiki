@@ -47,8 +47,6 @@ The fourth column states whether or not the field _typically_ changes when the d
 | "button" Fields | Field Type        | Meaning | Changes |
 | ------------- | ----------- | --------| ----- |
 | **type** | text | Must be "button".  Describes the type of line this is. | Never. |
-| **date/time** | text | Same as above. | Same as above. |
-| **timeout** | integer | Same as above. | Same as above. |
 | **message** | text| An optional status message that should appear near the top of the page after the button is pressed, if the button command was successful.   For example, "Dew heater turned on". If not successful an error message is displayed containing any output from the command. Use "-" to indicate no message. | No. |
 | **command** | text | The program that should be executed when the button is pressed.  For example, "/home/pi/turn_on_dew_heater.sh". If needed you can prepend "sudo" to the command. | No. |
 | **button class** | text | The button's class, usually used to determine the color of the button.  Common classes are "btn-success" (green), "button-warning" (amber), and "btn-danger" (red). | No. |
@@ -93,7 +91,7 @@ If the weather data gets too old it may fool you into turning the dew heater off
 
 The dew heater status information doesn't change unless you manually turn it on or off, so you don't want it's status to expire, hence will use 0 for its **timeout** value.
 
-Timeout values don't really apply to buttons, so you'll set its **timeout** value to 0 as well.
+Timeout values don't apply to buttons.
 
 ### Determine what button(s) should look like
 You like green so will make the dew heater toggle button green by specifying its **button class** as "btn-success".  You want an icon on the button since the other buttons have icons so you go to the [Font Awesome](https://fontawesome.com/v4/icons/) web page to look for an icon (Allsky uses Font Awesome version 4.7).  You pick the "random" icon so will set the button's **fa class** field to "fa-random".
@@ -128,15 +126,14 @@ Your `/home/pi/dewheater/status.txt` will look like the following, assume the de
 ~~~
 # Type	 Date/Time              timeout Label                   Data
 data	 2022-07-09 16:18:03	0	Dew heater status	off
-# Type  Date    timeout message command                                 button class    fa class        Button label
-button	-	0	-	/home/pi/dewheater/toggleDewHeater.py	btn-success	fa-random	Toggle dew heater
+# Type  message command                                 button class    fa class        Button label
+button	-	/home/pi/dewheater/toggleDewHeater.py	btn-success	fa-random	Toggle dew heater
 ~~~
-Notice there is no time specified for the button since it doesn't really make sense, so you entered "-" instead.
-Also notice there is no message to display on success.  The web page won't know the status of the dew heater so you don't know if the message should be "Dew heater turned on" or "Dew heater turned off".  Because any output from the **command** is also displayed as a message, you modify the command to return either "Dew heater turned on" or "Dew heater turned off".  Remember that if `toggleDewHeater.py` exits with a failure (i.e., a non-0 exit code) any error message it outputs will be displayed an an error message so you should make sure the error messages are useful.
+Notice the **message* field has a "-" which means there's no message to display on success.  This is because the `toggleDewHeater.py` command outputs "Dew heater turned on" or "Dew heater turned off", and that output is displayed as a message.  Remember that if `toggleDewHeater.py` exits with a failure (i.e., a non-0 exit code) any error message it outputs will be displayed as an error message on the web page so you should make sure the error messages are useful.
 
 When you press the "Toggle dew heater" button or call `toggleDewHeater.py` from the command line, it will update the `/home/pi/dewheater/status.txt` file by changing the date/time on the second line, and change "off" to "on".  The rest of the file will remain the same.
 
-**Note**: Commands listed in a button's **command** field must be executable by the web server, which runs as group **www-data**, and must be in a directory that web server has permissions to get to.  Do something like `chmod g+x /home/pi/dewheater/toggleDewHeater.py`.
+**Note**: Commands listed in a button's **command** field must be executable by the web server running as group **www-data**, and must be in a directory that web server has permissions to get to.  Do something like `chmod g+x /home/pi/dewheater/toggleDewHeater.py`.
 
 ### Test, test, test.  Then test some more.
 To get a feel for what things look like and how the above actually works, create empty `/home/pi/weather/weatherdata.txt` and `/home/pi/dewheater/status.txt` files on your Pi, and copy/paste the file examples above to those files.  Then add
@@ -145,10 +142,13 @@ WEBUI_DATA_FILES="/home/pi/weather/weatherdata.txt:/home/pi/dewheater/status.txt
 ~~~
 to `allsky/config/config.sh`.  Now, go to the "System" page in the WebUI and you should see lines for "Ambient temperature", "Dew point", "Dew heater status", a large red Humidity progress bar, and a green "Toggle dew heater" button at the page.  Refreshing the screen won't change that new information since the data files are not being updated.
 
-Clicking the "Toggle dew heater" button should display a red message at the top that says "'/home/pi/dewheater/toggleDewHeater.py' failed: sh: 1: /home/pi/dewheater/toggleDewHeater.py: not found".  That's the output when the web page tried to execute '/home/pi/dewheater/toggleDewHeater.py' which doesn't exist.
+Clicking the "Toggle dew heater" button should display a red message at the top of the web page that says "'/home/pi/dewheater/toggleDewHeater.py' failed: sh: 1: /home/pi/dewheater/toggleDewHeater.py: not found".  That's the output when the web page tried to execute '/home/pi/dewheater/toggleDewHeater.py' which doesn't exist.
 
 Try making changes to the two data files you created.  For example, change the **command** for the button to "echo Hello, world!".  When you next click on the button you should see a green message the top saying "Hello, world!".  Now change it to "echo Hello, world!; exit 1".  What happens now?  Try changing the date/time to yesterday.  What happens?
 
 After you understand what's happening and why, start modifying your script(s) to put your own data into the required format.
+
+### Troubleshooting
+If you get a message about the first word needing to be "data", "progress", or "button" and those words appear at the beginning of a line, they you probably don't have tabs separating the fields.  If you get a message saying you don't have the correct number of fields, count them to verify, and make sure the fields are separated by tabs, not spaces.
 
 <!-- </details> -->
