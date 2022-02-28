@@ -19,8 +19,8 @@ If you do NOT have the WebUI installed, use "0" for "No" and "1" for "Yes" when 
 
 The table below gives the label in the WebUI as well as the variable name in the settings_CAMERA.json file.
 
-| WebUI Setting (variable)    | Default     | Additional Info |
-| ----------- | ----------- | ----------------|
+| WebUI Setting (variable)   | Default     | Additional Info |
+| -------------------------- | ----------- | ----------------|
 | width | 0 | 0 means max width. Look up your camera specifications to know what values are supported. |
 | height | 0 |  0 means max height. Look up your camera specifications to know what values are supported. |
 | dayautoexposure | Yes | Should auto-exposure be on during **daytime**? Auto-exposure delivers properly exposed images throughout the day even if the overall brightness of the sky changes (cloud cover, sun, etc). Since daytime exposures are short, there is no daytime "maxexposure". This option is usually only disabled for testing. |
@@ -97,11 +97,11 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | IMG_RESIZE | false | Resize images before cropping, stretching, and saving. Adjust width and height according to your own sensor ratio. |
 | IMG_HEIGHT | 2028 | The height of the resized image. |
 | IMG_WIDTH | 1520 | The width of the resized image. |
-| CROP_IMAGE | false | Crop images before stretching and saving. This can be used, for example, to crop out most of the dark border when using a fisheye lens. Note the image is cropped from the center so you will need to experiment with the correct settings. Cropped images may need the "textx" and/or "texty" settings changed. |
+| CROP_IMAGE | false | Crop images before stretching and saving. This is often used to remove most of the dark areas when using a fisheye lens. Note the image is cropped from the center so you will need to experiment with the correct settings. Cropped images on the left or top will likely need the "textx" and/or "texty" settings changed. |
 | CROP_WIDTH | 640| The width of the resulting image. |
 | CROP_HEIGHT | 480 | The height of the resulting image. |
-| CROP_OFFSET_X | 0 | The x offset to use when cropping. |
-| CROP_OFFSET_Y | 0 | The y offset to use when cropping. |
+| CROP_OFFSET_X | 0 | The x offset to use when cropping. To move the crop rectangle left, use a negative CROP_OFFSET_X. |
+| CROP_OFFSET_Y | 0 | The y offset to use when cropping. To move the crop rectangle up, use a negative CROP_OFFSET_Y. |
 | AUTO_STRETCH | false | Stretch the image? |
 | AUTO_STRETCH_AMOUNT | 10 | How much to increase the contrast. 0 is none, 3 is typical and 20 is a lot. |
 | AUTO_STRETCH_MID_POINT | 10% | Where the maximum change 'slope' in contrast should fall in the resultant image (0 is white; 50% is middle-gray; 100% is black). |
