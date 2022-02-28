@@ -1,4 +1,4 @@
-## WEBUI_DATA_FILES configuration setting
+# WEBUI_DATA_FILES configuration setting
 <!-- <details><summary>Click here</summary> -->
 
 The `WEBUI_DATA_FILES` setting in `~/allsky/config/config.sh` allows you to specify a list of file names that contain information and buttons to add to the WebUI "System" page.  The data can be anything you want, but often contains weather and/or fan data.
@@ -53,6 +53,9 @@ The fourth column states whether or not the field _typically_ changes when the d
 | **FA icon**     | text       | The Fonts Awesome (FA) icon on the button.  For example, the right-facing triangle on the "Start allsky" button has an FA icon of "play".  If you don't want an icon on the button, enter "-". | No. |
 | **button label** | text       | What should appear on the button face, for example, "Enable dew heater". | No. |
 
+***
+
+
 ## Example
 Let's assume you have a weather station that provides the ambient temperature, humidity, and dew point, and the dome over your camera has a dew heater.
 
@@ -62,7 +65,7 @@ The `toggleDewHeater.ph` command toggles the status of the dew heater and writes
 To get all this working, follow the steps below:
 
 ### Determine what data you want to display.
-You want to display the temperature, humidity, dew point, and dew heater status.  You will use both the humidity and dew point numbers to determine if you should turn the dew heater on or off via a toggle button you will add to the web page.  You want the temperature in Celsius and Fahrenheit.
+You want to display the temperature, humidity, dew point, and dew heater status.  You will use both the humidity and dew point numbers to determine if you should turn the dew heater on or off via a toggle button you will add to the web page.  You want the ambient temperature in Celsius and Fahrenheit.
 
 You will add the following to the WebUI's "System" page:
 * temperature
@@ -83,23 +86,23 @@ If the humidity gets too high you want to call attention to it, so you'll displa
 
 The dew heater toggle switch will be a "button".
 
+### Determine expiration timeout
+If the weather data gets too old it may fool you into turning the dew heater off when it should remain on, so you want its data to expire.  Your weather station provides new data every minute.  If it misses a minute or two you don't want the data on the "System" page to turn red, so you will set the temperature and dew point **timeout** fields to 300 (5 minutes).  Just for fun you will set the humidity **timeout** value to 600 (10 minutes).
+
+The dew heater status information doesn't change unless you manually turn it on or off, so you don't want it's status to expire, hence will use 0 for its **timeout** value.
+
+Timeout values don't apply to buttons.
+
 ### For "progress" bars, determine the "danger" and "warning" cutoffs and "minimum value" and "maximum value"
 You've noticed that when the humidity gets above 90% you get dew on the inside of the dome, so you will set the dew heater **danger** value to 85.  You aren't sure what to use for the **warning** value so you'll initially set it to 75, and will adjust it later if needed.  
 By definition humidity ranges from 0% to 100% so use 0 and 100 for its **minimum value** and **maximum value** respectively.
 
-The cutoffs for the dew point will vary based on the temperature so will require some logic in `getWeatherData.sh`.  Let's say you decide to set the dew point **danger** cutoff to be 90% _of the ambient temperature_, and the **warning** cutoff to be 80%.  This means if the ambient temperature is 20 C, the dew point **danger** cutoff would be 18 C (20 * 0.9) and the **warning** cutoff would be 16 C (20 * 0.8).  The `getWeatherData.sh` program needs to recalculate those cutoffs every time it obtains new data.  
+The cutoffs for the dew point will vary based on the temperature so will require some logic in `getWeatherData.sh`.  Let's say you decide to set the dew point **danger** cutoff to be 90% _of the ambient temperature_, and the **warning** cutoff to be 80%.  This means if the ambient temperature is 20 C, the dew point **danger** cutoff would be 18 C (20 * 0.9) and the **warning** cutoff would be 16 C (20 * 0.8).  
 You aren't interested in dew point values significantly less than the ambient temperature since the chance of dew in those cases is almost zero, so you'll set the dew point **minimum value** to the ambient temperature minus 5 degrees.
 Likewise, you aren't interested in dew point values significantly greater than the ambient temperature since it's almost certain there will be dew, so you'll set the **maximum value** to the dew point **danger** value plus 3 degrees.  This in effect sets the left side of the progress bar to be (ambient - 5) and the right side of the bar to be (**danger** + 3).
 
 
 The other items are of type "data" and "button" so this step doesn't apply to them.
-
-### Determine expiration timeout
-If the weather data gets too old it may fool you into turning the dew heater off when it should remain on, so you want its data to expire.  Your weather station provides new data every minute.  If it misses a minute or two you don't want the data on the "System" page to turn red, so you will set the temperature and dew point data **timeout** fields to 600 (10 minutes).  Just for fun you will set the humidity **timeout** value to 900 (15 minutes).
-
-The dew heater status information doesn't change unless you manually turn it on or off, so you don't want it's status to expire, hence will use 0 for its **timeout** value.
-
-Timeout values don't apply to buttons.
 
 ### Determine what button(s) should look like
 You like green so will make the dew heater toggle button green by specifying its **button color** as "green".
@@ -124,10 +127,10 @@ It helps if you have the script create header lines in the output file so you re
 The program's logic would be:
 1. Get the data from the hardware.
 1. Optionally write the "data" header line to `/home/pi/weather/weatherdata.txt`.
-1. Calculate the Fahrenheit ambient and dew point temperatures based on the Celsius value returned by the hardware. 
+1. Calculate the Fahrenheit ambient temperature based on the Celsius value returned by the hardware. 
 1. Append the Ambient temperature "data" line to the file.
 1. Optionally append the "progress" header line to the file.
-1. Calculate new **danger** and **warning** values for the Dew point.
+1. Calculate new **danger**, **warning**, **minimum value**, and **maximum value** numbers for the Dew point based on the ambient temperature.
 1. Append the Dew point "progress" line to the file.
 1. Append the Humidity "progress" line to the file.
 1. Wait for the next update from the hardware, then go back to step 1.
@@ -135,17 +138,15 @@ The program's logic would be:
 Using the decisions you made above, the `/home/pi/weather/weatherdata.txt` would look like the following, assuming the temperature was 20 C, the dew point was 17 C, and the humidity was 87%.
 ~~~
 # Type	 timeout Label                  Data
-data	 600	Ambient temperature	20 C (68 F)
+data	 300	Ambient temperature	20 C (68 F)
 
 # Type	        timeout Label           Data    Min     Current Max     Danger  Warning
-progress	600	Dew point	17 C (63 F)	-13	17	47	18	16
-progress	900	Humidity	87%	0	87	100	85	75
+progress	300	Dew point	17 C	12	17	21	18	16
+progress	600	Humidity	87%	0	87	100	85	75
 ~~~
-Note all fields are separated by **tabs**.  The header lines (which are ignored since they begin with "#") can be in any format, so to make it easier to ensure you have the correct fields you added multiple spaces between their columns to more-or-less line them up with the data fields below.
+Note all fields are separated by **tabs**.  The header lines (which are ignored since they begin with "#") can be in any format, so to make it easier to make sure you have the correct fields you added multiple spaces between their columns to line them up with the data fields below.
 
-When the weather station provides new data, the `/home/pi/weather/weatherdata.txt` file will be updated with a new **data** value for the Ambient temperature, new **data**, **current value**, **danger**, and **warning** values for Dew point, and new **data** and **current value** values for Humidity.  The rest of the file will remain the same.
-
-The `toggleDewHeater.py` program needs to write the dew heater status "data" line to `/home/pi/dewheater/status.txt` every time it is executed.
+The `toggleDewHeater.py` program needs to write the "data" line for the dew heater status to `/home/pi/dewheater/status.txt` every time it is executed.
 Its logic is:
 1. Get the dew heater status from the hardware.
 1. Toggle the status.
