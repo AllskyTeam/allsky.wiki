@@ -99,7 +99,8 @@ By definition humidity ranges from 0% to 100% so use 0 and 100 for its **minimum
 
 The cutoffs for the dew point will vary based on the temperature so will require some logic in `getWeatherData.sh`.  Let's say you decide to set the dew point **danger** cutoff to be 90% _of the ambient temperature_, and the **warning** cutoff to be 80%.  This means if the ambient temperature is 20 C, the dew point **danger** cutoff would be 18 C (20 * 0.9) and the **warning** cutoff would be 16 C (20 * 0.8).  
 You aren't interested in dew point values significantly less than the ambient temperature since the chance of dew in those cases is almost zero, so you'll set the dew point **minimum value** to the ambient temperature minus 5 degrees.
-Likewise, you aren't interested in dew point values significantly greater than the ambient temperature since it's almost certain there will be dew, so you'll set the **maximum value** to the dew point **danger** value plus 3 degrees.  This in effect sets the left side of the progress bar to be (ambient - 5) and the right side of the bar to be (**danger** + 3).
+Likewise, you aren't interested in dew point values significantly greater than the ambient temperature since it's almost certain there will be dew, so you'll set the **maximum value** to the dew point **danger** value plus 3 degrees.  This in effect sets the left side of the progress bar to be (ambient - 5) and the right side of the bar to be (**danger** + 3).  
+[This may be confusing now, but will clear up when you see what it looks like and play around with different values.]
 
 
 The other items are of type "data" and "button" so this step doesn't apply to them.
