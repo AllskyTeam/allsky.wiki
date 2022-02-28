@@ -13,4 +13,6 @@ sudo dphys-swapfile setup      # sets up new swap file
 sudo dphys-swapfile swapon     # turns on new swap file
 ~~~
 
-If you are still having problems, try increasing swap size to **2048** MB
+If you are still having problems, try increasing swap size to **2048** MB or even **4096** MB.
+
+A more detailed description of how to increase swap space, including adding multiple swap files, is [here](https://itsfoss.com/create-swap-file-linux/).
