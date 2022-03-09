@@ -6,11 +6,13 @@ This Wiki and all other AllSky documentation assume you use the Web User Interfa
 Or better yet, just install the WebUI.
 
 ## Questions
-If you have a **question** or want to **request a new feature** create a new discussion by clicking on the `Discussions` link above.
+If you have a **question** or want to **request a new feature** create a new discussion by clicking on the `Discussions` link above.  Do **not** create an Issue.
 
 ## Issues
-We prefer that you **not** change any of the *.cpp, *.sh, or *.php source files; instead, if you find a **problem** please read [wiki/Reporting-Issues](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues) and try to find a [similar issue](https://github.com/thomasjacquin/allsky/issues?q=is%3Aissue+sort%3Aupdated-desc).
-If nothing is found create an new Issue. 
+If you find a **problem** please try to find a [similar issue](https://github.com/thomasjacquin/allsky/issues?q=is%3Aissue+sort%3Aupdated-desc).
+If nothing is found read the Wiki page on [Reporting Issues](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues) and then create a new Issue. 
 **Don't forget to close resolved issues**
+
+We prefer that you **not** change any of the *.cpp, *.sh, or *.php source files.
 
 Thanks - the developers
