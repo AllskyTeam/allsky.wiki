@@ -13,10 +13,10 @@
    ```
 
 ## Backup current files and settings:
-* Rename the current `allsky` folder:
+* Backup the current `allsky` folder:
    ```
    cd
-   mv allsky allsky.bak
+   if [ -e allsky.bak ] ; then echo "please remove old backup directory"; else mv allsky allsky.bak; fi
    ```
 *  If you have the WebUI installed:
    ```
