@@ -1,7 +1,7 @@
 1. [Welcome to the AllSky Wiki!](https://github.com/thomasjacquin/allsky/wiki)
 1. [<b>IMPORTANT: Upgrading from 0.8.2 or prior versions</b>](https://github.com/thomasjacquin/allsky/wiki/Upgrade-from-0.8.2-or-prior-versions)
-1. [<b>Reporting Issues</b>](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues)
 1. [Nomenclature](https://github.com/thomasjacquin/allsky/wiki/Nomenclature)
+1. [Linux and Pi Basics](https://github.com/thomasjacquin/allsky/wiki/Linux-and-Pi-Basics)
 1. [Installation Tips](https://github.com/thomasjacquin/allsky/wiki/Installation-Tips)
 1. Settings
    1. [allsky](https://github.com/thomasjacquin/allsky/wiki/allsky-Settings)
@@ -17,6 +17,7 @@
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
 1. [Putting Allsky camera on map with other cameras](https://github.com/thomasjacquin/allsky/wiki/Putting-Allsky-camera-on-map-with-other-cameras)
 1. Troubleshooting
+   1. [<b>Reporting Issues</b>](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues)
    1. [ASI_ERROR_TIMEOUTs](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot:-ASI_ERROR_TIMEOUTs)
    1. [Uploads](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-uploads)
    1. [Timelapse](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-timelapse)
