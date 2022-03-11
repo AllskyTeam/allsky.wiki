@@ -11,10 +11,11 @@ sudo truncate -s 0 /var/log/allsky.log   # clears out log file
 ~~~
 Change `Debug Level` to 4 in the WebUI.  It is an "advanced" option so go to the bottom of the "Camera settings" page and click on "Show advanced options...".  `Debug Level` is near the bottom.  After changing it, click on the "Save changes" button.  This will restart the service.
 
-Wait until the problem occurs, then attach `/var/log/allsky.log` (**do _not_ copy/paste it**) to your Issue in GitHub.  If the problem may be related to your configuration, also attach `allsky/config/config.sh`.
+Wait until the problem occurs, then run `sudo systemctl stop allsky` to stop Allsky so the log file doesn't keep growing, making hard to read.
+Then attach `/var/log/allsky.log` (**do _not_ copy/paste it**) to your Issue in GitHub.  If the problem may be related to your configuration, also attach `~/allsky/config/config.sh`.
 
-Pease append a ".txt" to the name of any file(s) you attach, i.e., `allsky.log.txt`.  This makes it easier to read on a phone.
+> **NOTE**: Pease append a ".txt" to the name of any file you attach, i.e., `allsky.log.txt`.  This makes it easier to read on a phone, plus GitHub only accepts files that end in ".txt" and ".log".
 
-Please do NOT zip your file(s); it makes it hard to read on a phone.  If you feel you need to zip a file you probably didn't follow the instructions above.
+Do NOT zip your files; it makes it hard to read on a phone.  If you feel you need to zip a file you probably didn't follow the instructions above.
 
 In your description, please include the output of `cd ~/allsky; git log | head`.
