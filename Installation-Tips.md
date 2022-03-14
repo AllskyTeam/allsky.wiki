@@ -12,7 +12,7 @@ The installation script in the `allsky` package starting October 18, 2021 prompt
 
 By default the Allsky software is installed in `/home/pi/allsky`. If you want to install it in, for example, `/home/xyz/allsky`, do the following:
 ```shell
-sudo mkdir /home/xyz    # if not already there
+sudo mkdir /home/xyz  # if not already there
 sudo chown pi:pi /home/xyz
 cd /home/xyz
 ```
@@ -44,7 +44,7 @@ To do so, do the following:
 * Keep track of the full path name of the directory that "allsky" is in - you will need that information later when you tell Allsky where to upload the images.  For example, when you FTP to the server, are you in the root directory ("/") or further down?  It is **very** important that you get this correct.
 * Go to the [allsky-website GitHub page](https://github.com/thomasjacquin/allsky-website). 
 * Click the green “Code” button and download the “allsky-website-master” zip file. Unzip this to a location on your PC.
-* Copy the contents of the `allsky-website-master` directory on your PC to the `allsky` directory on your web server you created above (but do not copy the `allsky-website-master` directory).
+* Copy the **contents** of the `allsky-website-master` directory (but not the directory itself) on your PC to the `allsky` directory on your web server you created above.
 * Configure your website:
   * The `fileName` variable in "allsky/config.js" must point to the uploaded image (usually "image.jpg"), relative to the web server's "allsky" directory.
   * See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings) for details on other settings.  Ignore the **NOTE** since you did not install the website on your Pi.
@@ -54,14 +54,14 @@ To do so, do the following:
   * Optionally set `UPLOAD_VIDEO="true"` to have Allsky upload the timelapse videos every morning.
   * Optionally set `UPLOAD_KEOGRAM="true"` to have Allsky upload the keogram files every morning.
   * Optionally set `UPLOAD_STARTRAILS="true"` to have Allsky upload the startrails files every morning.
-  * Set `POST_END_OF_NIGHT_DATA="true"` to have Allsky send a small configuration file (called _data.json_) to your website telling it what you consider daytime and nighttime, and whether or not you are taking daytime pictures.
+  * Set `POST_END_OF_NIGHT_DATA="true"` to have Allsky send a configuration file (called _data.json_) to your website telling it what you consider daytime and nighttime, and whether or not you are taking daytime pictures.
 * On the Pi, update the "config/ftp-settings.sh" file:
   * Specify the REMOTE_HOST (i.e., web server) name.
   * Enter the login and password.
   * Enter the directory names for the images (usually "/allsky").
   * If you are uploading them, enter the directories for the startrails (usually "/allsky/startrails"), and keograms (usually "/allsky/keograms").
 * Make sure the Pi can upload a file.  If it fails, view the Wiki page on [Troubleshooting uploads](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-uploads).
-* On the Pi, run `allsky/scripts/postData.sh` to upload the _data.json_ file to your remote server.
+* On the Pi, run `allsky/scripts/postData.sh` to upload the _data.json_ file to your remote server. This only needs to be done once manually; after that the file will be updated automatically.
 * Your remote server is now ready.
 * Give your family and friends the URL to your Allsky website so they can enjoy your pictures!
 
