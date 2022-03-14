@@ -15,19 +15,16 @@ By default the Allsky software is installed in `/home/pi/allsky`. If you want to
 sudo mkdir /home/xyz    # if not already there
 sudo chown pi:pi /home/xyz
 cd /home/xyz
-sudo apt-get install git
-git clone --recursive https://github.com/thomasjacquin/allsky.git    # this creates the "allsky" directory
-cd allsky
-./install.sh
 ```
+Then run the installation as shown on the main Allsky GitHub page.
 
-If you **already** had the WebUI installed it won't know about /home/xyz so you'll need to re-install the WebUI:
+If you **already** had the WebUI installed it won't know about /home/xyz so you'll need to re-install it:
 1. `cd /home/xyz/allsky`
 1. `sudo gui/install.sh`
 1. When prompted for a host name, use the existing one.
-1. If you have the `allsky-website` installed it's files will not be impacted by re-installing the WebUI. J9xHsST2EeY
+1. If you have the `allsky-website` installed it's files will not be impacted by re-installing the WebUI.
 
-If you are installing the WebUI for the **first time** follow steps 1 and 2 and for step 3, select a **new** host name.
+If you are installing the WebUI for the **first time** in step 3 select a **new** host name.
 
 ***
 </details>
