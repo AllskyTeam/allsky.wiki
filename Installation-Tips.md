@@ -6,7 +6,7 @@ The installation script in the `allsky` package starting October 18, 2021 prompt
 ***
 </details>
 
-
+&nbsp;
 ### Install the AllSky software in a different location
 <details><summary>Click here</summary>
 
@@ -33,6 +33,7 @@ If you are installing the WebUI for the **first time** follow steps 1 and 2 and 
 </details>
 
 
+&nbsp;
 ### Install the web interface on a remote machine
 <details><summary>Click here</summary>
 
