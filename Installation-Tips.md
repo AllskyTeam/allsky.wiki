@@ -65,8 +65,7 @@ To do so, do the following:
 * Your remote server is now ready.
 * Give your family and friends the URL to your Allsky website so they can enjoy your pictures!
 
-***
-The web server needs to support the following:
+> Note: the web server needs to support the following:
 * PHP.
 * The `imagecreatefromjpeg` function in PHP to create thumbnails of the startrails and keogram files.  If that function does not exist, you'll see a thumbnail that says "No thumbnail".  Everything else will still work.
 * The `ffmpeg` command and `exec` function in PHP to create thumbnails of the timelapse videos.  Note that many hosting solutions don't support this, but you can always ask them to support it.  If `ffmpeg` or `exec` do not work, you'll see a thumbnail that says "No thumbnail".  Everything else will still work.
