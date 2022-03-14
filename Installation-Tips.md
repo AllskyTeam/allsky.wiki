@@ -61,14 +61,14 @@ To do so, do the following:
   * Enter the directory names for the images (usually "/allsky").
   * If you are uploading them, enter the directories for the startrails (usually "/allsky/startrails"), and keograms (usually "/allsky/keograms").
 * Make sure the Pi can upload a file.  If it fails, view the Wiki page on [Troubleshooting uploads](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting:-uploads).
-* On the Pi, run `allsky/scripts/postData.sh` to upload the _data.json_ file to your remote server. This only needs to be done once manually; after that the file will be updated automatically.
+* On the Pi, run `~/allsky/scripts/postData.sh` to upload the _data.json_ file to your remote server. This only needs to be done once manually; after that the file will be updated automatically.
 * Your remote server is now ready.
 * Give your family and friends the URL to your Allsky website so they can enjoy your pictures!
 
 ***
 The web server needs to support the following:
 * PHP.
-* The "imagecreatefromjpeg" function in PHP to create thumbnails of the startrails and keogram files.  If that function does not exist, you'll see a thumbnail that says "No thumbnail".  Everything else will still work.
+* The `imagecreatefromjpeg` function in PHP to create thumbnails of the startrails and keogram files.  If that function does not exist, you'll see a thumbnail that says "No thumbnail".  Everything else will still work.
 * The `ffmpeg` command and `exec` function in PHP to create thumbnails of the timelapse videos.  Note that many hosting solutions don't support this, but you can always ask them to support it.  If `ffmpeg` or `exec` do not work, you'll see a thumbnail that says "No thumbnail".  Everything else will still work.
 
 A future version of Allsky will support the ability to have the thumbnails created on the Pi and uploaded to the remote server.
