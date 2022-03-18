@@ -19,10 +19,14 @@ If you do NOT have the WebUI installed, use "0" for "No" and "1" for "Yes" when 
 
 The table below gives the label in the WebUI as well as the variable name in the settings_CAMERA.json file.
 
+<!-- THIS MAY CHANGE IN THE FUTURE.  THE RPiHQ BEHAVIOR HAS ONLY BEEN TESTED WITH LIBCAMERA.
+the  a "digital zoom" whereby a the specified portion of the camera's sensor is used when taking a picture, but the picture is then expanded so **the final picture resolution is the same as the camera's resolution**.  0 turns off digital zoom and uses the sensor's maximum width. Look up your camera specifications to know what values are supported. If you want the final image to contain only a portion of what strikes the sensor, use the `CROP` setting in the `config/config.sh` file instead. 
+-->
+
 | WebUI Setting (variable)   | Default     | Additional Info |
 | -------------------------- | ----------- | ----------------|
-| width | 0 | 0 means max width. Look up your camera specifications to know what values are supported. |
-| height | 0 |  0 means max height. Look up your camera specifications to know what values are supported. |
+| width | 0 | `width` and `height` work differently on ZWO and RPiHQ cameras.  **ZWO**: setting these variables sets a crop area around the center of the sensor, the same as the `CROP` setting in `config/config.sh`.  **RPiHQ**: setting these variables decreases resolution of the full-sensor image, then increases the resolution, thereby negating the changes.  **There is no reason to set the `width` and `height` variables with RPiHQ cameras. |
+| height | 0 |  Same as `width` but for the camera's height. |
 | dayautoexposure | Yes | Should auto-exposure be on during **daytime**? Auto-exposure delivers properly exposed images throughout the day even if the overall brightness of the sky changes (cloud cover, sun, etc). Since daytime exposures are short, there is no daytime "maxexposure". This option is usually only disabled for testing. |
 | dayexposure | 0.5 | **Day**time manual exposure time in milliseconds.  Normally daytime auto-exposure will be used; if so, this value is used as a starting exposure. |
 | daybrightness | 50 | This setting changes the amount of light in **daytime** images. |
