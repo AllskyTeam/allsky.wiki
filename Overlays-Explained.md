@@ -5,8 +5,7 @@ You can add text to an image automatically or manually, or add images manually.
 
 ### Automatically add text
 <details><summary>Click here</summary>
-
-**NOTE:** As of December 3, 2021, the RPiHQ camera supports most of the text overlay that the ZWO camera supports, but does not support the "extra text" file **yet**.
+&nbsp;
 
 AllSky is able to automatically add text to an image.  In the WebUI under the **Image overlay settings** section, look for the "Show" settings, like **Show Exposure**.  Turning any of these settings on will cause that information to be added to the overlay. You can also add your own single line of text using the **Text Overlay** field.  This line is added after the optional time and before the "Show" data.
 
@@ -28,8 +27,10 @@ If you want to stop using the **Extra Text File** simply erase what's in the fie
 ***
 </details>
 
+&nbsp;
 ### Manually add text, images, and/or drawings
 <details><summary>Click here</summary>
+&nbsp;
 
 The sky's the limit in terms of what text, images, and drawings you can manually add to an Allsky image.
 The `convert` command is a great way to add these.  Below are _some_ of the options, but execute `convert --help` to see all of them.  [This page](https://legacy.imagemagick.org/Usage/annotating/) has some good example.  [This page](https://imagemagick.org/script/convert.php) and [this page](https://imagemagick.org/script/command-line-options.php) are great resources for options.
