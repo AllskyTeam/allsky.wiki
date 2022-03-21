@@ -3,6 +3,7 @@ If you have not installed the WebUI, it is **highly** recommended that you do si
 
 ### Camera settings
 <details><summary>Click here</summary>
+&nbsp;
 
 **IMPORTANT NOTE FOR PEOPLE WITH AN RPiHQ CAMERA ON THE "BULLSEYE" OPERATING SYSTEM**
 
@@ -19,39 +20,67 @@ If you do NOT have the WebUI installed, use "0" for "No" and "1" for "Yes" when 
 
 The table below gives the label in the WebUI as well as the variable name in the settings_CAMERA.json file.
 
-<!-- THIS MAY CHANGE IN THE FUTURE.  THE RPiHQ BEHAVIOR HAS ONLY BEEN TESTED WITH LIBCAMERA.
+> A future version of Allsky will display minimum and maximum values where appropriate, and will only display settings that the camera supports, like cooler temperature for cooled cameras.
+
+<!-- THIS MAY CHANGE IN THE FUTURE.  THE RPiHQ width AND height BEHAVIOR HAS ONLY BEEN TESTED WITH LIBCAMERA.
 the  a "digital zoom" whereby a the specified portion of the camera's sensor is used when taking a picture, but the picture is then expanded so **the final picture resolution is the same as the camera's resolution**.  0 turns off digital zoom and uses the sensor's maximum width. Look up your camera specifications to know what values are supported. If you want the final image to contain only a portion of what strikes the sensor, use the `CROP` setting in the `config/config.sh` file instead. 
 -->
 
-| WebUI Setting (variable)   | Default     | Additional Info |
-| -------------------------- | ----------- | ----------------|
-| width | 0 | `width` and `height` work differently on ZWO and RPiHQ cameras.  **ZWO**: setting these variables sets a crop area around the center of the sensor, the same as the `CROP` setting in `config/config.sh`.  **RPiHQ**: setting these variables decreases resolution of the full-sensor image, then increases the resolution, thereby negating the changes.  **There is no reason to set the `width` and `height` variables with RPiHQ cameras. |
-| height | 0 |  Same as `width` but for the camera's height. |
-| dayautoexposure | Yes | Should auto-exposure be on during **daytime**? Auto-exposure delivers properly exposed images throughout the day even if the overall brightness of the sky changes (cloud cover, sun, etc). Since daytime exposures are short, there is no daytime "maxexposure". This option is usually only disabled for testing. |
-| dayexposure | 0.5 | **Day**time manual exposure time in milliseconds.  Normally daytime auto-exposure will be used; if so, this value is used as a starting exposure. |
-| daybrightness | 50 | This setting changes the amount of light in **daytime** images. |
-| daydelay | 5000 | Time in milliseconds to wait between 2 frames during the day. |
-| daybin | 1x1 | Bin 2x2 collects the light from 4 photosites to form 1 pixel on the image. bin 3 uses 9 photosites, etc. Increasing the bin results in smaller images and reduces the need for long exposure. Look up your camera specifications to know what values are supported.  This variable is usually only changed during the day for testing. |
-| nightautoexposure | Yes | Should auto-exposure be on at **night**? When on, *maxexposure* value will be used as the delay between timelapse frames. |
-| nightmaxexposure | 20000 | This is the maximum exposure for **night** images when using auto-exposure.
-| nightexposure | 10000 | **Night**time manual exposure in milliseconds. |
-| nightautogain | No | Should auto-gain be on at **night**? This mode will adjust the gain of night images when the overall brightness of the sky changes (cloud cover, moon, aurora, etc). **Avoid using autoexposure and autogain together** as it can produce unpredictable results (dark frames, but not always).|
-| nightmaxgain | 200 | Maximum gain for **night** images when using auto-gain.|
-| nightgain | 50 | Gain for **Night** images. During the day, gain is always set to 0. |
-| nightdelay | 10 | Time in milliseconds to wait between 2 frames at night. |
-| nightbin | 1x1 | Similar to "daybin" but for night. |
-| nightbrightness | 50 | This setting changes the amount of light in **nighttime** images. |
-| gaintransitiontime | 15 | Number of minutes to transition gain between daytime and nighttime, i.e., ramp up or ramp down gain. |
-| gamma | 50 | This setting increases or decreases contrast between dark and bright areas. Gamma is not supported by all cameras. |
-| autowhitebalance | No | Sets auto white balance.  When used, "wbr" and "wbb" are used as starting points. |
-| wbr | 53 | This is the intensity of the red component of the image. |
-| wbb | 90 | This is the intensity of the blue component of the image. |
-| type | 99 | Image format. 0=RAW 8 bits, 1=RGB 24 bits, 2=RAW 16 bits, 99=auto (if you have a color camera it will use RGB; mono cameras use RAW16 if the output file is a .png, otherwise they use RAW8). |
-| quality | 95 | Compression of the image. 0 (low quality) to 100 (high quality) for JPG images, 0 to 9 for PNG. |
-| autousb | Yes | Automatically determine the USB bandwidth? |
-| usb | 80 | How much of the USB bandwidth to use. |
-| filename | image.jpg | This is the name of the image file. Supported extensions are JPG and PNG. |
-| flip | No flipping | How to flip the image (No flipping, Horizontal, Vertical, or Both). |
+| WebUI Setting | Default | Description |
+| ------------- | --------| ------------|
+| **Daytime settings** | | **The following settings impact daytime images.** |
+| Auto-Exposure| Yes | Should auto-exposure be on? Auto-exposure delivers properly exposed images even if the overall brightness of the sky changes (cloud cover, sun, etc.). |
+| Maximum Auto Exposure | 10000 | This is the maximum exposure in milliseconds when using Auto-Exposure.  Ignored if Auto-Exposure is off. |
+| Exposure | 0.5 | Manual exposure time in milliseconds.  If Auto-Exposure is on this value is used as a starting exposure. |
+| Mean Target | 0.5 | (RPiHQ only)  The target mean brightness level when Auto-Exposure is on. Ranges from 0.0 (pure black) to 1.0 (pure white). Best used when Auto-Exposure and Auto-Gain are on. |
+| Brightness | **note** | This setting changes the amount of light in images. |
+| Delay | 5000 | Time in milliseconds to wait between 2 frames. |
+| Auto-Gain | No | Should auto-gain be on?  Auto-Gain delivers properly exposed images even if the overall brightness of the sky changes.  With RPiHQ cameras, this should typically be turned on.  With ZWO cameras you'll probably want this off and use the lowest gain possible since daytime images are typically bright and don't need any gain. |
+<!--
+| Maximum Auto-Gain | **note** | Maximum gain when using Auto-Gain.  Ignored if Auto-Gain is off. |
+-->
+| Gain | **note** | Gain is similar to ISO on regular cameras. When Auto-Gain is on, this value is used as a starting gain.  When Auto-Gain is off, increasing this produces brighter images, but with more noise. |
+| Binning | 1x1 | Bin 2x2 collects the light from 4 photosites to form 1 pixel on the image. Bin 4x4 uses 16 photosites, etc. Increasing the bin results in smaller, lower-resolution images and reduces the need for long exposure. Look up your camera specifications to know what values are supported.  This variable is usually only changed during the day for testing. |
+| **Nighttime settings** | | **The following settings impact nighttime images.** |
+| Auto-Exposure | Yes | Same as the daytime setting. |
+| Maximum Auto Exposure | 20000 | Same as the daytime setting.   When Auto-Exposure is on, this value value will be used as the delay between frames. |
+| Exposure | 10000 | Same as the daytime setting. |
+| Mean Target | 0.2 | (RPiHQ only)  The target mean brightness when Auto-Exposure is on. |
+| Brightness | **note** | Same as the daytime setting. |
+| Delay | 10 | Same as the daytime setting. |
+| Auto-Gain | No | Same as the daytime setting.  With ZWO cameras **avoid using Auto-Exposure and Auto-Gain together** as it can produce unpredictable results. |
+| Maximum Gain | 200 | Same as the daytime setting. |
+| Gain | **note** | Same as the daytime setting.  |
+| Binning | 1x1 | Same as the daytime setting, but can be used at night to decrease exposure length. |
+| **Both settings** | | **The following settings impact daytime AND nighttime images.** |
+| Saturation | **note** | (RPiHQ only). Sets saturation from black and white to extra saturated. |
+| AWB | No | Sets auto white balance.  When used, "Red balance" and "Blue balance" are used as starting points. |
+| Red balance| **note** | This is the intensity of the red component of the image. |
+| Blue balance | **note** | This is the intensity of the blue component of the image. |
+| Quality | 95 | For JPG images, this specifies the quality - 0 (low quality) to 100 (high quality).  Larger numbers produce higher-quality, but larger, images.  For PNG, this is the amount of compression - 0 for no compression (but quicker to save) to 9 for highest compression (but slowest to save).  If you use very short delays between pictures you may want to play with these numbers to ensure the quickest delay possible. |
+| Image Width | 0 | `0` uses the sensor's full width in pixels.  Otherwise, with **ZWO** cameras the `Width` and `Height` variables set a crop area around the center of the sensor, the same as the `CROP` setting in `config/config.sh`.  With **RPiHQ** cameras these variables decreases resolution of the full-sensor image, then increases the resolution, thereby negating the changes.  **There is no reason to set the `Width` and `Weight` with RPiHQ cameras. |
+| Image Height | 0 |  Same as `Width` but for the sensor's height. |
+| Image Type | auto | Image format: **auto**: automatically pick the best type of image based on the camera. If you have a color camera it will use RGB24; mono cameras use RAW16 if the output file is a .png, otherwise RAW8 is used. **RAW8**: 8-bit mono. **RGB24**: color (red, green, blue), 8 bits per channel. **RAW16**: 16-bit mono. bits. |
+| Gain Transition Time | 15 | Number of minutes to transition gain between daytime and nighttime, i.e., ramp up or ramp down gain. |
+| Gamma | **note** | (ZWO only) This setting increases or decreases contrast between dark and bright areas. Gamma is not supported by all cameras. |
+| Auto-USB | Yes | (ZWO only) Automatically determine the USB bandwidth? |
+| USB Bandwidth | 80 | (ZWO only) How much of the USB bandwidth to use. |
+| Filename | image.jpg | The name of the image file. Supported extensions are JPG and PNG. |
+| Rotation | None | (RPiHQ only)  How to rotate the image.  On the **Bullseye** operating system images can only be rotated 180 degrees. |
+| Flip | No flip | How to flip the image (No flip, Horizontal, Vertical, or Both). |
+
+
+| **Image overlay settings** | | **The following settings impact image overlays.** |
+| Show Time| Yes | Display the time the picture was taken? |
+| Time Format | %Y%m%d %H:%M:%S | Determines the format of the displayed time.  Run "man 3 strftime" to see the options. |
+| Show Temperature | Yes | (ZWO only) Display the camera sensor temperature? |
+| temptype | C | Determines what unit(s) the temperature will be displayed in: C=Celsius, F=Fahrenheit, B=Both. |
+| Show Exposure | Yes | Display the exposure time in the overlay? If auto-exposure is enabled, "(auto)" will appear after the exposure. |
+| Show Gain | Yes | Display the gain in the overlay? If auto-gain is enabled, "(auto)" will appear after the gain. |
+| Show Brightness | No | Display the brightness level in the overlay? |
+| Show Mean Brightness | No | Display the mean (average) brightness in the overlay?  This value is used to determine the correct auto-exposure and auto-gain levels. 
+
+
 | text |  | Text overlay that appears below the time, in the same font. |
 | extratext | | (ZWO ONLY) The FULL path to a text file which will be displayed under other information. The file can contain multiple lines which will be displayed underneath each other. |
 | extratextage | 600 | (ZWO ONLY) If using the extra text file then it must be updated within this number of seconds, if not it will not be displayed. Set to 0 to ignore this check and always display it. |
@@ -68,13 +97,6 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | latitude | 60.7N | Latitude of the camera. N for North and S for South. |
 | longitude | 135.05W | longitude of the camera. E for East and W for West. |
 | angle | -6 | Altitude of the Sun above or below the horizon at which capture should start/stop. Can be negative (Sun below horizon) or positive (Sun above horizon). 0=Sunset, -6=Civil twilight, -12=Nautical twilight, -18=Astronomical twilight.
-| showTime | Yes | Display the time the picture was taken? |
-| timeformat | %Y%m%d %H:%M:%S | Determines the format of the displayed time.  Run "man 3 strftime" to see the options. |
-| showTemp | Yes | Display the camera sensor temperature? |
-| temptype | C | Determines what unit(s) the temperature will be displayed in: C=Celsius, F=Fahrenheit, B=Both. |
-| showExposure | Yes | Display the exposure time in the overlay? If auto-exposure is enabled, "(auto)" will appear after the exposure. |
-| showGain | Yes | Display the gain in the overlay? If auto-gain is enabled, "(auto)" will appear after the gain. |
-| showBrightness | No | Display the brightness level in the overlay? |
 | showHistogram | No | Display the histogram mean level in the overlay? |
 | darkframe | No | Set to Yes to enable dark frame capture. In this mode, overlays are hidden. |
 | histogrambox | 500 500 50 50 | X and Y size of histogram box in pixels and the middle point of the box in percent. |
@@ -83,18 +105,57 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | newexposure | Yes | Determines if the new version 0.8 exposure method is used. If you see ASI_ERROR_TIMEOUTs in the log file, try setting this to 0. See [issue 417](https://github.com/thomasjacquin/allsky/issues/417). |
 | debuglevel | 1 | Determines the amount of output in the log file (usually `/var/log/allsky.log` also can be viewed with `journalctl -u allsky`). |
 
+**note**: default is camera-dependent
+
 ***
 </details>
 
+
+&nbsp;
+### Allsky map settings
+<details><summary>Click here</summary>
+&nbsp;
+
+If you want your allsky camera to display on the Allsky map, the information in the table below will be sent to the map server, as well as:
+* Latitude & longitude - needed to place the pin on the map in the correct location.  These are required.  Although they are not displayed on the map, users can zoom in to see exactly where the camera is.  If that bothers you, change their values slightly, but beware that the latitude and longitude are also used to determine when your daytime and nighttime are so changing their values too much can impact your daytime/nighttime settings.
+* Machine ID - a unique ID that identifies your Pi.  This is set automatically and is required but not displayed on the map.
+
+Your map data is sent to the map server every other morning to ensure it's fresh.  The server automatically removes old data. Note that only a limited number of updates per day are allowed to catch bogus updates.
+
+> A future version of Allsky will send updates immediately rather than waiting for the next automatic update.  In the meantime, if you change any data you can manually force an update by executing:
+~~~shell
+cd ~/allsky/scripts
+./postToMap.sh --force
+~~~
+
+Depending on your **Debug Level**, when map data is uploaded it will add a line to `/var/log/allsky.log` that contains `postToMap.sh`.
+
+
+| WebUI Setting | Default | Additional Info |
+| ------------- | --------| ----------------|
+|Show on Map | No | Activate to have your camera appear on the <a href='https://www.thomasjacquin.com/allsky-map'>Allsky map</a>. If off, the following settings are ignored. |
+| Location | | The location of your camera. |
+| Owner | | The owner of the camera. It can be your name or an association or observatory, etc. |
+| Website URL | | The URL of your website, for example: https://www.thomasjacquin.com/allsky. If your camera is not accessible on the Internet or you do not want the map page to link to your website, leave this field blank. |
+| Image URL | | The URL of the image on your website, for example: https://wwww.thomasjacquin.com/allsky/image.jpg.  Right-click on the image and select _Copy Image Address_.  If your camera is not accessible on the Internet or you do not want the image to appear on the map page, leave this field empty. One of the main purposes of the map is to show pictures from cameras around the world, so adding your URL is **strongly** encouraged. |
+| Camera | | The model of your camera, for example: ASI 224MC or RPiHQ. This field is required. |
+| Lens | | The lens you're using on your camera, for example: Arecont 1.55. |
+| Computer | | The computer inside your allsky enclosure, for example: Raspberry Pi 3.  This field is required. |
+***
+</details>
+
+
+&nbsp;
 ### Software settings 
 <details><summary>Click here</summary>
+&nbsp;
 
 The `config/config.sh` file lets you configure the overall behavior of the software.
 Options include dark frame subtraction, keogram and timelapse creation, and upload to a web host.
 Note that with the WebUI, you can edit the file via the "Editor" link on the left side of the page.
 
-| Configuration | Default     | Additional Info |
-| ------------- | ----------- | ----------------|
+| Configuration | Default | Description  |
+| ------------- | --------| -------------|
 | CAMERA | | Choose between ZWO and RPiHQ.  You MUST set this prior to using AllSky; if not, you'll receive an error message.
 | IMG_UPLOAD | false | Upload the current image to a server (website, blog, host, etc.)? |
 | IMG_DIR | current/tmp | Location of the image the website will use.  "current" is an alias for `/home/pi/allsky`. |
@@ -148,13 +209,16 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 ***
 </details>
 
+
+&nbsp;
 ### Upload settings
 <details><summary>Click here</summary>
+&nbsp;
 
 In order to upload files to your website, you'll need to edit connection details in `config/ftp-settings.sh`.  Edit this file via the "Editor" link on the left side of the page.
 
-| Configuration     | Default     | Additional Info |
-| ----------- | ----------- | ----------------|
+| Configuration | Default | Description |
+| ------------- | ------- | ------------|
 | PROTOCOL |  | How the file should be uploaded. Choose between `ftp`, `sftp`, `S3`, `scp`, or `local`. |
 | IMAGE_DIR |  | The remote directory where the current "image.jpg" file should go. NOTE: You must create these directories on the remote host. |
 | VIDEOS_DIR |  | The remote directory where the timelapse video should go. |
@@ -174,8 +238,11 @@ In order to upload files to your website, you'll need to edit connection details
 ***
 </details>
 
+
+&nbsp;
 ### [MORE TO COME ...]
 <details><summary>Click here</summary>
+&nbsp;
 
 These color balances work for some people:
 * RPiHQ Red: 3.24,  Blue: 1.47
