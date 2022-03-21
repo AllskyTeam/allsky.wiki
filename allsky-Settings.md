@@ -10,15 +10,10 @@ If you have not installed the WebUI, it is **highly** recommended that you do si
 Several settings have different ranges on Bullseye versus Buster, so you'll need to update them.  For example, "Brightness" in Buster ranged from 0 (black) to 100 (white).  In Bullseye it's -100 to 100.
 ***
 
-The first configuration file is called `settings_RPiHQ.json` or `settings_ZWO.json`, depending on which camera type you have. It contains the camera parameters such as exposure, gain, delay, etc.  Many settings have both a daytime ("dayXXXX") and nighttime ("nightXXXX") version.
-If you have the WebUI installed you don't need to know anything about the files themselves as the WebUI hides those details.  If you do NOT have the WebUI those files are in `~/allsky/config` and need to be edited manually.
+If you do not have the WebUI installed you'll need to determine what setting name corresponds to each WebUI setting below, and then manually edit the appropriate settings_*.json file in `~/allsky/config`.  Good luck.  It's much easier to install the WebUI.
 
-The exact list of settings available depends on the camera you are using, but in general, the RPiHQ camera has fewer settings.
-The range of valid values varies by camera model so is not shown below.  For example, the ZWO ASI183's maximum gain is 450 but the ASI178's is 510.  To determine your camera's range, set the `Debug Level` in the WebUI to 4 and then look in `/var/log/allsky.log`.  It will list the minimum, maximum, and default values for all the camera's capabilities.
-
-If you do NOT have the WebUI installed, use "0" for "No" and "1" for "Yes" when manually editing the appropriate `settings_*.json` file.  Also, use "1" for "1x1" binning, "2" for "2x2", etc.
-
-The table below gives the label in the WebUI as well as the variable name in the settings_CAMERA.json file.
+The exact list of settings available depends on the camera you are using; settings specific to a camera type are listed as such.
+The range of valid values varies by camera model so may not be shown below.  For example, the ZWO ASI183's maximum gain is 450 but the ASI178's is 510.  To determine your camera's range, set the `Debug Level` in the WebUI to 4 and then look in `/var/log/allsky.log`.  It will list the minimum, maximum, and default values for all the camera's capabilities.
 
 > A future version of Allsky will display minimum and maximum values where appropriate, and will only display settings that the camera supports, like cooler temperature for cooled cameras.
 
@@ -28,84 +23,87 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 
 | WebUI Setting | Default | Description |
 | ------------- | --------| ------------|
-| **Daytime settings** | | **The following settings impact daytime images.** |
-| Auto-Exposure| Yes | Should auto-exposure be on? Auto-exposure delivers properly exposed images even if the overall brightness of the sky changes (cloud cover, sun, etc.). |
-| Maximum Auto Exposure | 10000 | This is the maximum exposure in milliseconds when using Auto-Exposure.  Ignored if Auto-Exposure is off. |
-| Exposure | 0.5 | Manual exposure time in milliseconds.  If Auto-Exposure is on this value is used as a starting exposure. |
+| `Daytime settings` | `=====` | `The following settings impact daytime images.` |
+| Auto-Exposure| Yes | Turns on/off Auto-Exposure, which delivers properly exposed images even if the overall brightness of the sky changes (cloud cover, sun, etc.). |
+| Max Auto-Exposure | 10000 | The maximum exposure in milliseconds when using Auto-Exposure.  Ignored if Auto-Exposure is off. |
+| Manual Exposure | 0.5 | Manual exposure time in milliseconds.  If Auto-Exposure is on this value is used as a starting exposure. |
 | Mean Target | 0.5 | (RPiHQ only)  The target mean brightness level when Auto-Exposure is on. Ranges from 0.0 (pure black) to 1.0 (pure white). Best used when Auto-Exposure and Auto-Gain are on. |
 | Brightness | **note** | This setting changes the amount of light in images. |
 | Delay | 5000 | Time in milliseconds to wait between 2 frames. |
 | Auto-Gain | No | Should auto-gain be on?  Auto-Gain delivers properly exposed images even if the overall brightness of the sky changes.  With RPiHQ cameras, this should typically be turned on.  With ZWO cameras you'll probably want this off and use the lowest gain possible since daytime images are typically bright and don't need any gain. |
-<!--
 | Maximum Auto-Gain | **note** | Maximum gain when using Auto-Gain.  Ignored if Auto-Gain is off. |
--->
 | Gain | **note** | Gain is similar to ISO on regular cameras. When Auto-Gain is on, this value is used as a starting gain.  When Auto-Gain is off, increasing this produces brighter images, but with more noise. |
 | Binning | 1x1 | Bin 2x2 collects the light from 4 photosites to form 1 pixel on the image. Bin 4x4 uses 16 photosites, etc. Increasing the bin results in smaller, lower-resolution images and reduces the need for long exposure. Look up your camera specifications to know what values are supported.  This variable is usually only changed during the day for testing. |
-| **Nighttime settings** | | **The following settings impact nighttime images.** |
+| `Nighttime settings` | `=====` | `The following settings impact nighttime images.` |
 | Auto-Exposure | Yes | Same as the daytime setting. |
-| Maximum Auto Exposure | 20000 | Same as the daytime setting.   When Auto-Exposure is on, this value value will be used as the delay between frames. |
-| Exposure | 10000 | Same as the daytime setting. |
-| Mean Target | 0.2 | (RPiHQ only)  The target mean brightness when Auto-Exposure is on. |
+| Max Auto-Exposure | 20000 | Same as the daytime setting.   When Auto-Exposure is on, this value value will be used as the delay between frames. |
+| Manual Exposure | 10000 | Same as the daytime setting. |
+| Mean Target | 0.2 | (RPiHQ only)  Same as the daytime setting. |
 | Brightness | **note** | Same as the daytime setting. |
 | Delay | 10 | Same as the daytime setting. |
 | Auto-Gain | No | Same as the daytime setting.  With ZWO cameras **avoid using Auto-Exposure and Auto-Gain together** as it can produce unpredictable results. |
-| Maximum Gain | 200 | Same as the daytime setting. |
-| Gain | **note** | Same as the daytime setting.  |
+| Max Auto-Gain | **note** | Same as the daytime setting. |
+| Gain | **note** | Same as the daytime setting. |
+| Gain Transition Time | 15 | (ZWO only) Number of ***minutes*** over which to increase or decrease the gain when going from day-to-night or night-to-day images.  This helps smooth brightness differences.  Only works if nighttime Auto-Gain is off. 0 disables transitions. |
 | Binning | 1x1 | Same as the daytime setting, but can be used at night to decrease exposure length. |
-| **Both settings** | | **The following settings impact daytime AND nighttime images.** |
-| Saturation | **note** | (RPiHQ only). Sets saturation from black and white to extra saturated. |
-| AWB | No | Sets auto white balance.  When used, "Red balance" and "Blue balance" are used as starting points. |
-| Red balance| **note** | This is the intensity of the red component of the image. |
-| Blue balance | **note** | This is the intensity of the blue component of the image. |
-| Quality | 95 | For JPG images, this specifies the quality - 0 (low quality) to 100 (high quality).  Larger numbers produce higher-quality, but larger, images.  For PNG, this is the amount of compression - 0 for no compression (but quicker to save) to 9 for highest compression (but slowest to save).  If you use very short delays between pictures you may want to play with these numbers to ensure the quickest delay possible. |
+| `Both settings` | `=====` | `The following settings impact daytime AND nighttime images.` |
 | Image Width | 0 | `0` uses the sensor's full width in pixels.  Otherwise, with **ZWO** cameras the `Width` and `Height` variables set a crop area around the center of the sensor, the same as the `CROP` setting in `config/config.sh`.  With **RPiHQ** cameras these variables decreases resolution of the full-sensor image, then increases the resolution, thereby negating the changes.  **There is no reason to set the `Width` and `Weight` with RPiHQ cameras. |
 | Image Height | 0 |  Same as `Width` but for the sensor's height. |
 | Image Type | auto | Image format: **auto**: automatically pick the best type of image based on the camera. If you have a color camera it will use RGB24; mono cameras use RAW16 if the output file is a .png, otherwise RAW8 is used. **RAW8**: 8-bit mono. **RGB24**: color (red, green, blue), 8 bits per channel. **RAW16**: 16-bit mono. bits. |
-| Gain Transition Time | 15 | Number of minutes to transition gain between daytime and nighttime, i.e., ramp up or ramp down gain. |
+| Saturation | **note** | (RPiHQ only). Sets saturation from black and white to extra saturated. |
 | Gamma | **note** | (ZWO only) This setting increases or decreases contrast between dark and bright areas. Gamma is not supported by all cameras. |
-| Auto-USB | Yes | (ZWO only) Automatically determine the USB bandwidth? |
+| Offset | 0 | (ZWO only) Adds about 1/10 the specified value to every pixel, which brightens the whole image. |
+| Auto White Balance | No | Sets auto white balance.  When used, "Red balance" and "Blue balance" are used as starting points. |
+| Red balance | **note** | The intensity of the red component of the image. |
+| Blue balance | **note** | The intensity of the blue component of the image. |
+| Quality | 95 | For JPG images, this specifies the quality - 0 (low quality) to 100 (high quality).  Larger numbers produce higher-quality, but larger, images.  For PNG, this is the amount of compression - 0 for no compression (but quicker to save) to 9 for highest compression (but slowest to save).  If you use very short delays between pictures you may want to play with these numbers to ensure the quickest delay possible. |
+| Auto USB Bandwidth | Yes | (ZWO only) Automatically sets the USB bandwidth. |
 | USB Bandwidth | 80 | (ZWO only) How much of the USB bandwidth to use. |
 | Filename | image.jpg | The name of the image file. Supported extensions are JPG and PNG. |
 | Rotation | None | (RPiHQ only)  How to rotate the image.  On the **Bullseye** operating system images can only be rotated 180 degrees. |
 | Flip | No flip | How to flip the image (No flip, Horizontal, Vertical, or Both). |
-
-
-| **Image overlay settings** | | **The following settings impact image overlays.** |
-| Show Time| Yes | Display the time the picture was taken? |
+| `Image overlay settings` | `=====` | `The following settings impact image overlays.`  See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained) for details on the image overlay. |
+| Show Time| Yes | Display the time the picture was taken in the overlay? |
 | Time Format | %Y%m%d %H:%M:%S | Determines the format of the displayed time.  Run "man 3 strftime" to see the options. |
-| Show Temperature | Yes | (ZWO only) Display the camera sensor temperature? |
-| temptype | C | Determines what unit(s) the temperature will be displayed in: C=Celsius, F=Fahrenheit, B=Both. |
-| Show Exposure | Yes | Display the exposure time in the overlay? If auto-exposure is enabled, "(auto)" will appear after the exposure. |
-| Show Gain | Yes | Display the gain in the overlay? If auto-gain is enabled, "(auto)" will appear after the gain. |
+| Show Temperature | Yes | (ZWO only) Display the camera sensor temperature in the overlay? |
+| Temperature Units | Celsius | Determines what unit(s) the temperature will be displayed in (Celsius, Fahrenheit, or Both). |
+| Show Exposure | Yes | Display the exposure time in the overlay? If Auto-Exposure is enabled, "(auto)" will appear after the exposure. |
+| Show Gain | Yes | Display the gain in the overlay? If Auto-Gain is enabled, "(auto)" will appear after the gain. |
 | Show Brightness | No | Display the brightness level in the overlay? |
+| Show USB | No | (ZWO only) Display the USB Bandwidth in the overlay? This is primarily for debugging. |
 | Show Mean Brightness | No | Display the mean (average) brightness in the overlay?  This value is used to determine the correct auto-exposure and auto-gain levels. 
-
-
-| text |  | Text overlay that appears below the time, in the same font. |
-| extratext | | (ZWO ONLY) The FULL path to a text file which will be displayed under other information. The file can contain multiple lines which will be displayed underneath each other. |
-| extratextage | 600 | (ZWO ONLY) If using the extra text file then it must be updated within this number of seconds, if not it will not be displayed. Set to 0 to ignore this check and always display it. |
-| textlineheight | 60 | (ZWO ONLY) The line height of the text displayed in the image, if you change the font size then adjust this value if required. |
-| textx | 15 | Horizontal text placement from the left. |
-| texty | 30 | Vertical text placement from the top. |
-| fontname | 0 | Font type for the overlay. 0=Simplex, 1=Plain, 2=Duplex, 3=Complex, 4=Triplex, 5=Complex small, 6=Script simplex, 7=Script complex. |
-| fontcolor | 255 255 255 | Font color in Blue, Green, and Red (BGR). NOTE: When using RAW 16 only the first two values are used i.e. 255 128 0. |
-| smallfontcolor | 0 0 255 | Small font color in BGR. NOTE: When using RAW 16 only the first two values are used i.e. 255 128 0. |
-| fontsize | 7 | Font size. |
-| fonttype | 0 | Controls the smoothness of the fonts. 0=Anti-aliased, 1=8 Connected, 2=4 Connected. |
-| fontline | 1 | font line thickness. |
-| outlinefont | No | Should an outline to the text overlay be added to improve contrast? |
-| latitude | 60.7N | Latitude of the camera. N for North and S for South. |
-| longitude | 135.05W | longitude of the camera. E for East and W for West. |
-| angle | -6 | Altitude of the Sun above or below the horizon at which capture should start/stop. Can be negative (Sun below horizon) or positive (Sun above horizon). 0=Sunset, -6=Civil twilight, -12=Nautical twilight, -18=Astronomical twilight.
-| showHistogram | No | Display the histogram mean level in the overlay? |
-| darkframe | No | Set to Yes to enable dark frame capture. In this mode, overlays are hidden. |
-| histogrambox | 500 500 50 50 | X and Y size of histogram box in pixels and the middle point of the box in percent. |
-| showhistogrambox | No | Show the histogram box on the image? |
-| notificationimages | Yes | Set to No to disable notification images, e.g., "Camera off during day" if daytime images are not being taken. |
-| newexposure | Yes | Determines if the new version 0.8 exposure method is used. If you see ASI_ERROR_TIMEOUTs in the log file, try setting this to 0. See [issue 417](https://github.com/thomasjacquin/allsky/issues/417). |
-| debuglevel | 1 | Determines the amount of output in the log file (usually `/var/log/allsky.log` also can be viewed with `journalctl -u allsky`). |
+| Show Focus Metric | No | (RPiHQ only) Display a focus metric in the overlay to help you focus the camera? |
+| Text |  | Text overlay that appears below the time, in the same font. |
+| Extra Text File| | The FULL path to a text file which will be displayed under other information. The file can contain multiple lines which will be displayed underneath each other. |
+| Max Age Of Extra | 600 | If using the extra text file then it must be updated within this number of seconds, if not it will not be displayed. Set to 0 to ignore this check and always display it. |
+| Line Height | 60 | The line height of the text displayed in the image, if you change the font size then adjust this value if required. |
+| Text X | 15 | Horizontal text placement from the left, in pixels. |
+| Text Y | 30 | Vertical text placement from the top, in pixels. |
+| Font Name | Simplex | Font type for the overlay. |
+| Font Color | 255 255 255 | Font color in Blue, Green, and Red (BGR). NOTE: When using RAW 16 only the first two values are used i.e. 255 128 0. |
+| Small Font Color | 0 0 255 | Small font color in BGR. NOTE: When using RAW 16 only the first two values are used i.e. 255 128 0. |
+| Font Smoothness | Antialiased | Controls the smoothness of the fonts. |
+| Font Size | 7 | Font size.  This is impacted by the sensor size so you'll need to experiment with this. |
+| Font Weight | 1 | Font line thickness. |
+| Use Outline Font | No | Should an outline to the text overlay be added to improve contrast? |
+| `Other settings` | `=====` |  |
+| Notification Images | Yes | Displays notification images, e.g., "Camera off during day" if daytime images are not being taken. |
+| Cooling | No | (ZWO only) Turn on camera cooling for cameras that support it? |
+| Target Temp. | 0 | (ZWO only) Sensor's target temperature _when cooler is enabled_. In degrees Celsius. |
+| Latitude |  | Latitude of the camera. N for North and S for South. |
+| Longitude |  | longitude of the camera. E for East and W for West. |
+| Angle | -6 | Altitude of the Sun above or below the horizon at which capture should start/stop. Can be negative (Sun below horizon) or positive (Sun above horizon). 0=Sunset, -6=Civil twilight, -12=Nautical twilight, -18=Astronomical twilight.  See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/Angle-and-sunrise---sunset) for a description of Angle.
+| Histogram Box | 500 500 50 50 | (ZWO only) X and Y size of histogram box in pixels and the middle point of the box in percent. |
+| Show Histogram Box | No | (ZWO only) Show the histogram box on the image? |
+| Capture Dark Frames | No | Set to Yes to enable dark frame capture. In this mode, overlays are hidden. Don't forget to cover the lens first! |
+| Locale | en_US.UTF-8 | Your locale, used to determine what the thousands and decimal separators are.   Type `locale` at a command prompt to see your choices (use the LC_NUMERIC entry). |
+| Debug Level | 0 | Determines the amount of output in the log file (usually `/var/log/allsky.log` also can be viewed with `journalctl -u allsky`). |
+| Version 0.8 Exposure | Yes | (ZWO only) Determines if the new version 0.8 exposure method is used (video capture stops between images). This decreases the sensor temperature between 5 - 15 degrees Celsius.  If you see ASI_ERROR_TIMEOUTs in the log file, try turning this off. See [issue 417](https://github.com/thomasjacquin/allsky/issues/417). |
+| Always Show Advanced | No | Activate to always show the advanced options, which are typically not used very often, so are hidden. |
 
 **note**: default is camera-dependent
+
+**Allsky Map Settings** are described in the next section.
 
 ***
 </details>
