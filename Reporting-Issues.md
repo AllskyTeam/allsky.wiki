@@ -9,7 +9,7 @@ sudo systemctl stop allsky     # Stop the allsky service
 sudo truncate -s 0 /var/log/allsky.log   # clears out log file
 # Do NOT restart the service yet
 ~~~
-Change `Debug Level` to 4 in the WebUI.  It is an "advanced" option so go to the bottom of the "Camera settings" page and click on "Show advanced options...".  `Debug Level` is near the bottom.  After changing it, click on the "Save changes" button.  This will restart the service.
+Change `Debug Level` to 4 in the WebUI then click on the "Save changes" button.  This will restart the service.
 
 Wait until the problem occurs, then run `sudo systemctl stop allsky` to stop Allsky so the log file doesn't keep growing, making hard to read.
 Then attach `/var/log/allsky.log` (**do _not_ copy/paste it**) to your Issue in GitHub.  If the problem may be related to your configuration, also attach `~/allsky/config/config.sh`.
