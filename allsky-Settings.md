@@ -33,7 +33,7 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | Auto-Gain | No | Should auto-gain be on?  Auto-Gain delivers properly exposed images even if the overall brightness of the sky changes.  With RPiHQ cameras, this should typically be turned on.  With ZWO cameras you'll probably want this off and use the lowest gain possible since daytime images are typically bright and don't need any gain. |
 | Maximum Auto-Gain | **note** | Maximum gain when using Auto-Gain.  Ignored if Auto-Gain is off. |
 | Gain | **note** | Gain is similar to ISO on regular cameras. When Auto-Gain is on, this value is used as a starting gain.  When Auto-Gain is off, increasing this produces brighter images, but with more noise. |
-| Binning | 1x1 | Bin 2x2 collects the light from 4 photosites to form 1 pixel on the image. Bin 4x4 uses 16 photosites, etc. Increasing the bin results in smaller, lower-resolution images and reduces the need for long exposure. Look up your camera specifications to know what values are supported.  This variable is usually only changed during the day for testing. |
+| Binning | 1x1 | Bin 2x2 collects the light from 4 pixels to form one larger pixel on the image. Bin 3x3 uses 9 pixels, etc. Increasing the bin results in smaller, lower-resolution images and reduces the need for long exposure. Look up your camera specifications to know what values are supported.  This variable is usually only changed during the day for testing. |
 | `Nighttime settings` | `=====` | `The following settings impact nighttime images.` |
 | Auto-Exposure | Yes | Same as the daytime setting. |
 | Max Auto-Exposure | 20000 | Same as the daytime setting.   When Auto-Exposure is on, this value value will be used as the delay between frames. |
@@ -76,9 +76,9 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | Text |  | Text overlay that appears below the time, in the same font. |
 | Extra Text File| | The FULL path to a text file which will be displayed under other information. The file can contain multiple lines which will be displayed underneath each other. |
 | Max Age Of Extra | 600 | If using the extra text file then it must be updated within this number of seconds, if not it will not be displayed. Set to 0 to ignore this check and always display it. |
-| Line Height | 60 | The line height of the text displayed in the image, if you change the font size then adjust this value if required. |
-| Text X | 15 | Horizontal text placement from the left, in pixels. |
-| Text Y | 30 | Vertical text placement from the top, in pixels. |
+| Line Height | 60 | The line height of the text displayed in the image.  If you change the font size then adjust this value if required. |
+| Text X | 15 | Start of text from the left side, in pixels. |
+| Text Y | 30 | tart of text from the top, in pixels. |
 | Font Name | Simplex | Font type for the overlay. |
 | Font Color | 255 255 255 | Font color in Blue, Green, and Red (BGR). NOTE: When using RAW 16 only the first two values are used i.e. 255 128 0. |
 | Small Font Color | 0 0 255 | Small font color in BGR. NOTE: When using RAW 16 only the first two values are used i.e. 255 128 0. |
@@ -90,8 +90,8 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | Notification Images | Yes | Displays notification images, e.g., "Camera off during day" if daytime images are not being taken. |
 | Cooling | No | (ZWO only) Turn on camera cooling for cameras that support it? |
 | Target Temp. | 0 | (ZWO only) Sensor's target temperature _when cooler is enabled_. In degrees Celsius. |
-| Latitude |  | Latitude of the camera. N for North and S for South. |
-| Longitude |  | longitude of the camera. E for East and W for West. |
+| Latitude |  | Latitude of the camera. Must include **N** for North or **S ** for South. |
+| Longitude |  | longitude of the camera. **E** for East or **W** for West. |
 | Angle | -6 | Altitude of the Sun above or below the horizon at which capture should start/stop. Can be negative (Sun below horizon) or positive (Sun above horizon). 0=Sunset, -6=Civil twilight, -12=Nautical twilight, -18=Astronomical twilight.  See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/Angle-and-sunrise---sunset) for a description of Angle.
 | Histogram Box | 500 500 50 50 | (ZWO only) X and Y size of histogram box in pixels and the middle point of the box in percent. |
 | Show Histogram Box | No | (ZWO only) Show the histogram box on the image? |
@@ -114,22 +114,9 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 <details><summary>Click here</summary>
 &nbsp;
 
-If you want your allsky camera to display on the Allsky map, the information in the table below will be sent to the map server, as well as:
-* Latitude & longitude - needed to place the pin on the map in the correct location.  These are required.  Although they are not displayed on the map, users can zoom in to see exactly where the camera is.  If that bothers you, change their values slightly, but beware that the latitude and longitude are also used to determine when your daytime and nighttime are so changing their values too much can impact your daytime/nighttime settings.
-* Machine ID - a unique ID that identifies your Pi.  This is set automatically and is required but not displayed on the map.
+If you want your allsky camera's location to display on the global allsky map, the information in the table below will be sent to the map server. This data is sent every other morning to ensure it's fresh.  The server automatically removes old data. Note that only a limited number of updates per day are allowed to catch bogus updates.
 
-Your map data is sent to the map server every other morning to ensure it's fresh.  The server automatically removes old data. Note that only a limited number of updates per day are allowed to catch bogus updates.
-
-> A future version of Allsky will send updates immediately rather than waiting for the next automatic update.  In the meantime, if you change any data you can manually force an update by executing:
-~~~shell
-cd ~/allsky/scripts
-./postToMap.sh --force
-~~~
-
-Depending on your **Debug Level**, when map data is uploaded it will add a line to `/var/log/allsky.log` that contains `postToMap.sh`.
-
-
-| WebUI Setting | Default | Additional Info |
+| WebUI Setting | Default | Description |
 | ------------- | --------| ----------------|
 |Show on Map | No | Activate to have your camera appear on the <a href='https://www.thomasjacquin.com/allsky-map'>Allsky map</a>. If off, the following settings are ignored. |
 | Location | | The location of your camera. |
@@ -139,6 +126,9 @@ Depending on your **Debug Level**, when map data is uploaded it will add a line 
 | Camera | | The model of your camera, for example: ASI 224MC or RPiHQ. This field is required. |
 | Lens | | The lens you're using on your camera, for example: Arecont 1.55. |
 | Computer | | The computer inside your allsky enclosure, for example: Raspberry Pi 3.  This field is required. |
+| Latitude & longitude | | These are described in the previous section.  In order for your camera to appear on the global allsky map, these values are required.  Their actual values are not displayed on the map, but users can zoom in to see exactly where the camera is.  If that bothers you, change their values slightly, but beware that the latitude and longitude are also used to determine when your daytime and nighttime are so changing their values too much can impact your daytime/nighttime settings. |
+| Machine ID | | This is a unique ID that identifies your Pi and is sent to the server but is not on the WebUI since it is automatically set. |
+
 ***
 </details>
 
