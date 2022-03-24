@@ -36,7 +36,7 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | Binning | 1x1 | Bin 2x2 collects the light from 4 pixels to form one larger pixel on the image. Bin 3x3 uses 9 pixels, etc. Increasing the bin results in smaller, lower-resolution images and reduces the need for long exposure. Look up your camera specifications to know what values are supported.  This variable is usually only changed during the day for testing. |
 | `Nighttime settings` | `=====` | `The following settings impact nighttime images.` |
 | Auto-Exposure | Yes | Same as the daytime setting. |
-| Max Auto-Exposure | 20000 | Same as the daytime setting.   When Auto-Exposure is on, this value value will be used as the delay between frames. |
+| Max Auto-Exposure | 20000 | Same as the daytime setting.   When Auto-Exposure is on, this value will be used as the delay between frames. |
 | Manual Exposure | 10000 | Same as the daytime setting. |
 | Mean Target | 0.2 | (RPiHQ only)  Same as the daytime setting. |
 | Brightness | **note** | Same as the daytime setting. |
@@ -54,12 +54,12 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | Gamma | **note** | (ZWO only) This setting increases or decreases contrast between dark and bright areas. Gamma is not supported by all cameras. |
 | Offset | 0 | (ZWO only) Adds about 1/10 the specified value to every pixel, which brightens the whole image. |
 | Auto White Balance | No | Sets auto white balance.  When used, "Red balance" and "Blue balance" are used as starting points. |
-| Red balance | **note** | The intensity of the red component of the image. |
-| Blue balance | **note** | The intensity of the blue component of the image. |
+| Red Balance | **note** | The intensity of the red component of the image. |
+| Blue Balance | **note** | The intensity of the blue component of the image. |
 | Quality | 95 | For JPG images, this specifies the quality - 0 (low quality) to 100 (high quality).  Larger numbers produce higher-quality, but larger, images.  For PNG, this is the amount of compression - 0 for no compression (but quicker to save) to 9 for highest compression (but slowest to save).  If you use very short delays between pictures you may want to play with these numbers to ensure the quickest delay possible. |
 | Auto USB Bandwidth | Yes | (ZWO only) Automatically sets the USB bandwidth. |
 | USB Bandwidth | 80 | (ZWO only) How much of the USB bandwidth to use. |
-| Filename | image.jpg | The name of the image file. Supported extensions are JPG and PNG. |
+| Filename | image.jpg | The name of the image file. Supported extensions are JPG and PNG. If you have the Allsky Website installed, changing this value will also update the website's configuration file. |
 | Rotation | None | (RPiHQ only)  How to rotate the image.  On the **Bullseye** operating system images can only be rotated 180 degrees. |
 | Flip | No flip | How to flip the image (No flip, Horizontal, Vertical, or Both). |
 | `Image overlay settings` | `=====` | `The following settings impact image overlays.`  See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained) for details on the image overlay. |
@@ -90,9 +90,9 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | Notification Images | Yes | Displays notification images, e.g., "Camera off during day" if daytime images are not being taken. |
 | Cooling | No | (ZWO only) Turn on camera cooling for cameras that support it? |
 | Target Temp. | 0 | (ZWO only) Sensor's target temperature _when cooler is enabled_. In degrees Celsius. |
-| Latitude |  | Latitude of the camera. Must include **N** for North or **S ** for South. |
-| Longitude |  | longitude of the camera. **E** for East or **W** for West. |
-| Angle | -6 | Altitude of the Sun above or below the horizon at which capture should start/stop. Can be negative (Sun below horizon) or positive (Sun above horizon). 0=Sunset, -6=Civil twilight, -12=Nautical twilight, -18=Astronomical twilight.  See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/Angle-and-sunrise---sunset) for a description of Angle.
+| Latitude |  | Latitude of the camera. Must include **N** for North or **S ** for South. If you have the Allsky Website installed, changing this value will also update the website's configuration file. |
+| Longitude |  | longitude of the camera. **E** for East or **W** for West. If you have the Allsky Website installed, changing this value will also update the website's configuration file. |
+| Angle | -6 | Altitude of the Sun above or below the horizon at which capture should start/stop. Can be negative (Sun below horizon) or positive (Sun above horizon). 0=Sunset, -6=Civil twilight, -12=Nautical twilight, -18=Astronomical twilight.  See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/Angle-and-sunrise---sunset) for a description of Angle.   If you have the Allsky Website installed, changing this value will also update the website's configuration file.
 | Histogram Box | 500 500 50 50 | (ZWO only) X and Y size of histogram box in pixels and the middle point of the box in percent. |
 | Show Histogram Box | No | (ZWO only) Show the histogram box on the image? |
 | Capture Dark Frames | No | Set to Yes to enable dark frame capture. In this mode, overlays are hidden. Don't forget to cover the lens first! |
@@ -119,15 +119,18 @@ If you want your allsky camera's location to display on the global allsky map, t
 | WebUI Setting | Default | Description |
 | ------------- | --------| ----------------|
 |Show on Map | No | Activate to have your camera appear on the <a href='https://www.thomasjacquin.com/allsky-map'>Allsky map</a>. If off, the following settings are ignored. |
-| Location | | The location of your camera. |
-| Owner | | The owner of the camera. It can be your name or an association or observatory, etc. |
-| Website URL | | The URL of your website, for example: https://www.thomasjacquin.com/allsky. If your camera is not accessible on the Internet or you do not want the map page to link to your website, leave this field blank. |
-| Image URL | | The URL of the image on your website, for example: https://wwww.thomasjacquin.com/allsky/image.jpg.  Right-click on the image and select _Copy Image Address_.  If your camera is not accessible on the Internet or you do not want the image to appear on the map page, leave this field empty. One of the main purposes of the map is to show pictures from cameras around the world, so adding your URL is **strongly** encouraged. |
+| Location | | The location of your camera.  You can put any level of detail you want, but there's no need to enter the country since it will be obvious by looking at the map. |
+| Owner | | The owner of the camera - your name, an association name, an observatory, etc. |
+| Website URL | | Your website's URL, for example: https://www.thomasjacquin.com/allsky. If your camera is not accessible on the Internet or you do not want the map page to link to your website, leave this field blank. |
+| Image URL | | The URL to your allsky image, for example: https://wwww.thomasjacquin.com/allsky/image.jpg.  Right-click on the image and select _Copy Image Address_.  If you have the Allsky Website installed **on your Pi** and are using its image, you may need to set this field to "&lt;Pi name>/current/tmp/image.jgp" or whatever's in the `imageName` field of your website's `config.js` file. Be careful of using "http" versus "https", and after enabling **Show On Map**, look at the map to ensure you can see your image.  If your camera is not accessible on the Internet or you do not want the image to appear on the map page, leave this field empty. However, one of the main purposes of the map is to show pictures from cameras around the world, so adding your URL is **strongly** encouraged. |
 | Camera | | The model of your camera, for example: ASI 224MC or RPiHQ. This field is required. |
 | Lens | | The lens you're using on your camera, for example: Arecont 1.55. |
 | Computer | | The computer inside your allsky enclosure, for example: Raspberry Pi 3.  This field is required. |
-| Latitude & longitude | | These are described in the previous section.  In order for your camera to appear on the global allsky map, these values are required.  Their actual values are not displayed on the map, but users can zoom in to see exactly where the camera is.  If that bothers you, change their values slightly, but beware that the latitude and longitude are also used to determine when your daytime and nighttime are so changing their values too much can impact your daytime/nighttime settings. |
+| Latitude & longitude | | These are described in the previous section and are required for your camera to appear on the global allsky map.  Their actual values are not displayed on the map, but users can zoom in to see exactly where the camera is.  If that bothers you, change their values slightly, but beware that the latitude and longitude are also used to determine when your daytime and nighttime are so changing their values too much can impact your daytime/nighttime settings. |
 | Machine ID | | This is a unique ID that identifies your Pi and is sent to the server but is not on the WebUI since it is automatically set. |
+
+&nbsp;
+> **Note**: If you have the Allsky Website installed on your Pi, changing the **Location**, **Owner**, **Camera**, **Lens**, **Computer**, **Latitude**, **Longitude**, or **Angle** fields will also up update the website's configuration file.
 
 ***
 </details>
