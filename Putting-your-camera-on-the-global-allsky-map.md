@@ -1,7 +1,7 @@
 ### Overview
 Starting with version 0.8.3.3 of Allsky, you can automatically have your allsky camera(s) added to the [global allsky camera map](https://www.thomasjacquin.com/allsky-map/).  This map shows the location of all known allsky cameras as well as basic information about them, and looks similar to this:
 
-![](http://www.thomasjacquin.com/allsky-map/screenshots/allsky-map-with-pins.jpg)
+![allsky map](http://www.thomasjacquin.com/allsky-map/screenshots/allsky-map-with-pins.jpg)
 
 To have your camera added, enable the **Show On Map** setting in the **Allsky Map Settings** section of the WebUI.  If you don't see that section your version of the WebUI (and probably Allsky itself) is too old and needs to be updated.  If your camera is already on the map you can remove it by turning the setting off.  You can also update your information by changing any of the map-related fields.
 
