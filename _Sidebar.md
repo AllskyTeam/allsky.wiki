@@ -14,7 +14,7 @@
    1. [Startrails](https://github.com/thomasjacquin/allsky/wiki/Startrails-Explained)
    1. [Angle & sunrise/sunset](https://github.com/thomasjacquin/allsky/wiki/Angle-and-sunrise---sunset)
    1. [Exposure, Gain, Brightness, Saturation](https://github.com/thomasjacquin/allsky/wiki/Exposure,-Gain,-Brightness,-Saturation-Explained)
-1. [Cleaning up a web site](https://github.com/thomasjacquin/allsky/wiki/Cleaning-up-a-web-site)
+1. [Remove old files from a website](https://github.com/thomasjacquin/allsky/wiki/Cleaning-up-a-web-site)
 1. [How to update the software](https://github.com/thomasjacquin/allsky/wiki/How-to-update-the-software)
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
 1. [Putting your camera on allsky map](https://github.com/thomasjacquin/allsky/wiki/Putting-your-camera-on-the-global-allsky-map)
