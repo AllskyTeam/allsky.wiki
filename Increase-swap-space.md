@@ -1,6 +1,6 @@
 If you see a **Killed** or a **RETCODE=137** message in `/var/log/allsky.log`, there's a good chance you need to increase the amount of swap you Pi has.
 
-The swap file cannot be in use when increasing it, so make sure you don't try to increase it when a timelapse or other memory-intensive command is being run.
+The swap file cannot be in use when increasing it, so make sure you don't try to increase it when a timelapse or another memory-intensive command is being run.
 
 ~~~
 sudo dphys-swapfile swapoff    # Stops the swap file
