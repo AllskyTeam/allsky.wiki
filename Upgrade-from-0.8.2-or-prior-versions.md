@@ -10,7 +10,7 @@ It also deleted a couple files so it's HIGHLY recommended that you do a complete
 sudo systemctl stop allsky     # Stop the Allsky service
 sudo truncate -s 0 /var/log/allsky.log   # clean out the old log file
 cd
-mv allsky allsky.OLD   # Save the current software
+mv allsky allsky-OLD   # Save the current software
 git clone --recursive https://github.com/thomasjacquin/allsky.git  # puts the new software in "allsky"
 cd allsky
 ./install.sh
