@@ -48,7 +48,7 @@ website/install.sh
 ~~~
 
 Regardless of whether or not you updated the website, you'll need to update `/var/www/html/allsky/config.js` by changing the "imageName" variable to `/current/tmp/image.jpg`.
-If the image doesn't appear on the website, press F12 and on the right side of the browser window, click on "Network", then check the "Disable cache" box and refresh your browser.  This will force it to re-read the config.js file you just updated.  In order to see the "Network" link you may first need to click on ">>".
+If the image doesn't appear on the website, press shift-F5 to force the browser to re-read all files.
 
 
 ### === Re-install the "allsky-portal" package (WebUI), if already installed:
