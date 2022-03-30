@@ -97,7 +97,7 @@ Getting the overlay to be placed over sky image in the correct size and orientat
 
 ### Tips:
 * Increase the opacity of the overlay.  In `allsky.css`, search for **opacity** and increase it up to 1.0 (pure white).  It makes it easier to see the overlay.
-* Optionally set **showOverlayAtStartup: ** in `config.js`.  It will eliminate the need to manually display the overlay every time you refresh the screen.
+* Optionally set **showOverlayAtStartup** in `config.js` to true.  It will eliminate the need to manually display the overlay every time you refresh the screen.
 * Set **constellationlabels**, **showgalaxy**, and **gridlines_eq** to **false** in `virtualsky.json` so it's easier to compare the overlay with the actual sky.  Keeping **constellations** on can help identify stars, though.
 * Setting **mouse** in `virtualsky.json` can be useful to allow you to rotate the sky overlay with the mouse.  This will give an indication if the overlay size and position are correct.
 * In your browser, press F12 and click the checkbox to disable the cache.  The two files you'll be editing often aren't re-read when you refresh your browser; checking this box will force a re-read.
