@@ -56,7 +56,7 @@ When you are **taking** dark frames, the software will turn off auto-exposure an
 
 **NOTE:** If you later change the Max Auto-Exposure, Gain, or Binning you should discard the old darks and take new ones.  If you think you'll go back to the original settings, save the old darks instead of discarding them.
 
-When a dark image is taken a file called `dark.jpg` (or `dark.png`) is saved and the sensor temperature is save to a file called `temperature.txt`.  The dark subtract software then moves the dark image to the `darks` directory with a name like "XX.jpg", where "XX" is the temperature.  It will continue to do this until you restart the software with `Dark Frame` set to No.  New files are created for every 1 degree C change in temperature.
+When a dark image is taken a file called `dark.jpg` (or `dark.png`) is saved.  The dark subtract software then moves the dark image to the `darks` directory with a name like "XX.jpg", where "XX" is the temperature.  It will continue to do this until you restart the software with `Dark Frame` set to No.  New files are created for every 1 degree C change in temperature.
 
 Some people put their camera in the freezer before taking darks, then take darks until the camera is fully warmed.  If that's not possible, take darks a few times a year when the temperature changes.  The goal is to have a range of temperatures, but it's not critical to have EVERY possible temperature.  A 2 or 3 degree spread is usually fine, e.g., 21.jpg, 24.jgp, 26.jpg.
 
