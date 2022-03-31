@@ -1,9 +1,5 @@
 # Steps to UPDATE the `allsky` and `allsky-portal` packages
 
-## Note:
-* Changes to `allsky` often impact `allsky-portal`.
-* If you have the `allsky-portal` (WebUI) package installed, you should re-install it after updating `allsky` to keep the packages in sync.
-
 ## Preparation tasks:
 * The following commands stop the AllSky service and empty the logs:
    ```
@@ -14,29 +10,29 @@
 
 ## Backup current files and settings:
 * Backup the current `allsky` folder:
-   ```
+   ```shell
    cd
-   if [ -e allsky.bak ] ; then echo "please remove old backup directory"; else mv allsky allsky.bak; fi
+   mv allsky allsky.bak
    ```
 *  If you have the WebUI installed:
-   ```
+   ```shell
    sudo cp -r /etc/raspap /etc/raspap.bak
    ```
 
 ## Re-install the "allsky" package:
 * Go through the normal allsky installation:
-   ```
+   ```shell
    cd
    git clone --recursive https://github.com/thomasjacquin/allsky.git
    cd allsky
    ./install.sh
    ```
-* Select a camera when prompted.  Note that `auto` is no longer allowed.
+* Select a camera when prompted.
 * At the prompt to reboot, type `no`. 
 
 ## Re-install the "allsky-portal" package, if already installed:
 * Perform the normal allsky-portal install steps:
-   ```
+   ```shell
    cd ~/allsky
    sudo gui/install.sh
    ```
@@ -44,29 +40,28 @@
 * Select `yes` to reboot the Pi
 
 ## Configure the system:  
-* **After rebooting**, go to `http://new_host_name` where "new_host_name" is what was used in the step above.  This will open the WebUI.  
-* Enter the default user name ("admin") and password ("secret").
+* **After rebooting**, go to the WebUI.
 * Click on the `Camera Settings` link.  
-* Enter your prior settings.  _We will automate this step in the future._
-* Enter information into any **new** fields.  _We will indicate new fields in the future._
+* Enter your prior settings.
+* Enter information into any **new** fields.
 * Advanced users can click on the `Show advanced settings` button at the bottom of the page.  Advanced options are highlighted.
 * When done, click on the `Save changes` button.
 * Click on the `Editor` link.
-* Select `config.sh` in the drop-down and update those options based on your prior settings.  _We will automate this step in the future._
-* Enter information into any **new **fields.  _We will indicate new fields in the future._
+* Select `config.sh` in the drop-down and update those options based on your prior settings.
+* Enter information into any **new **fields.
 * Do the same for the `ftp-settings.sh` file.
 * Advanced users can enter code into the `endOfNight_additionalSteps.sh` drop-down entry that will be executed at the end of every night.
 
 
 ## Restore data:  
 * Restore your darks from backup, if you have them:  
-   ```
+   ```shell
    cd
    mv allsky.bak/darks allsky/
    ```
 
 * Optionally restore your images:  
-   ```
+   ```shell
    cd
    mv allsky.bak/images allsky/
    ```
@@ -74,7 +69,7 @@
 
 ## Finishing up:
 * Restart the service:
-   ```
+   ```shell
    sudo systemctl restart allsky
    ```
 * Check the log to ensure there are no issues
@@ -84,11 +79,11 @@
 
 ## Delete the backups after a day or two when you know things are going well.
 * Remove the `allsky.bak` directory:
-   ```
+   ```shell
    cd
    rm -fr allsky.bak
    ```
-* Remove the backup WebUI `allsky-portal` folder:
-   ```
+* Remove the backup WebUI folder:
+   ```shell
    sudo rm -fr /var/www/html.bak
    ```
