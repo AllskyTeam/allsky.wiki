@@ -15,6 +15,8 @@ You can take dark frames anytime - the software will use your night settings whe
 **NOTE** The lens caps that come with many camera let a small amount of light in, so don't depend on them to block all the light.  Use the lens cap to keep the lens clean, but put a dark towel or something else over the lens.
 
 You'll probably want to take dark frames before you install your allsky camera, especially if the camera will be difficult to access, for example, on the top of a tall pole.  The noise produced by a camera changes over time so you'll want to take new darks every so often.  Once a year is a good starting point, but if you notice your darks aren't working as well as they used to, take new ones.
+
+Some people put their camera in the freezer before taking darks, then take darks until the camera is fully warmed.  If that's not possible, take darks a few times a year when the temperature changes.  The goal is to have a range of temperatures, but it's not critical to have EVERY possible temperature.  A 2 or 3 degree spread is usually fine, e.g., 21.jpg, 24.jgp, 26.jpg.
 ***
 </details>
 
@@ -57,8 +59,6 @@ When you are **taking** dark frames, the software will turn off auto-exposure an
 **NOTE:** If you later change the Max Auto-Exposure, Gain, or Binning you should discard the old darks and take new ones.  If you think you'll go back to the original settings, save the old darks instead of discarding them.
 
 When a dark image is taken a file called `dark.jpg` (or `dark.png`) is saved.  The dark subtract software then moves the dark image to the `darks` directory with a name like "XX.jpg", where "XX" is the temperature.  It will continue to do this until you restart the software with `Dark Frame` set to No.  New files are created for every 1 degree C change in temperature.
-
-Some people put their camera in the freezer before taking darks, then take darks until the camera is fully warmed.  If that's not possible, take darks a few times a year when the temperature changes.  The goal is to have a range of temperatures, but it's not critical to have EVERY possible temperature.  A 2 or 3 degree spread is usually fine, e.g., 21.jpg, 24.jgp, 26.jpg.
 
 When darks are being **subtracted**, the software looks in the `darks` directory for the dark frame that is closest to the current temperature.
 For example, if the current temperature is 21 and you have 3 darks, 17.jpg, 20.jpg, and 23.jpg, the software will pick 20.jpg because it's only 1 degree off from the current temperature.
