@@ -19,9 +19,9 @@ The most common causes of FTP/SFTP failures are:
 **Still having problems uploading?**  
 Try this from the command line and see what messages it produces (replace `IMAGE_DIR` with what's in your `ftp-settings.sh` file):  
    * `echo hi > /tmp/test.txt`  
-   * `scripts/upload.sh /tmp/test.txt IMAGE_DIR test.txt`    
+   * `scripts/upload.sh --debug /tmp/test.txt IMAGE_DIR test.txt`    
 This should upload the `/tmp/test.txt` file to the same directory where your images go.
-Running it will create the `lftp_cmds.txt` file that contains the commands used during `lftp`.
+Running it will create the `allsky/tmp/lftp_cmds.txt` file that contains the commands used during `lftp`.
 Look in that file to make sure the username, password, and other information are correct.  If not, fix them in `ftp-settings.sh`.
 
-To see lftp messages line-by-line, enter `lftp `followed by `enter`, then copy each line from the `lftp_cmds.txt` and paste into the terminal window.
+To see lftp messages line-by-line, enter `lftp` followed by `enter`, then copy each line from the `lftp_cmds.txt` file and paste into the terminal window.
