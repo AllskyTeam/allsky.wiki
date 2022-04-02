@@ -45,7 +45,7 @@ If startrails previously worked, did you recently update the `BRIGHTNESS_THRESHO
 
 The key to getting startrails to work is making sure `BRIGHTNESS_THRESHOLD` is correct for your skies.  To do this you need to know typical **nighttime** sky brightness values. Do the following (replace `DATE` with the date of a non-working startrails):
 
-* `mkdir ~/allsky/images/test` # create a temporary directory to hold nighttime images
+* Create a temporary directory to hold nighttime images: `mkdir ~/allsky/images/test`.
 * Open a "File Manager" window and go into `allsky/images/DATE`.
 * Using the time of each image, move the **nighttime** files to `allsky/images/test` (select with mouse, then drag to the "test" directory).
 * **nighttime** includes any file you want in the startrails image.
