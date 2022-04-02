@@ -54,7 +54,7 @@ There are two steps:
 ### How does the software handle darks?
 <details><summary>Click here</summary>
 
-When you are **taking** dark frames, the software will turn off auto-exposure and any overlay settings (e.g., time) and use your nighttime settings for Max Auto-Exposure, Gain, Binning, and Delay.
+When you are **taking** dark frames, the software will turn off auto-exposure, auto-gain, and any overlay settings (e.g., time) and use your nighttime settings for Max Auto-Exposure, Gain, Binning, and Delay.
 
 **NOTE:** If you later change the Max Auto-Exposure, Gain, or Binning you should discard the old darks and take new ones.  If you think you'll go back to the original settings, save the old darks instead of discarding them.
 
