@@ -20,7 +20,7 @@ Any option whose default is **XX_need_to_update_XX** needs to be updated prior t
 | * longitude      | **[Note]**           | Longitude of the camera, negative is west of the prime meridian. |
 | az             | 0                    | Azimuth at the bottom of the image (0 is north, 90 is east, 180 is south, 270 is west). |
 | * camera         | XX_need_to_update_XX | Your camera model. |
-| * lens           |                      | Your camera's lens, for example, brand, mm, etc. |
+| * lens           | XX_need_to_update_XX               | Your camera's lens, for example, brand, mm, etc. |
 | * computer       | **[Note]**           | Your Raspberry Pi model. |
 | * owner          | XX_need_to_update_XX | The camera owner |
 | overlaySize	 | 875                  | Size of the overlay, used for width and height. |
