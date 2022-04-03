@@ -18,6 +18,7 @@
 1. [How to update the software](https://github.com/thomasjacquin/allsky/wiki/How-to-update-the-software)
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
 1. [Putting your camera on allsky map](https://github.com/thomasjacquin/allsky/wiki/Putting-your-camera-on-the-global-allsky-map)
+1. [Allsky FAQ](https://github.com/thomasjacquin/allsky/wiki/Allsky-FAQ)
 1. Troubleshooting
    1. [<b>Reporting Issues</b>](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues)
    1. [ASI_ERROR_TIMEOUTs](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot:-ASI_ERROR_TIMEOUTs)
