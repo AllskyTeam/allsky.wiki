@@ -235,8 +235,12 @@ In order to upload files to your website, you'll need to edit connection details
 <details><summary>Click here</summary>
 &nbsp;
 
-These color balances work for some people:
+These color balances work for some people on Buster (raspistill):
 * RPiHQ Red: 3.24,  Blue: 1.47
-* RPiHQ AWB: Disabled, Red: 2.8, Blue: 2.2, Gamma: 40
+* RPiHQ no AWB, Red: 2.8, Blue: 2.2, Saturation: 40
+
+Luc Bodson uses these with RPiHQ and libcamera:
+* IR filter in place: Saturation: 1.4, AWB, Red: 3.47, Blue: 1.6
+* IR filter removed: Saturation: 0.5, no AWB, Red: 1.0, Blue 1.6
 
 </details>
