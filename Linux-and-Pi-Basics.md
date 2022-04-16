@@ -1,4 +1,4 @@
-This page is for people will little or no Linux and Pi experience.  While it won't make you a guru, it should give you enough information to be able to use install and use the Allsky software.
+This page is for people will little or no Linux and Pi experience.  While it won't make you a guru, it should give you enough information to install and use the Allsky software.
 
 To keep the other Wiki pages a manageable length, they assume you have basic Linux and Pi knowledge. For example, you know how to log into the Pi, move around to various directories, view and edit files, and execute commands.
 
