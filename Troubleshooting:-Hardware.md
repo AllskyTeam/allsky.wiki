@@ -9,9 +9,9 @@ If you have a large SD card like 64 GB but the WebUI shows significantly less, y
 
 To fix this, resize your filesystem:
 
-`resize2fs /dev/sda2`
+`sudo resize2fs /dev/sda2`
 
-It may ask you to run an `fsck` command then run the resize again. If so, follow its instructions. After the resize, you should have all your space reporting correctly.
+It may ask you to run an `fsck` command then run the resize again. If so, follow its instructions - you'll need to use `sudo`. After the resize, you should have all your space reporting correctly.
 ***
 </details>
 
