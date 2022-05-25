@@ -184,8 +184,9 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | UPLOAD_STARTRAILS | false | Upload the startrails image to your server? |
 | THUMBNAIL_SIZE_X | 100 | Sets the width of thumbnails. |
 | THUMBNAIL_SIZE_Y | 75 | Sets the height of thumbnails. |
-| AUTO_DELETE | true | Enables automatic deletion of old images and videos |
-| NIGHTS_TO_KEEP | 14 | Number of nights to keep before starting deleting. Needs AUTO_DELETE=true to work. |
+| AUTO_DELETE | true | Enables automatic deletion of old images and videos. |
+| DAYS_TO_KEEP | 14 | Number of days' data to keep before starting deleting.  If blank (""), then all days' data is kept. |
+| WEB_DAYS_TO_KEEP | 28 | Number of days' of web data to keep before starting deleting.  If blank (""), then all days' web data is kept. |
 | POST_END_OF_NIGHT_DATA | false | Send data to your server at the end of each night? |
 | DARK_FRAME_SUBTRACTION | false | Enable hot pixels subtraction at night? |
 | DAYTIME_CAPTURE | true | Capture images during the day? |
