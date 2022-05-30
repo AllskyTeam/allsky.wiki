@@ -228,6 +228,7 @@ In order to upload files to your website (on the Pi or a remote site), you'll ne
 | LFTP_COMMANDS | | Any additional commands needed by `lftp`. |
 
 If you have the Allsky Website on your Pi, set these variables:
+* `PROTOCOL="local"`
 * `IMAGE_DIR=""`
 * `VIDEOS_DIR="/var/www/html/allsky/videos"`
 * `KEOGRAM_DIR="/var/www/html/allsky/keograms"`
