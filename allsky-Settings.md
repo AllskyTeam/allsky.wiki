@@ -207,7 +207,7 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 <details><summary>Click here</summary>
 &nbsp;
 
-In order to upload files to your website, you'll need to edit connection details in `config/ftp-settings.sh`.  Edit this file via the "Editor" link on the left side of the page.
+In order to upload files to your website (on the Pi or a remote site), you'll need to edit connection details in `config/ftp-settings.sh`.  Edit this file via the "Editor" link on the left side of the WebUI web page.
 
 | Configuration | Default | Description |
 | ------------- | ------- | ------------|
@@ -226,6 +226,20 @@ In order to upload files to your website, you'll need to edit connection details
 | REMOTE_USER |  | Your remote user name. |
 | REMOTE_PASSWORD |  | Your ftp / sftp password. |
 | LFTP_COMMANDS | | Any additional commands needed by `lftp`. |
+
+If you have the Allsky Website on your Pi, set these variables:
+* `IMAGE_DIR=""`
+* `VIDEOS_DIR="/var/www/html/allsky/videos"`
+* `KEOGRAM_DIR="/var/www/html/allsky/keograms"`
+* `STARTRAILS_DIR="/var/www/html/allsky/startrails"`
+
+&nbsp;  
+If you are using SSH Key with Amazon's Lightsail, copy the `ssh-key.pem.pem` file to your Pi, for example, in `~`, then execute `chmod 400 ~/ssh-key.pem.pem` and set these variables:
+* `PROTOCOL="sftp"`
+* `REMOTE_HOST="remote host name"`
+* `REMOTE_USER="remote user name"`
+* `REMOTE_PASSWORD="n/a"`
+* `LFTP_COMMANDS="set sftp:connect-program 'ssh -a -x -i  /home/pi/ssh-key.pem.pem'"`
 
 ***
 </details>
