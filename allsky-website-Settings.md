@@ -11,26 +11,26 @@ To configure the website edit the `config.js` and `virtualsky.json` files. On th
 Any option whose default is **XX_need_to_update_XX** needs to be updated prior to using the website.  The latitude and longitude also need to be updated.  
 
 | Option         | Default              | Description  |
-| :------------- | :-------------       | :-----|
-| title          | XX_need_to_update_XX | Title displayed next to the logo.  Can be anything you want, but keep it short. It is also displayed on the tab in your browser. |
-| imageName      | /current/tmp/image.jpg | The image uploaded from your allsky camera.  On a remote web server this should normally by **image.jpg**. |
-| * location       | XX_need_to_update_XX | The location of your camera. |
-| * latitude       | **[Note]**           | Latitude of the camera as a decimal number, negative is Southern Equator. |
-| * longitude      | **[Note]**           | Longitude of the camera, negative is west of the prime meridian. |
-| az             | 0                    | Azimuth at the bottom of the image (0 is north, 90 is east, 180 is south, 270 is west). |
-| * camera         | XX_need_to_update_XX | Your camera model. |
-| * lens           | XX_need_to_update_XX               | Your camera's lens, for example, brand, mm, etc. |
-| * computer       | **[Note]**           | Your Raspberry Pi model. |
-| * owner          | XX_need_to_update_XX | The camera owner |
-| overlaySize	 | 875                  | Size of the overlay, used for width and height. |
-| overlayOffsetLeft | 0                 | Horizontal adjustment of the overlay in pixels (+/-) |
-| overlayOffsetTop  | 0                 | Vertical adjustment of the overlay in pixels (+/-) |
-| showOverlayAtStartup | false          | Determines whether or not the overlay should be displayed when the page is loaded |
-| auroraForecast | false                | Displays the 3-day aurora forecast in the top right corner when set to `true` |
-| auroraMap      | **[Note]**           | Aurora oval map for the "north" or "south" hemisphere |
-| intervalSeconds | 10                  | Number of seconds between checks for new image.  Suggest to set to half the time between exposures. |
+| :-------------- | :-------------       | :-----|
+| title           | XX_need_to_update_XX | Title displayed next to the logo.  Can be anything you want, but keep it short. It is also displayed on the tab in your browser.  |
+| imageName       | /current/tmp/image.jpg | The image uploaded from your allsky camera.  On a remote web server this should normally by **image.jpg**. |
+| * location      | XX_need_to_update_XX | The location of your camera. |
+| * latitude      | **[Note]**           | Latitude of the camera as a decimal number, negative is Southern Equator. |
+| * longitude     | **[Note]**           | Longitude of the camera, negative is west of the prime meridian. |
+| az              | 0                    | Azimuth at the bottom of the image (0 is north, 90 is east, 180 is south, 270 is west). |
+| * camera        | XX_need_to_update_XX | Your camera model. |
+| * lens          | XX_need_to_update_XX | Your camera's lens, for example, brand, mm, etc. |
+| * computer      | **[Note]**           | Your Raspberry Pi model. |
+| * owner         | XX_need_to_update_XX | The camera owner |
+| overlaySize	  | 875                  | Size of the overlay, used for width and height. |
+| overlayOffsetLeft | 0                  | Horizontal adjustment of the overlay in pixels (+/-) |
+| overlayOffsetTop  | 0                  | Vertical adjustment of the overlay in pixels (+/-) |
+| showOverlayAtStartup | false           | Determines whether or not the overlay should be displayed when the page is loaded |
+| auroraForecast  | false                | Displays the 3-day aurora forecast in the top right corner when set to `true` |
+| auroraMap       | **[Note]**           | Aurora oval map for the "north" or "south" hemisphere |
+| intervalSeconds | 10                   | Number of seconds between checks for new image.  Suggest to set to half the time between exposures. |
 
-Items preceded by an asterisk are sent to the map server if you camera is on the [global allsky map](https://github.com/thomasjacquin/allsky/wiki/Putting-your-camera-on-the-global-allsky-map).
+Items preceded by an asterisk are sent to the map server if you camera is on the [Allsky map](https://github.com/thomasjacquin/allsky/wiki/Putting-your-camera-on-the-global-allsky-map).
 
 **[Note]** - On the Pi, these values are automatically set during installation based on what's in your camera settings and your detected Pi model. You can still change if you wish.  On remote servers these need to be updated manually.
 
