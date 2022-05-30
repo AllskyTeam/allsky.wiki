@@ -8,7 +8,7 @@
    1. [WEBUI_DATA_FILES](https://github.com/thomasjacquin/allsky/wiki/WEBUI_DATA_FILES)
    1. [allsky-website](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings)
 1. Explanations:
-   1. [Overlays](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained)
+   1. [Image Overlays](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained)
    1. [Dark Frames](https://github.com/thomasjacquin/allsky/wiki/Dark-Frames-Explained)
    1. [Keograms](https://github.com/thomasjacquin/allsky/wiki/Keograms-Explained)
    1. [Startrails](https://github.com/thomasjacquin/allsky/wiki/Startrails-Explained)
