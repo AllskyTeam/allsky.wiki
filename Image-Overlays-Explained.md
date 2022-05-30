@@ -1,4 +1,4 @@
-## What is an "Overlay"?
+## What is an "Image Overlay"?
 An overlay is information that is added on top of each image.  This often includes the time the image was taken, the sensor temperature, and other information.  It can also include any other text or images you want.
 
 You can add text to an image automatically or manually, or add images manually.
