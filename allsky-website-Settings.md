@@ -2,8 +2,7 @@ The "allsky-website" package allows you to display your images on a website, eit
 
 ## Configuration
 
-To configure the website edit the `config.js` and `virtualsky.json` files.
-On the Pi they are in `/var/www/html/allsky` unless you installed the website somewhere else (which is rare).
+To configure the website edit the `config.js` and `virtualsky.json` files. On the Pi they are in `/var/www/html/allsky`.
 
 ### `config.js` options
 <details><summary>Click here</summary>
@@ -71,41 +70,3 @@ A complete list of options is [here](https://slowe.github.io/VirtualSky/#options
 | opacity       | 0.5            | Opacity of the constellation overlay, from 0.0 (invisible) to 1.0 (full brightness). |
 
 </details>
-
-&nbsp;  
-***
-
-## Adjusting image size and sky overlay
-<details><summary>Click here</summary>
-
-The default maximum width of the image  ​that's displayed on the website is 960 pixels.  The part of that image that contains the sky is usually smaller and round, possibly with the top and bottom cut off.  If you have a large monitor you may wish to increase that size.
-
-To change the maximum size of the image displayed:
-* If the website is on your Pi, get into the `/var/www/html/allsky` directory.  If the website is on a remote server get into the `allsky` directory.
-* Change both occurrences of **max-width: 960px** in the `allsky.css` file to the image size you want.
-* Refresh your browser by pressing Shift-F5.
-* If you set **RESIZE_UPLOADS="true"** in `allsky/config/config.sh` that size should be the same or greater than the size of the **max-width** value you set above.
-
-If you display the sky overlay, you'll notice it no longer fits the image.  To fix that:
-* Change the **width** and **height** in `virtualsky.json`.  These should be roughly the size of the circular image your lens produces (not the whole image) and width and height are often the same value.  At night it can be difficult to determine where the border of the lens image is, so this step may be easier during the day.
-* Change  **overlaySize** in `config.js` to the same as the previous step.
-* In `allsky.css`, search for **#starmap_container**.  Increase **height** - start setting it to the height of the size of the image you uploaded to the website.  If it's not large enough, the overlay will be cut off at the bottom.
-* Adjust **overlayOffssetLeft** and **overlayOffsetTop** in `config.js` as needed.
-* Change **az** in `config.js` if needed.
-
-Getting the overlay to be placed over the sky image in the correct size and orientation is a trial-and-error effort and will take some time.
-
-### Tips:
-* Increase the opacity of the overlay.  In `allsky.css`, search for **opacity** and increase it up to 1.0 (pure white).  It makes it easier to see the overlay.
-* Optionally set **showOverlayAtStartup** in `config.js` to true.  It will eliminate the need to manually display the overlay every time you refresh the screen.
-* Set **constellationlabels**, **showgalaxy**, and **gridlines_eq** to **false** in `virtualsky.json` so it's easier to compare the overlay with the actual sky.  Keeping **constellations** on can help identify stars, though.
-* Setting **mouse** in `virtualsky.json` can be useful to allow you to rotate the sky overlay with the mouse.  This will give an indication if the overlay size and position are correct.
-* In your browser, press F12 and click the checkbox to disable the cache.  The two files you'll be editing often aren't re-read when you refresh your browser; checking this box will force a re-read.
-* Have multiple windows open:
- ​* One with where you are editing `config.js`
- ​* One where you are editing `virtualsky.json`
- ​* A big one that shows the full-size of the image (whatever you will use instead of 960 pixels).
-* Get the size and placement of the overlay correct before dealing with the rotation (**az**).
-* Increasing the **az** in `config.js` rotates the overlay clockwise.
-
-</detail>
