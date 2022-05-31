@@ -235,12 +235,12 @@ If you have the Allsky Website on your Pi, set these variables:
 * `STARTRAILS_DIR="/var/www/html/allsky/startrails"`
 
 &nbsp;  
-If you are using SSH Key with Amazon's Lightsail, copy the `ssh-key.pem.pem` file to your Pi, for example, in `~`, then execute `chmod 400 ~/ssh-key.pem.pem` and set these variables:
+If you are using SSH Key with Amazon's Lightsail, copy the `ssh-key.pem.pem` file to your Pi, for example, in `~`, then execute `chmod 400 ~/ssh-key.pem` and set these variables:
 * `PROTOCOL="sftp"`
 * `REMOTE_HOST="remote host name"`
 * `REMOTE_USER="remote user name"`
 * `REMOTE_PASSWORD="n/a"`
-* `LFTP_COMMANDS="set sftp:connect-program 'ssh -a -x -i  /home/pi/ssh-key.pem.pem'"`
+* `LFTP_COMMANDS="set sftp:connect-program 'ssh -a -x -i  /home/pi/ssh-key.pem'"`
 
 ***
 </details>
