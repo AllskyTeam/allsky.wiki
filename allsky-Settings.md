@@ -225,6 +225,7 @@ In order to upload files to your website (on the Pi or a remote site), you'll ne
 | REMOTE_HOST |  | Your remote host server or IP. |
 | REMOTE_USER |  | Your remote user name. |
 | REMOTE_PASSWORD |  | Your ftp / sftp password. |
+| REMOTE_PORT | | An optional port number for `lftp`.  Is rarely needed.  **NOTE: Not implemented yet**
 | LFTP_COMMANDS | | Any additional commands needed by `lftp`. |
 
 If you have the Allsky Website on your Pi, set these variables:
