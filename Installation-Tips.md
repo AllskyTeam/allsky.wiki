@@ -70,6 +70,6 @@ To do so, do the following:
 * The `imagecreatefromjpeg` function in PHP to create thumbnails of the startrails and keogram files.  If that function does not exist, you'll see a thumbnail that says "No thumbnail".  Everything else will still work.
 * The `ffmpeg` command and `exec` function in PHP to create thumbnails of the timelapse videos.  Note that many hosting solutions don't support this, but you can always ask them to support it.  If `ffmpeg` or `exec` do not work, you'll see a thumbnail that says "No thumbnail".  Everything else will still work.
 
-A future version of Allsky will support the ability to have the thumbnails created on the Pi and uploaded to the remote server.
+The next version of Allsky will support the ability to have the thumbnails created on the Pi and uploaded to the remote server.
 
 </details>
