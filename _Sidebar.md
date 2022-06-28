@@ -6,7 +6,6 @@
 1. [Upgrading the software](https://github.com/thomasjacquin/allsky/wiki/How-to-update-the-software)
 1. Settings:
    1. [allsky](https://github.com/thomasjacquin/allsky/wiki/allsky-Settings)
-   1. [WEBUI_DATA_FILES](https://github.com/thomasjacquin/allsky/wiki/WEBUI_DATA_FILES)
    1. [allsky-website](https://github.com/thomasjacquin/allsky/wiki/allsky-website-Settings)
 1. Explanations / How To:
    1. [Image Overlays](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained)
