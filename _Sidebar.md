@@ -3,6 +3,7 @@
 1. [Nomenclature](https://github.com/thomasjacquin/allsky/wiki/Nomenclature)
 1. [Linux and Pi Basics](https://github.com/thomasjacquin/allsky/wiki/Linux-and-Pi-Basics)
 1. [Installation Tips](https://github.com/thomasjacquin/allsky/wiki/Installation-Tips)
+1. [Upgrading the software](https://github.com/thomasjacquin/allsky/wiki/How-to-update-the-software)
 1. Settings:
    1. [allsky](https://github.com/thomasjacquin/allsky/wiki/allsky-Settings)
    1. [WEBUI_DATA_FILES](https://github.com/thomasjacquin/allsky/wiki/WEBUI_DATA_FILES)
@@ -16,7 +17,6 @@
    1. [Angle & sunrise/sunset](https://github.com/thomasjacquin/allsky/wiki/Angle-and-sunrise---sunset)
    1. [Exposure, Gain, Brightness, Saturation](https://github.com/thomasjacquin/allsky/wiki/Exposure,-Gain,-Brightness,-Saturation-Explained)
 1. [Remove old files from a website](https://github.com/thomasjacquin/allsky/wiki/Cleaning-up-a-web-site)
-1. [How to update the software](https://github.com/thomasjacquin/allsky/wiki/How-to-update-the-software)
 1. [Miscellaneous Tips](https://github.com/thomasjacquin/allsky/wiki/Miscellaneous-Tips)
 1. [Putting your camera on allsky map](https://github.com/thomasjacquin/allsky/wiki/Putting-your-camera-on-the-global-allsky-map)
 1. [Allsky FAQ](https://github.com/thomasjacquin/allsky/wiki/Allsky-FAQ)
