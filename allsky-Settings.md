@@ -23,7 +23,7 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 
 | WebUI Setting | Default | Description |
 | ------------- | --------| ------------|
-| `Daytime settings` | `=====` | `The following settings impact daytime images.` |
+| **`Daytime settings`** | **`=====`** | **`The following settings impact daytime images.`** |
 | Auto-Exposure| Yes | Turns on/off Auto-Exposure, which delivers properly exposed images even if the overall brightness of the sky changes (cloud cover, sun, etc.). |
 | Max Auto-Exposure | 10000 | The maximum exposure in milliseconds when using Auto-Exposure.  Ignored if Auto-Exposure is off. |
 | Manual Exposure | 0.5 | Manual exposure time in milliseconds.  If Auto-Exposure is on this value is used as a starting exposure. |
@@ -34,7 +34,7 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | Maximum Auto-Gain | **note** | Maximum gain when using Auto-Gain.  Ignored if Auto-Gain is off. |
 | Gain | **note** | Gain is similar to ISO on regular cameras. When Auto-Gain is on, this value is used as a starting gain.  When Auto-Gain is off, increasing this produces brighter images, but with more noise. |
 | Binning | 1x1 | Bin 2x2 collects the light from 4 pixels to form one larger pixel on the image. Bin 3x3 uses 9 pixels, etc. Increasing the bin results in smaller, lower-resolution images and reduces the need for long exposure. Look up your camera specifications to know what values are supported.  This variable is usually only changed during the day for testing. |
-| `Nighttime settings` | `=====` | `The following settings impact nighttime images.` |
+| **`Nighttime settings`** | **`=====`** | **`The following settings impact nighttime images.`** |
 | Auto-Exposure | Yes | Same as the daytime setting. |
 | Max Auto-Exposure | 20000 | Same as the daytime setting.   When Auto-Exposure is on, this value will be used as the delay between frames. |
 | Manual Exposure | 10000 | Same as the daytime setting. |
@@ -46,7 +46,7 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | Gain | **note** | Same as the daytime setting. |
 | Gain Transition Time | 15 | (ZWO only) Number of ***minutes*** over which to increase or decrease the gain when going from day-to-night or night-to-day images.  This helps smooth brightness differences.  Only works if nighttime Auto-Gain is off. 0 disables transitions. |
 | Binning | 1x1 | Same as the daytime setting, but can be used at night to decrease exposure length. |
-| `Both settings` | `=====` | `The following settings impact daytime AND nighttime images.` |
+| **`Both settings`** | **`=====`** | **`The following settings impact daytime AND nighttime images.`** |
 | Image Width | 0 | `0` uses the sensor's full width in pixels.  Otherwise, with **ZWO** cameras the `Width` and `Height` variables set a crop area around the center of the sensor, the same as the `CROP` setting in `config/config.sh`.  With **RPiHQ** cameras these variables decreases resolution of the full-sensor image, then increases the resolution, thereby negating the changes.  **There is no reason to set the `Width` and `Weight` with RPiHQ cameras. |
 | Image Height | 0 |  Same as `Width` but for the sensor's height. |
 | Image Type | auto | Image format: **auto**: automatically pick the best type of image based on the camera. If you have a color camera it will use RGB24; mono cameras use RAW16 if the output file is a .png, otherwise RAW8 is used. **RAW8**: 8-bit mono. **RGB24**: color (red, green, blue), 8 bits per channel. **RAW16**: 16-bit mono. bits. |
@@ -62,7 +62,7 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | Filename | image.jpg | The name of the image file. Supported extensions are JPG and PNG. If you have the Allsky Website installed, changing this value will also update the website's configuration file. |
 | Rotation | None | (RPiHQ only)  How to rotate the image.  On the **Bullseye** operating system images can only be rotated 180 degrees. |
 | Flip | No flip | How to flip the image (No flip, Horizontal, Vertical, or Both). |
-| `Image overlay settings` | `=====` | `The following settings impact image overlays.`  See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained) for details on the image overlay. |
+| **`Image overlay settings`** | **`=====`** | **`The following settings impact image overlays.`**  See [this Wiki page](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained) for details on the image overlay. |
 | Show Time| Yes | Display the time the picture was taken in the overlay? |
 | Time Format | %Y%m%d %H:%M:%S | Determines the format of the displayed time.  Run "man 3 strftime" to see the options. |
 | Show Temperature | Yes | (ZWO only) Display the camera sensor temperature in the overlay? |
@@ -86,7 +86,7 @@ the  a "digital zoom" whereby a the specified portion of the camera's sensor is 
 | Font Size | 7 | Font size.  This is impacted by the sensor size so you'll need to experiment with this. |
 | Font Weight | 1 | Font line thickness. |
 | Use Outline Font | No | Should an outline to the text overlay be added to improve contrast? |
-| `Other settings` | `=====` |  |
+| **`Other settings`** | **`=====`** |  |
 | Notification Images | Yes | Displays notification images, e.g., "Camera off during day" if daytime images are not being taken. |
 | Cooling | No | (ZWO only) Turn on camera cooling for cameras that support it? |
 | Target Temp. | 0 | (ZWO only) Sensor's target temperature _when cooler is enabled_. In degrees Celsius. |
