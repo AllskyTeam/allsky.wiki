@@ -18,6 +18,6 @@ Nighttime images use the ZWO algorithm, not the Allsky algorithm for auto exposu
 If you see flickering at night, try the following - these steps have helped some people, but not everyone:
 * Add a more powerful power supply to the Pi, or a thicker/shorter wire from the power supply to the Pi.  The Pi may not be getting enough power, which causes it to not provide enough power to the camera on the USB bus.
 * Add a powered USB 3 hub between the Pi and the camera to ensure the camera's getting enough power.
-* Update the Pi's firmware.
+* Update the Pi's firmware by executing `sudo rpi-update`.
 
 > We are still investigating nighttime flickering, since it only happens for some cameras, and didn't happen with version 0.7.
