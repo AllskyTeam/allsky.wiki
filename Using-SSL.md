@@ -7,7 +7,7 @@ describes how to configure and use **Let's Encrypt SSL** with **lighttpd**.
 > You may need to to change the permissions of `/etc/letsencrypt/live` in order to be able to read and write and complete the concatenation step. Execute `sudo chmod 640 /etc/letsencrypt/live`.
 
 Notes:
-* The Pi runs a version of the **Ubuntu** operating system.
+* The Pi runs a version of the **Debian** operating system.
 * The **lighttpd** web server is already installed and running so you can skip the step to install it.
 * The "document root" of the webserver is `/var/www/html`.
-* When you are done, make a copy of the `/etc/letsencrypt` directory and store on something other than your Pi.
+* When you are done, make a copy of the `/etc/letsencrypt` directory and store on something other than your Pi (in case your Pi crashes).
