@@ -24,7 +24,7 @@
    1. [ASI_ERROR_TIMEOUTs](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot-ASI_ERROR_TIMEOUTs)
    1. [Uploads](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-uploads)
    1. [Timelapse](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-timelapse)
-   1. [Image flicker](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-ZWO-image-flicker)
+   1. [ZWO Image flicker](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-ZWO-image-flicker)
    1. [WebUI](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-WebUI-(allsky-portal)-Issues)
    1. [Website](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-Website-(allsky-website)-Issues)
    1. [RPiHQ camera not found or not working](https://github.com/thomasjacquin/allsky/wiki/RPiHQ-camera-not-found-or-not-working)
