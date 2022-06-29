@@ -163,9 +163,9 @@ Note that with the WebUI, you can edit the file via the "Editor" link on the lef
 | AUTO_STRETCH_MID_POINT | 10% | Where the maximum change 'slope' in contrast should fall in the resultant image (0 is white; 50% is middle-gray; 100% is black). |
 | RESIZE_UPLOADS | false | Resize uploaded pictures? |
 | RESIZE_UPLOADS_SIZE | 962x720 | Sets the width x height of resized images being uploaded. |
-| REMOVE_BAD_IMAGES | true | Remove corrupt or too bright/too dark images and their thumbnails before generating keograms and startrails? |
-| REMOVE_BAD_IMAGES_THRESHOLD_LOW | 1 | Images whose mean brightness is below this percent will be removed. |
-| REMOVE_BAD_IMAGES_THRESHOLD_HIGH | 90 | Images whose mean brightness is above this percent will be removed (max: 100). |
+| REMOVE_BAD_IMAGES | true | Remove corrupt or too bright/too dark images and their thumbnails before generating keograms and startrails? **We suggest always leaving this turned on**; if images are being removed that you don't want, change the THRESHOLDs below. |
+| REMOVE_BAD_IMAGES_THRESHOLD_LOW | 1 | Images whose mean brightness is below this percent will be removed. Set to 0 to disable this check. |
+| REMOVE_BAD_IMAGES_THRESHOLD_HIGH | 90 | Images whose mean brightness is above this percent will be removed (max: 100). Set to 0 to disable this check. |
 | TIMELAPSE | true | Build a timelapse video at the end of the night? |
 | TIMELAPSEWIDTH | 0 | Overwrite the width of the generated timelapse, must be divisible by 2. |
 | TIMELAPSEHEIGHT | 0 | Overwrite the height of the generated timelapse, must be divisible by 2. |
