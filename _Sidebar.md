@@ -30,7 +30,7 @@ It's stored here in case the Wiki gets corrupted.
    1. [Timelapse](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-timelapse)
    1. [Image flicker](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-image-flicker)
    1. [WebUI](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-WebUI-(allsky-portal)-Issues)
-   1. [Website](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-Website-(allsky-website)-Issues)
+   1. [Website](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-Allsky-Website-Issues)
    1. [RPiHQ camera not found or not working](https://github.com/thomasjacquin/allsky/wiki/RPiHQ-camera-not-found-or-not-working)
    1. [RPiHQ camera and RETCODE=137](https://github.com/thomasjacquin/allsky/wiki/RETCODE=137-error)
    1. [Increase swap space](https://github.com/thomasjacquin/allsky/wiki/Increase-swap-space)
