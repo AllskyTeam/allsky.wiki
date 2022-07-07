@@ -13,7 +13,7 @@ Any option whose default is **XX_need_to_update_XX** needs to be updated prior t
 | Option         | Default              | Description  |
 | :-------------- | :-------------       | :-----|
 | title           | XX_need_to_update_XX | Title displayed next to the logo.  Can be anything you want, but keep it short. It is also displayed on the tab in your browser.  |
-| imageName       | /current/tmp/image.jpg | The image uploaded from your allsky camera.  On a remote web server this should normally by **image.jpg**. |
+| imageName       | /current/tmp/image.jpg | The image uploaded from your allsky camera.  On a remote web server this should normally be **image.jpg**. |
 | * location      | XX_need_to_update_XX | The location of your camera. |
 | * latitude      | **[Note]**           | Latitude of the camera as a decimal number, negative is Southern Equator. |
 | * longitude     | **[Note]**           | Longitude of the camera, negative is west of the prime meridian. |
