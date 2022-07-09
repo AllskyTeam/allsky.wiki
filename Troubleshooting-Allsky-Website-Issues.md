@@ -1,3 +1,15 @@
+## WARNING: sunset is XX days old. Check Allsky log file if 'postData.sh' has been running...
+At the end of every night, if the **POST_END_OF_NIGHT** setting is **true** then Allsky calls `postData.sh` to upload a small file called `data.json` to your website that contains the sunrise, sunset, and other information needed by the website.
+If you are seeing the message above when you go to the Allsky Website, do the following:
+* Make sure **POST_END_OF_NIGHT="true"**
+* Make sure Allsky can upload files to your remote web server in the directory specified by the **IMAGE_DIR** variable in `config/ftp-settings.sh`.
+***
+
+## ERROR: 'sunset' not defined in 'data.json' ...
+Follow the instructions in the error message.  If this message continues to appear,
+open a new [Issue](https://github.com/thomasjacquin/allsky/issues).
+***
+
 
 ## After changing the file name in the WebUI you no longer see images on the website
 If you change the file name or extension (for example, from "**image**.jpg" to "**myimage**.jpg" or from "image.***jpg**" to "image.**png**")
