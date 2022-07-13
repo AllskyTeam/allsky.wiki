@@ -19,3 +19,5 @@ Then attach `/var/log/allsky.log` (**do _not_ copy/paste it**) to your Issue in 
 Do NOT zip your files; it makes it hard to read on a phone.  If you feel you need to zip a file you probably didn't follow the instructions above.
 
 In your description, please include the output of `cd ~/allsky; git log | head`.
+
+When you create a new Issue, you will see a list of instructions and required information.
