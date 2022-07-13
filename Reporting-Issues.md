@@ -11,10 +11,10 @@ sudo truncate -s 0 /var/log/allsky.log   # clears out log file
 ~~~
 Change `Debug Level` to 4 in the WebUI then click on the "Save changes" button.  This will restart the service.
 
-Wait until the problem occurs, then run `sudo systemctl stop allsky` to stop Allsky so the log file doesn't keep growing, making hard to read.
+Wait until the problem occurs, then run `sudo systemctl stop allsky` to stop Allsky so the log file doesn't keep growing, making it hard to read.
 Then attach `/var/log/allsky.log` (**do _not_ copy/paste it**) to your Issue in GitHub.  If the problem may be related to your configuration, also attach `~/allsky/config/config.sh`.
 
-> **NOTE**: Pease append a ".txt" to the name of any file you attach, i.e., `allsky.log.txt`.  This makes it easier to read on a phone, plus GitHub only accepts files that end in ".txt" and ".log".
+> **NOTE**: GitHub only accepts text files ending in `.txt` and `.log`.  If your file has a different extension, append a ".txt" to it, i.e., `config.sh.txt`.
 
 Do NOT zip your files; it makes it hard to read on a phone.  If you feel you need to zip a file you probably didn't follow the instructions above.
 
