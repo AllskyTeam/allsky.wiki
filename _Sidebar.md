@@ -26,7 +26,7 @@ It's stored here in case the Wiki gets corrupted.
 1. Troubleshooting
    1. [<b>Reporting Issues</b>](https://github.com/thomasjacquin/allsky/wiki/Reporting-Issues)
    1. [ASI_ERROR_TIMEOUTs](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot-ASI_ERROR_TIMEOUTs)
-   1. [Uploads](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-uploads)
+   1. [Uploads (FTP, scp, etc.)](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-uploads)
    1. [Timelapse](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-timelapse)
    1. [Image flicker](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-image-flicker)
    1. [WebUI](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-WebUI-(allsky-portal)-Issues)
