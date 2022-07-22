@@ -1,8 +1,8 @@
-### Message in log file: "deprecated pixel format used, make sure you did set range correctly"
-You can safely ignore this message.
 
-***
 ### Timelapse video is not created
+<details><summary>Click here</summary>
+&nbsp; 
+
 Check that `TIMELAPSE="true"` is set in `config/config.sh`.  If it is, then you should see a message in `/var/log/allsky.log` like this:
 ```
 *** timelapse.sh: ERROR: ffmpeg failed.
@@ -33,3 +33,28 @@ If the number in the "VIRT" (virtual memory) column of `htop` hits a maximum of 
    1. Decrease the `TIMELAPSEWIDTH` and `TIMELAPSEHEIGHT` variables in `config/config.sh`.  For the RPiHQ camera (and likely any other camera), the maximum that actually works is 3810 x 2828 (which interestingly is over the maximum for the "libx264" VCODEC).
 
    1. Use the "libx265" VCODEC in `config/config.sh` along with `TIMELAPSE_EXTRA_PARAMETERS="-x265-params crf=30"`.  This VCODEC takes a _long_ time to create a video (over 3 hours on a PI 4b with 1650 RPiHQ images versus about 15 minutes with "libx264").  Lower **crf** numbers (a measure of file compression) mean larger, higher-quality videos.  Note that small changes to the number can result in _huge_ difference in file size, for example, going from crf=30 to crf=25 can increase the video size by over **five** times.
+
+</details>
+
+***
+### Message in log file: "deprecated pixel format used, make sure you did set range correctly"
+<details><summary>Click here</summary>
+&nbsp; 
+
+You can safely ignore this message.
+</details>
+
+***
+### Timelapse video doesn't appear to have the correct number of images
+<details><summary>Click here</summary>
+&nbsp; 
+
+The number of images (also called "frames") in a timelapse video is simply the number of seconds long it is (including fraction) times the Frames Per Second (FPS) you set in `allsky/config/config.sh`.
+
+Execute the following to determine how many frames are in a video file as well as the length in seconds.  Ignore the `fps` number, and replace `YOUR_FILE` with the name of your video:
+~~~
+ffmpeg -i YOUR_FILE-vcodec copy -f rawvideo -y /dev/null 2>&1 | tail -2
+~~~
+</details>
+
+***
