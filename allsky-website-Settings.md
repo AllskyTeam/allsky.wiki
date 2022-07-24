@@ -17,7 +17,7 @@ Any option whose default is **XX_need_to_update_XX** needs to be updated prior t
 | * location      | XX_need_to_update_XX | The location of your camera. |
 | * latitude      | **[Note]**           | Latitude of the camera as a decimal number, negative is Southern Equator. |
 | * longitude     | **[Note]**           | Longitude of the camera, negative is west of the prime meridian. |
-| az              | 0                    | Azimuth at the bottom of the image (0 is north, 90 is east, 180 is south, 270 is west). |
+| az              | 0                    | (azimuth) Changes the rotation of the overlay. 0 is north up, 90 is north to the right, etc. |
 | * camera        | XX_need_to_update_XX | Your camera model. |
 | * lens          | XX_need_to_update_XX | Your camera's lens, for example, brand, mm, etc. |
 | * computer      | **[Note]**           | Your Raspberry Pi model. |
