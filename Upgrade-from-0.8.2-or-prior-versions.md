@@ -23,7 +23,7 @@ cd allsky
 
 Copy your settings from `~/allsky-OLD/config/config.sh` to `allsky/config/config.sh`, **except** for these variables:
 * **`IMG_DIR`**: The `image.jpg` file is now stored in "allsky/tmp" which required changing the `IMG_DIR` variable.  **If you have the Allsky website (the "allsky-website" package) installed on your Pi** set "imageName" in `/var/www/html/allsky/config.js` to  `imageName: "/current/tmp/image.jpg",`
-* **`IMG_UPLOAD_FREQUENCY`**: The default changed from "0' to "1" and "0" is no longer a valid value.  This variable determines how often an image is uploaded; for example, if you want every 5th image uploaded to save network bandwidth, use `IMG_UPLOAD_FREQUENCY=5`.
+* **`IMG_UPLOAD_FREQUENCY`**: The default changed from "0" to "1" and "" is no longer a valid value.  This variable determines how often an image is uploaded; for example, if you want every 5th image uploaded to save network bandwidth, use `IMG_UPLOAD_FREQUENCY=5`.
 * **`REMOVE_BAD_IMAGES`**: Now defaults to "true" since this helps decrease problems when creating startrails, keograms, and timelapse videos.  This only adds a couple seconds every time an image is saved so we recommend leaving it at "true".
 * **`IMG_PREFIX`**: Do not copy - it's no longer used.  The name of the final image is now whatever you specify in the WebUI.
 
