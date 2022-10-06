@@ -40,5 +40,3 @@ It's stored here in case the Wiki gets corrupted.
 1. [Picking an allsky camera](https://github.com/thomasjacquin/allsky/wiki/Picking-An-Allsky-Camera)
 
 [New documentation](https://raw.githubusercontent.com/thomasjacquin/allsky/dev/documentation/index.html)
-
-<https://raw.githubusercontent.com/thomasjacquin/allsky/dev/documentation/index.html>
