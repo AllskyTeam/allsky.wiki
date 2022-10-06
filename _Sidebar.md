@@ -38,3 +38,5 @@ It's stored here in case the Wiki gets corrupted.
    1. [T7 Cameras](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot-T7-Cameras)
    1. [Other](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-other)
 1. [Picking an allsky camera](https://github.com/thomasjacquin/allsky/wiki/Picking-An-Allsky-Camera)
+
+[New documentation](https://github.com/thomasjacquin/allsky/master/documentation/index.html)
