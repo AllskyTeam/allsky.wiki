@@ -39,4 +39,4 @@ It's stored here in case the Wiki gets corrupted.
    1. [Other](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-other)
 1. [Picking an allsky camera](https://github.com/thomasjacquin/allsky/wiki/Picking-An-Allsky-Camera)
 
-[New documentation](http://htmlpreview.github.io/?https://github.com/thomasjacquin/allsky/blob/dev/documentation/index.html)
+[New documentation](http://htmlpreview.github.io/?https://github.com/thomasjacquin/allsky/dev/documentation/index.html)
