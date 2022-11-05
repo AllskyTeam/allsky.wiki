@@ -1,11 +1,6 @@
-<!-- This is a copy of the home page of the Wiki.
-It's stored here in case the Wiki gets corrupted.
--->
-# Welcome to the AllSky Wiki!
-
 This Wiki provides tips for [installing](https://github.com/thomasjacquin/allsky/wiki/Installation-Tips),
 [configuring](https://github.com/thomasjacquin/allsky/wiki/allsky-Settings), and running the AllSky software,
-including describing what various features like  [overlays](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained)
+including describing what various features like [overlays](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained)
 and [keograms](https://github.com/thomasjacquin/allsky/wiki/Keograms-explained) are, and how to troubleshoot and fix problems.
 
 ## Questions and Feature Requests
