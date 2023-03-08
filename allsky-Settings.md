@@ -357,7 +357,7 @@ The other items are of type "data" and "button" so this step doesn't apply to th
 #### Determine what button(s) should look like
 You like green so will make the dew heater toggle button green by specifying its **button color** as "green".
 
-You want an icon on the button since the other buttons have icons, so you go to the [Font Awesome](https://fontawesome.com/v4/icons/) web page to look for an icon (Allsky uses Font Awesome version 4.7).  You pick the "random" icon so will set the button's **FA icon** field to "random".
+You want an icon on the button since the other buttons have icons, so you go to the [Font Awesome](https://fontawesome.com/icons/) web page to look for an icon (Allsky uses Font Awesome version 4.7).  You pick the "random" icon so will set the button's **FA icon** field to "random".
 
 #### Modify the `WEBUI_DATA_FILES` variable
 You need to enter the names of your files in the `WEBUI_DATA_FILES` variable of the `config/config.sh` file, but how many files should you have? You could put everything in one file but you have two scripts that create files and would need to coordinate between them so they don't overwrite each other.  You decide on three data files - one with the weather data, one with the dew heater status, and one with the dew heater button information.  You could have put the button information in the first or second file, but to simplify the `toggleDewHeater.ph` script you put it in a 3rd file that will never change.  You call the 3rd file `/home/pi/dewheater/button.txt`. 
@@ -414,7 +414,7 @@ data	 0	Dew heater status	on
 
 Since the toggle button won't change, create the `/home/pi/dewheater/button.txt` file manually:
 ~~~
-# Type  message command                                 Color   FA icon Button label
+# Type  message command                                 Color   FA icon Button_label
 button	-	/home/pi/dewheater/toggleDewHeater.py	green	random	Toggle dew heater
 ~~~
 Notice the **message** field is "-" which means there's no message to display on success.  This is because the `toggleDewHeater.py` command outputs "Dew heater turned on" or "Dew heater turned off", and that output is displayed as a message.  Remember that if `toggleDewHeater.py` exits with a failure (i.e., a non-0 exit code) any error message it outputs will be displayed as an error message on the web page so you should make sure those error messages are useful.
