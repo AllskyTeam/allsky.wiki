@@ -1,7 +1,16 @@
+This Wiki provides a front end to the [Allsky Documentation]() which describes
+everything you need to know about Allsky and the optional Allsky Website.
+This includes how to install and upgrade the software, what all the settings are,
+explanations of more in-depth topics, troubleshooting tips,
+information on picking a Raspberry Pi, an allsky camera, and a lens.
+Lastly, a list of know issues and changes from the prior release are given.
+
+<!--
 This Wiki provides tips for [installing](https://github.com/thomasjacquin/allsky/wiki/Installation-Tips),
 [configuring](https://github.com/thomasjacquin/allsky/wiki/allsky-Settings), and running the AllSky software,
 including describing what various features like [overlays](https://github.com/thomasjacquin/allsky/wiki/Overlays-Explained)
 and [keograms](https://github.com/thomasjacquin/allsky/wiki/Keograms-explained) are, and how to troubleshoot and fix problems.
+-->
 
 ## Questions and Feature Requests
 If you have a **QUESTION** or want to **REQUEST A NEW FEATURE** create a new Discussion by clicking on the `Discussions` link above.
