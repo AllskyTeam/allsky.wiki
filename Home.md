@@ -1,5 +1,5 @@
-This Wiki provides a front end to the [Allsky Documentation]() which describes
-everything you need to know about Allsky and the optional Allsky Website.
+This Wiki provides a front end to the [Allsky Documentation](http://htmlpreview.github.io/?https://github.com/thomasjacquin/allsky/dev/html/documentation/index.html)
+which describes everything you need to know about Allsky and the optional Allsky Website.
 This includes how to install and upgrade the software, what all the settings are,
 explanations of more in-depth topics, troubleshooting tips,
 information on picking a Raspberry Pi, an allsky camera, and a lens.
