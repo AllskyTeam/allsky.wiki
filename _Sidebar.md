@@ -1,6 +1,4 @@
-<!-- This is a copy of the home page of the Wiki.
-It's stored here in case the Wiki gets corrupted.
--->
+<!-- Prior release
 1. [Welcome to the AllSky Wiki!](https://github.com/thomasjacquin/allsky/wiki)
 1. [<b>IMPORTANT: Upgrading from 0.8.2 or prior versions</b>](https://github.com/thomasjacquin/allsky/wiki/Upgrade-from-0.8.2-or-prior-versions)
 1. [Nomenclature](https://github.com/thomasjacquin/allsky/wiki/Nomenclature)
@@ -38,5 +36,5 @@ It's stored here in case the Wiki gets corrupted.
    1. [T7 Cameras](https://github.com/thomasjacquin/allsky/wiki/Troubleshoot-T7-Cameras)
    1. [Other](https://github.com/thomasjacquin/allsky/wiki/Troubleshooting-other)
 1. [Picking an allsky camera](https://github.com/thomasjacquin/allsky/wiki/Picking-An-Allsky-Camera)
-
-[New documentation](http://htmlpreview.github.io/?https://github.com/thomasjacquin/allsky/dev/html/documentation/index.html)
+-->
+[Allsky Documentation](http://htmlpreview.github.io/?https://github.com/thomasjacquin/allsky/dev/html/documentation/index.html)
