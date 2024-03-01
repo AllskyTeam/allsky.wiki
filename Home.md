@@ -14,7 +14,7 @@ If you have a **problem** first look in the Wiki for a solution - most known pro
 If your problem isn't in the Wiki, try to find a [similar one](https://github.com/AllskyTeam/allsky/issues?q=is%3Aissue+sort%3Aupdated-desc)
 and add comments to that string.
 
-If you can't find a similar problem, read the Wiki page on [Reporting Issues](http://htmlpreview.github.io/?https://github.com/AllskyTeam/allsky/master/html/documentation/troubleshooting/reportingIssues.html)
+If you can't find a similar problem, read the [Reporting Issues page](http://htmlpreview.github.io/?https://github.com/AllskyTeam/allsky/master/html/documentation/troubleshooting/reportingIssues.html)
 and then create a new Issue. 
 
 
