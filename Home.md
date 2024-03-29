@@ -1,9 +1,6 @@
 This Wiki provides a front end to the [Allsky Documentation](http://htmlpreview.github.io/?https://github.com/AllskyTeam/allsky/master/html/documentation/index.html)
-which describes everything you need to know about Allsky and the optional Allsky Website.
-This includes how to install and upgrade the software, what all the settings are,
-explanations of more in-depth topics, troubleshooting tips,
-and information on picking a Raspberry Pi, an allsky camera, and a lens.
-Lastly, a list of know issues and changes from the prior release are given.
+which describes everything you need to know about Allsky and the Allsky Website.
+This documentation is also on your Pi - simply click on the `Documentation` link in the WebUI.
 
 ## Questions and Feature Requests
 If you have a **QUESTION** or want to **REQUEST A NEW FEATURE** create a new Discussion by clicking on the `Discussions` link above.
