@@ -9,5 +9,6 @@ If so, add comments to that Discussion rather than create a new one.
 
 If you don't find anything, follow the instructions on the [Reporting Problems](http://htmlpreview.github.io/?https://github.com/AllskyTeam/allsky/master/html/documentation/troubleshooting/reportingIssues.html) page.
 
+&nbsp;
 
 Thanks - the Allsky Team
