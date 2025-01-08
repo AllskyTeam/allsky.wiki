@@ -1,4 +1,4 @@
-This Wiki is a front end to the [Allsky Documentation](http://htmlpreview.github.io/?https://github.com/AllskyTeam/allsky/master/html/documentation/)
+This Wiki is a front end to the [Allsky Documentation](http://htmlpreview.github.io/?https://github.com/AllskyTeam/allsky/master/html/documentation/index.html)
 which describes everything you need to know about Allsky and its optional Website.
 
 This documentation is also on your Pi - simply click on the `Documentation` link in the WebUI.
