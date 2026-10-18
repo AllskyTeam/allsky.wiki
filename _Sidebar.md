@@ -1,1 +1,1 @@
-[Allsky Documentation](http://htmlpreview.github.io/?https://github.com/AllskyTeam/allsky/master/html/documentation/index.html)
+[Allsky Documentation](https://allskyteam.github.io/allsky/allsky_guide/allsky.html)
