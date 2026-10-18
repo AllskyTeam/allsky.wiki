@@ -7,7 +7,7 @@ This documentation is also on your Pi - simply click on the `Documentation` link
 First look at the [GitHub Discussions](https://github.com/AllskyTeam/allsky/discussions) to see if your question, request, or problem is already there.
 If so, add comments to that Discussion rather than create a new one.
 
-If you don't find anything, follow the instructions on the [Reporting Problems](https://allskyteam.github.io/allsky/allsky_guide/allsky.html/using/support.html) page.
+If you don't find anything, follow the instructions on the [Reporting Problems](https://allskyteam.github.io/allsky/allsky_guide/using/support.html) page.
 
 &nbsp;
 
