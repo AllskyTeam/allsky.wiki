@@ -1,7 +1,7 @@
 This Wiki is a front end to the [Allsky Documentation](https://allskyteam.github.io/allsky/allsky_guide/allsky.html)
-which describes everything you need to know about Allsky and its optional Website.
+which describes everything you need to know about Allsky and its optional Websites.
 
-This documentation is also on your Pi - simply click on the `Documentation` link in the WebUI.
+This documentation is also on your Pi - simply click on the `Allsky Documentation` link in the WebUI.
 
 ## Questions, Feature Requests, and Problems
 First look at the [GitHub Discussions](https://github.com/AllskyTeam/allsky/discussions) to see if your question, request, or problem is already there.
